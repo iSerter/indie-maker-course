@@ -129,6 +129,15 @@ body {
   color: var(--imc-text-primary);
 }
 
+/* Underline two or three words of a heading: <em class="key">one stranger</em> */
+.slide .key {
+  font-style: normal;
+  text-decoration: underline;
+  text-decoration-color: var(--imc-product);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.13em;
+}
+
 .eyebrow {
   font-size: var(--imc-size-label);
   font-weight: 500;
@@ -188,6 +197,28 @@ body {
   width: 100%;
   height: auto;
   overflow: visible;
+}
+
+/* An app icon from packages/icons/: <img class="icon" src="…/icons/timer.svg" alt="" />.
+   In a node, card or table head it sits in the top right corner */
+.icon {
+  display: block;
+  width: var(--s, 96px);
+  height: var(--s, 96px);
+}
+
+:is(.node, .card) > .icon {
+  --s: 76px;
+  position: absolute;
+  top: 28px;
+  right: 28px;
+}
+
+.slide-visual > img:not([class]) {
+  display: block;
+  width: 600px;
+  height: auto;
+  margin-left: auto;
 }
 
 /* section and statement: one thought, large */
@@ -313,6 +344,7 @@ body {
   padding: 44px;
   border-radius: var(--imc-radius-lg);
   background: var(--imc-bg-surface);
+  position: relative;
 }
 
 .card h3 {
@@ -435,7 +467,8 @@ body {
   gap: 14px;
   border: var(--imc-stroke-line) var(--c-line, solid) var(--c, var(--imc-border-strong));
   border-radius: var(--imc-radius-md);
-  background: var(--imc-bg-canvas);
+  background: var(--c-soft, var(--imc-bg-canvas));
+  position: relative;
 }
 
 .node.is-draft {
@@ -690,21 +723,26 @@ body {
   min-height: 500px;
   padding: 52px 56px;
   border-radius: 48px 48px 12px 48px;
-  background: var(--imc-bg-surface);
+  background: #1f44d6;
+}
+
+.you-ask .badge {
+  --c: #fff;
+  --c-ink: #fff;
 }
 
 .you-ask p:not(.badge) {
-  font-size: 34px;
+  font-size: 36px;
   line-height: 1.42;
-  color: var(--imc-text-primary);
+  color: #fff;
 }
 
 .you-ask mark {
   padding: 2px 8px;
-  margin-inline: -8px;
+  margin-inline: -2px;
   border-radius: 8px;
-  background: var(--imc-product-border);
-  color: inherit;
+  background: #fff;
+  color: #131a35;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -850,7 +888,7 @@ body {
 .d-dashed { fill: var(--imc-draft-soft); stroke: var(--imc-draft); stroke-width: 4; stroke-dasharray: 14 12; stroke-linecap: round; }
 .d-maybe { fill: none; stroke: var(--imc-draft); stroke-width: 3; stroke-dasharray: 3 12; stroke-linecap: round; }
 .d-fill { fill: var(--imc-product); }
-.d-on-fill { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; }
+.d-on-fill { fill: none; stroke: var(--imc-bg-canvas); stroke-width: 9; stroke-linecap: round; }
 .d-line { fill: none; stroke: var(--imc-text-primary); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .d-stop { fill: none; stroke: var(--imc-text-muted); stroke-width: 4; stroke-linecap: round; }
 .d-port { fill: var(--imc-bg-canvas); stroke: var(--imc-product); stroke-width: 6; }

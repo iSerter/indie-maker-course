@@ -27,6 +27,7 @@ pnpm look          # photograph a deck or page and check its text
 pnpm site:dev      # preview the website, drafts included
 pnpm site:build    # production build, published lessons only
 pnpm tokens:sync   # after editing tokens.json
+pnpm icon          # add an app icon: pnpm icon rocket-launch product
 ```
 
 ## Where things live
@@ -53,6 +54,7 @@ pnpm tokens:sync   # after editing tokens.json
 
 **Design**
 - Solid outlines are real: built, shipped, paid for. Dashed outlines are not proven yet: ideas, guesses, unchecked AI work. Colours carry only the meanings in the workflow guide.
+- The audience is 18 to 40. No mascots, emoji or cartoon style. Use the app icons in `packages/icons/`.
 - Slides are a fixed 1920×1080 canvas sized in `px`, never `vw`. Body text is at least 28px, labels at least 22px.
 - Run `pnpm look <lesson>` and open every picture before calling a deck done.
 

@@ -28,7 +28,7 @@
 }
 
 /*
- * Indie Maker Course — Design Tokens v1.0.0
+ * Indie Maker Course — Design Tokens v1.1.0
  * GENERATED from tokens.json. Edit that file, then run `pnpm tokens:sync`.
  *
  * Per concept: base = strokes and fills, -ink = text, -soft = panel fill, -border = quiet outline.
@@ -156,4 +156,39 @@
   --imc-risk-ink: #FF9F9B;
   --imc-risk-soft: #421F3A;
   --imc-risk-border: #8E3F54;
+}
+
+/* Cobalt covers: data-theme="cover" for openings and takeaways */
+[data-theme="cover"] {
+  color-scheme: light;
+  --imc-bg-canvas: #2448E0;
+  --imc-bg-surface: #1C3BC6;
+  --imc-bg-elevated: #FFFFFF;
+  --imc-bg-code: #101736;
+  --imc-border-subtle: #5470EA;
+  --imc-border-strong: #A9B9F9;
+  --imc-text-primary: #FFFFFF;
+  --imc-text-secondary: #E0E6FF;
+  --imc-text-muted: #D0D9FF;
+  --imc-text-inverse: #131A35;
+  --imc-product: #FFFFFF;
+  --imc-product-ink: #FFFFFF;
+  --imc-product-soft: #1C3BC6;
+  --imc-product-border: #A9B9F9;
+  --imc-draft: #FFB0DC;
+  --imc-draft-ink: #FFDDF0;
+  --imc-draft-soft: #1C3BC6;
+  --imc-draft-border: #A9B9F9;
+  --imc-audience: #FFC08A;
+  --imc-audience-ink: #FFE6D0;
+  --imc-audience-soft: #1C3BC6;
+  --imc-audience-border: #A9B9F9;
+  --imc-money: #8AF0BD;
+  --imc-money-ink: #D2FBE6;
+  --imc-money-soft: #1C3BC6;
+  --imc-money-border: #A9B9F9;
+  --imc-risk: #FFB3B3;
+  --imc-risk-ink: #FFE1E1;
+  --imc-risk-soft: #1C3BC6;
+  --imc-risk-border: #A9B9F9;
 }

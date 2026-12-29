@@ -40,8 +40,8 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(2.375rem, 1.6rem + 3.2vw, 3.75rem);
-  line-height: 1.05;
+  font-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  line-height: 1.02;
   letter-spacing: -0.022em;
 }
 
@@ -101,7 +101,16 @@ dd {
   top: 0;
   z-index: 10;
   background: var(--imc-bg-canvas);
-  border-bottom: 1px solid var(--imc-border-subtle);
+}
+
+/* Every page opens on a cobalt cover, and the header is part of it */
+body:has(.cover) .site-header {
+  --imc-text-primary: #fff;
+  --imc-text-secondary: #e0e6ff;
+  --imc-draft-soft: #1c3bc6;
+  --imc-draft: #ffb0dc;
+  --imc-product: #fff;
+  background: #2448e0;
 }
 
 .site-header .wrap {
@@ -109,7 +118,7 @@ dd {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  height: 64px;
+  height: 72px;
 }
 
 .brand {
@@ -117,7 +126,7 @@ dd {
   align-items: center;
   gap: 12px;
   color: var(--imc-text-primary);
-  font-weight: 600;
+  font: 700 1.125rem/1 var(--imc-font-display);
   letter-spacing: -0.015em;
   text-decoration: none;
   white-space: nowrap;
@@ -166,6 +175,40 @@ dd {
 }
 
 /* Shared pieces */
+
+.cover {
+  --imc-text-primary: #fff;
+  --imc-text-secondary: #e0e6ff;
+  --imc-text-muted: #d0d9ff;
+  padding-bottom: clamp(56px, 7vw, 104px);
+  background: #2448e0;
+  color: var(--imc-text-secondary);
+}
+
+.cover a:not(.button) {
+  color: #fff;
+}
+
+.cover .button {
+  background: #fff;
+  color: #1f44d6;
+}
+
+.cover .button:hover {
+  background: #e0e6ff;
+}
+
+:is(.cover, .site-header) :focus-visible {
+  outline-color: #fff;
+}
+
+.icon {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  height: auto;
+}
+
 
 .lead {
   max-width: 36em;
@@ -253,38 +296,39 @@ dd {
   gap: 24px;
 }
 
-.bets {
-  display: block;
-  width: 100%;
-  height: auto;
+.hero > .icon {
+  width: min(480px, 100%);
+  margin-left: auto;
 }
 
-.b-draft { fill: var(--imc-draft-soft); stroke: var(--imc-draft); stroke-width: 4; stroke-dasharray: 14 12; stroke-linecap: round; }
-.b-real { fill: var(--imc-product); }
-.b-paid { fill: var(--imc-money); }
-.b-glyph { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
-
 .course-list {
+  display: grid;
+  gap: 24px;
   list-style: none;
   padding: 0;
-  border-bottom: 1px solid var(--imc-border-subtle);
 }
 
 .course-list a {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 270px;
-  gap: 8px 40px;
-  padding-block: 32px;
-  border-top: 1px solid var(--imc-border-subtle);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 32px 64px;
+  padding: clamp(28px, 4vw, 52px);
+  border-radius: 28px;
+  background: var(--imc-bg-surface);
   color: inherit;
   text-decoration: none;
 }
 
+.course-list a > div {
+  display: grid;
+  gap: 12px;
+}
+
 .course-list h3 {
-  margin-bottom: 8px;
-  font-size: 1.75rem;
+  font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.25rem);
   line-height: 1.1;
-  letter-spacing: -0.024em;
+  letter-spacing: -0.02em;
   transition: color var(--imc-motion-fast);
 }
 
@@ -292,13 +336,27 @@ dd {
   color: var(--imc-product-ink);
 }
 
-.course-name {
-  margin-bottom: 4px;
-  color: var(--imc-text-primary);
-  font-weight: 600;
+.course-icons {
+  display: grid;
+  grid-template-columns: repeat(4, 56px);
+  gap: 14px;
 }
 
+/* The icons lift in a small wave when you point at the card */
+.course-icons .icon {
+  transition: translate 280ms var(--imc-motion-ease-out);
+}
+
+.course-list a:hover .icon {
+  translate: 0 -5px;
+}
+
+.course-icons .icon:nth-child(4n + 2) { transition-delay: 40ms; }
+.course-icons .icon:nth-child(4n + 3) { transition-delay: 80ms; }
+.course-icons .icon:nth-child(4n) { transition-delay: 120ms; }
+
 .course-facts {
+  color: var(--imc-text-muted);
   font-size: 0.9375rem;
 }
 
@@ -326,10 +384,10 @@ dd {
 /* Course */
 
 .project {
-  margin-top: 56px;
-  padding: clamp(28px, 4vw, 48px);
-  border: 3px solid var(--imc-product);
-  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: 64px;
 }
 
 .project > div {
@@ -390,24 +448,25 @@ li::marker {
 
 .module-intro {
   display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
   align-content: start;
-  gap: 10px;
+  gap: 8px 24px;
 }
 
-.module-intro h3 {
-  position: relative;
-  padding-left: 44px;
+.module-intro > .icon {
+  grid-row: span 3;
+}
+
+.module-intro > :not(.icon) {
+  grid-column: 2;
 }
 
 .module-intro h3 span {
-  position: absolute;
-  left: 0;
   color: var(--imc-text-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .module-intro p {
-  padding-left: 44px;
   font-size: 1rem;
 }
 
@@ -431,8 +490,8 @@ li::marker {
 
 /* Lesson */
 
-.lesson .page-head {
-  margin-bottom: 48px;
+.lesson .cover {
+  margin-bottom: 56px;
 }
 
 .video + .deck {
@@ -623,15 +682,34 @@ li::marker {
 
   .site-header .wrap,
   .site-header nav {
-    gap: 18px;
+    gap: 14px;
+  }
+
+  .brand {
+    gap: 9px;
+    font-size: 1rem;
+  }
+
+  .hero > .icon {
+    margin-left: 0;
+  }
+
+  .course-icons {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .project {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .project > .icon {
+    width: 88px;
   }
 
   .hero {
     gap: 40px;
-  }
-
-  .course-list a {
-    padding-block: 28px;
   }
 
   .deck iframe,

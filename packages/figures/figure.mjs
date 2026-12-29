@@ -40,6 +40,10 @@ export const arrow = (x1, y1, x2, y2, color = C.ink) => {
   return `<path d="M${x1} ${y1}L${x2} ${y2}M${p(0.7)}L${x2} ${y2}L${p(-0.7)}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
 };
 
+/** An app icon from packages/icons/, drawn into the figure. */
+export const icon = (name, x, y, size) =>
+  fs.readFileSync(new URL(`../icons/${name}.svg`, import.meta.url), "utf8").replace('width="160" height="160">', `x="${x}" y="${y}" width="${size}" height="${size}">`).replaceAll(`${name}-light`, `${name}-${x}-${y}`).trim();
+
 /** Returns save(name, width, height, title, parts), which writes an SVG next to the build script. */
 export const figures = (dir) => (name, w, h, title, parts) =>
   fs.writeFileSync(

@@ -1,19 +1,16 @@
-# Task 6: A more playful look
+# Task 6: A livelier look
 
-Ilyas finds the first look fine but wants it more fun: more emojis, better icons and similar touches.
+Ilyas asked for something slightly more playful and better looking before the pilot lessons.
 
-## Ideas to try
+A first try with a mascot, emoji stickers and bright yellow was **rejected as too childish** for an audience of 18 to 40. Don't bring those back.
 
-- [ ] A small set of icons in one style for things that keep coming back: app, idea, user, money, launch, bug
-- [ ] An emoji per module, used on the website, title slides and thumbnails. Emojis look different on each system, so check slides and rendered videos, or ship them as SVG files
-- [ ] A few friendly characters for the people in the examples, such as Sam
-- [ ] Livelier website: icons in the course list, something that moves when you hover
-- [ ] A small celebration when something dashed turns solid
+## Done
 
-## Keep
+- [x] App icons in the concept colours, one per module, set by `icon` in `course.yaml`
+- [x] Cobalt covers for title slides, takeaways and the top of every web page
+- [x] Tinted diagram boxes, a cobalt "You ask" panel, underlined key words
+- [x] Website: larger headline, course card whose icons lift when you point at it
+- [x] `pnpm look` finds pictures that don't load or that cover text, and pages that return an error
+- [x] Ilyas looked at the result and approved it
 
-- Solid is real, dashed is not proven yet
-- Colours keep their meanings, and text stays readable (`pnpm validate` checks contrast)
-- One main object per slide
-
-Try it on the slide reference and the sample lesson first, and show Ilyas before changing anything else.
+The rules are in the [workflow guide](../docs/architecture/authoring-and-production-workflow.md).

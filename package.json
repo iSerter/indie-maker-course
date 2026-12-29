@@ -19,6 +19,7 @@
     "new:video": "node tooling/scaffold.mjs video",
     "lesson:status": "node tooling/set-status.mjs",
     "tokens:sync": "node tooling/sync-tokens.mjs",
+    "icon": "node packages/icons/build.mjs",
     "slides:dev": "node packages/slide-deck/dev-server.mjs",
     "site:dev": "pnpm --filter website dev",
     "site:build": "pnpm --filter website build",

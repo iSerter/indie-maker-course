@@ -160,6 +160,9 @@ for (const filePath of courseFiles) {
   const seenModuleNumbers = new Set();
 
   for (const mod of course.modules) {
+    if (mod.icon && !fs.existsSync(path.join(REPO_ROOT, "packages", "icons", `${mod.icon}.svg`))) {
+      errors.push(`${rel(filePath)}: no icon called "${mod.icon}"; add it with \`pnpm icon ${mod.icon}\``);
+    }
     if (seenModuleNumbers.has(mod.number)) {
       errors.push(`${rel(filePath)}: duplicate module number ${mod.number}`);
     }
@@ -317,6 +320,11 @@ for (const filePath of lessonFiles) {
   if (!expected) errors.push(`${rel(dir)}/tutorial.md: no takeaway sentence under "## Key Takeaway"`);
   const deck = load("slides/index.html");
   const narration = load("video/narration.json");
+  for (const [, src] of (deck || "").matchAll(/<img\b[^>]*?\bsrc="([^"]+)"/g)) {
+    if (!/^(https?|data):/.test(src) && !fs.existsSync(path.resolve(dir, "slides", src))) {
+      errors.push(`${rel(dir)}/slides/index.html: missing picture "${src}"`);
+    }
+  }
   const others = [];
   if (deck) others.push(["slides/index.html", deckTakeaway(deck)]);
   if (narration) others.push(["video/narration.json", JSON.parse(narration).takeaway]);

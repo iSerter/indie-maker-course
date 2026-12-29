@@ -4,7 +4,7 @@
  *
  *   pnpm look core/01-maker-mindset/01-portfolio-strategy
  *       every slide at 1920x1080 with all steps shown, contact sheets of four, and a check for
- *       text that is too small, clipped, off the slide or on top of other text
+ *       text that is too small, clipped, off the slide or covered, and pictures that don't load
  *   pnpm look http://localhost:3000/courses/... [--width 500]
  *       one page, full height
  *
@@ -158,6 +158,15 @@ function auditSlide() {
       if (w > 4 && h > Math.min(a.r.height, b.r.height) * 0.45) problems.push(`${a.label} overlaps ${b.label}`);
     }
   }
+  for (const img of slide.querySelectorAll("img")) {
+    const name = img.getAttribute("src").split("/").at(-1);
+    if (!img.naturalWidth) problems.push(`${name} doesn't load: check its path`);
+    const b = img.getBoundingClientRect();
+    const [x, y] = [2, 2];
+    if (b.left + x < 0 || b.top + y < 0 || b.right - x > 1920 || b.bottom - y > 1080) problems.push(`${name} runs off the slide`);
+    const hit = seen.find(({ r }) => Math.min(r.right, b.right - x) - Math.max(r.left, b.left + x) > 2 && Math.min(r.bottom, b.bottom - y) - Math.max(r.top, b.top + y) > r.height * 0.3);
+    if (hit) problems.push(`${name} covers ${hit.label}`);
+  }
   return [...new Set(problems)];
 }
 
@@ -180,11 +189,16 @@ try {
     await page.open(target);
     const height = await page.run("document.documentElement.scrollHeight");
     const wide = await page.run("document.documentElement.scrollWidth");
+    const status = await page.run(`performance.getEntriesByType("navigation")[0].responseStatus`);
+    if (status >= 400) console.log(`✗ The page answered with error ${status}`), problems++;
     if (wide > widthArg) console.log(`✗ The page is ${wide}px wide and scrolls sideways at ${widthArg}px`), problems++;
     await page.size(widthArg, Math.min(height, 16000));
     await new Promise((r) => setTimeout(r, 400));
+    const broken = await page.run(`[...document.images].filter((i) => i.complete && !i.naturalWidth).map((i) => i.src)`);
+    broken.forEach((src) => console.log(`✗ This picture doesn't load: ${src}`));
+    problems += broken.length;
     await page.shoot(path.join(out, "page.png"));
-    console.log(`✓ ${path.join(out, "page.png")} (${widthArg}x${height})`);
+    console.log(`${problems ? "✗" : "✓"} ${path.join(out, "page.png")} (${widthArg}x${height})`);
   } else {
     await page.size(1920, 1080);
     await page.open(`${pathToFileURL(deck)}?embed=1`);

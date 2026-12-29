@@ -22,6 +22,15 @@ Colour carries these meanings and nothing else. Each concept also has its own sm
 
 A draft that gets proven changes from dashed magenta to solid cobalt (or green, if somebody paid). Use that change; it is the story of the whole course.
 
+### Tone, icons and covers
+
+Our viewers are 18 to 40. The look is confident and modern, like a good software product. **The fun comes from the idea, the example and the movement, never from cartoons:** no mascots, no smiley faces, no emoji, no toy-like colours.
+
+- **Icons** are app icons in `packages/icons/`, because small apps are what people make here. A solid tile is a real thing in its concept colour; a dashed one is only an idea. Add one with `pnpm icon rocket-launch product` ([Phosphor](https://phosphoricons.com), MIT licence). An icon keeps the same colour everywhere.
+- In a slide, `<img class="icon" src="…/icons/timer.svg" alt="" />` inside a node or card sits in its top right corner. Use them on one slide in three at most.
+- **Covers:** `data-theme="cover"` (cobalt) is for the title and takeaway slides. `cover-one-shipped.svg` is stand-in art; draw the lesson's own object when you have one.
+- **Key words:** underline two or three words of a heading with `<em class="key">one stranger</em>`. Once a slide.
+
 Each concept has four tokens: the base for strokes and fills (`--imc-product`), `-ink` for text, `-soft` for panel fills and `-border` for quiet outlines. Use `-ink` for words; the base colours are too light to read on white. To change a token, edit `packages/design-tokens/tokens.json` and run `pnpm tokens:sync`. `pnpm validate` fails if the CSS is stale or a text colour drops below 4.5:1.
 
 Headings use Bricolage Grotesque, text uses Inter, and anything a machine reads uses JetBrains Mono.
@@ -61,7 +70,7 @@ What makes these lessons work:
 - **Say what can still go wrong.** Most products earn little or nothing. Readers trust a course that says so.
 - **Label invented numbers** as examples, next to the number.
 
-**Figures** are SVG files in `figures/`, drawn by `figures/build.mjs` with the helpers in `packages/figures/figure.mjs`. Edit the script and run it again; never edit the SVG.
+**Figures** are SVG files in `figures/`, drawn by `figures/build.mjs` with the helpers in `packages/figures/figure.mjs`. Edit the script and run it again; never edit the SVG. `icon("timer", x, y, size)` draws an app icon into a figure.
 
 **Links to other lessons** point at the other tutorial, such as `../02-what-you-can-build-solo/tutorial.md`. The website turns them into page links. Everything else must be a full web address.
 
@@ -80,12 +89,12 @@ Turn the tutorial into **6 to 10 visual slides**. Pick a layout by what the slid
 | `code` | Code or an error message to read together. Rare in these courses |
 | `trace` | One real thing followed through every stage |
 | `visual` | A picture that fills the slide, placed by hand on the 1920×1080 canvas |
-| `takeaway` | The closing sentence, usually with `data-theme="ink"` |
+| `takeaway` | The closing sentence, with `data-theme="cover"` |
 
 - **Give each slide one main object, and make it large.** Show the real thing: the app, the review, the receipt, the message. Three small cards in a row is the layout to avoid.
 - **Show the app in a frame.** `.phone` and `.browser` hold a `.screen`. Add `.is-draft` for an app that is only imagined.
 - For `visual` slides, place pieces with `.abs` and inline positions. `.desk` is the grey ground, `.paper` a real document, `.huge` the number a slide is about and `.stamp` a mark across a paper.
-- Add `data-theme="ink"` to make a slide dark. Keep it for openings, section breaks and the takeaway.
+- Add `data-theme="cover"` to the title and takeaway slides, and `data-theme="ink"` (dark) to section breaks.
 - Write sizes in `px`, never `vw`: body text at least 28px, labels at least 22px.
 - Use `.step` to reveal things one at a time. A `.link` appears with the node it points at.
 - In `prompt` slides, put `<mark>` around the words that matter. In `code` slides, count blank lines when you set `data-lines="4-6"`.

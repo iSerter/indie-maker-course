@@ -74,6 +74,12 @@ export function renderTokensCss(t = loadTokens()) {
     ...themeLines(t.themes.ink),
     "}",
     "",
+    "/* Cobalt covers: data-theme=\"cover\" for openings and takeaways */",
+    '[data-theme="cover"] {',
+    "  color-scheme: light;",
+    ...themeLines(t.themes.cover),
+    "}",
+    "",
   ].join("\n");
 }
 
@@ -95,8 +101,22 @@ export function videoDesignFiles(t = loadTokens()) {
   ];
 }
 
+const ICONS = path.join(DIR, "..", "icons");
+
+/** Icons a video's scenes name as assets/icons/<name>.svg. The video carries its own copies. */
+function videoIcons(videoDir) {
+  const scenes = path.join(videoDir, "compositions");
+  const files = fs.existsSync(scenes) ? fs.readdirSync(scenes).filter((f) => f.endsWith(".html")) : [];
+  const names = new Set(files.flatMap((f) => [...fs.readFileSync(path.join(scenes, f), "utf8").matchAll(/assets\/icons\/([\w-]+)\.svg/g)].map((m) => m[1])));
+  return [...names].sort().map((name) => {
+    const source = path.join(ICONS, `${name}.svg`);
+    if (!fs.existsSync(source)) throw new Error(`${videoDir} uses an icon that doesn't exist: ${name}. Add it with \`pnpm icon ${name}\``);
+    return [`assets/icons/${name}.svg`, fs.readFileSync(source)];
+  });
+}
+
 export function syncVideoDesign(videoDir) {
-  for (const [file, content] of videoDesignFiles()) {
+  for (const [file, content] of [...videoDesignFiles(), ...videoIcons(videoDir)]) {
     const out = path.join(videoDir, file);
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, content);
@@ -105,7 +125,7 @@ export function syncVideoDesign(videoDir) {
 
 /** Files that are missing or differ from the shared design. */
 export function staleVideoDesign(videoDir) {
-  return videoDesignFiles()
+  return [...videoDesignFiles(), ...videoIcons(videoDir)]
     .filter(([file, content]) => {
       const out = path.join(videoDir, file);
       return !fs.existsSync(out) || !fs.readFileSync(out).equals(content);

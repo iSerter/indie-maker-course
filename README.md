@@ -46,4 +46,4 @@ The tooling started as a copy of [ai-native-engineer-course](https://github.com/
 
 Copyright © 2026 [Ilyas Serter](https://www.iserter.com). Licensed under the [GNU General Public License v3.0](./LICENSE).
 
-The bundled Bricolage Grotesque, Inter and JetBrains Mono fonts keep their own SIL Open Font License, included in [packages/design-tokens/fonts/](./packages/design-tokens/fonts/).
+The bundled Bricolage Grotesque, Inter and JetBrains Mono fonts keep their own SIL Open Font License, included in [packages/design-tokens/fonts/](./packages/design-tokens/fonts/). The icons in [packages/icons/](./packages/icons/) are drawn from [Phosphor Icons](https://phosphoricons.com), under the [MIT licence](./packages/icons/LICENSE-Phosphor.txt).

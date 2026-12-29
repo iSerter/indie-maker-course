@@ -1,16 +1,19 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; }
-    #tk-stage { background: #101736; }
-    #tk-text { left: 120px; top: 0; width: 1120px; height: 1080px; display: flex; align-items: center; font-size: 132px; line-height: 1.04; color: #f4f6ff; text-wrap: balance; }
+    #tk-stage { background: #2448e0; }
+    #tk-text { left: 120px; top: 0; width: 1120px; height: 1080px; display: flex; align-items: center; font-size: 132px; line-height: 1.04; color: #fff; text-wrap: balance; }
     #tk-mark { left: 1310px; top: 300px; width: 480px; height: 480px; overflow: visible; }
   </style>
   <div id="root" data-composition-id="takeaway" data-width="1920" data-height="1080">
     <div class="stage" id="tk-stage">
       <p id="tk-text" class="abs big">Let one stranger use it before you add anything.</p>
       <svg id="tk-mark" class="abs" viewBox="0 0 480 480" fill="none">
-        <rect id="tk-draft" x="8" y="8" width="312" height="312" rx="78" fill="#3d1c4a" stroke="#ff6bbd" stroke-width="10" stroke-dasharray="28 22" stroke-linecap="round" />
-        <rect id="tk-real" x="152" y="152" width="320" height="320" rx="80" fill="#6b8cff" />
+        <rect id="tk-draft" x="8" y="8" width="312" height="312" rx="78" fill="#1c3bc6" stroke="#ffb0dc" stroke-width="10" stroke-dasharray="28 22" stroke-linecap="round" />
+        <g id="tk-real">
+          <rect x="152" y="152" width="320" height="320" rx="80" fill="#fff" />
+          <svg x="224" y="224" width="176" height="176" viewBox="0 0 256 256" color="#2f5bff"><path fill="currentColor" d="M128 40a96 96 0 1 0 96 96a96.11 96.11 0 0 0-96-96m45.66 61.66l-40 40a8 8 0 0 1-11.32-11.32l40-40a8 8 0 0 1 11.32 11.32M96 16a8 8 0 0 1 8-8h48a8 8 0 0 1 0 16h-48a8 8 0 0 1-8-8"/></svg>
+        </g>
       </svg>
     </div>
   </div>

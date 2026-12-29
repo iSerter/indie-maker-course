@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /** Draws this lesson's figures. Run: node figures/build.mjs */
-import { C, arrow, box, figures, text } from "../../../packages/figures/figure.mjs";
+import { C, arrow, box, figures, icon, text } from "../../../packages/figures/figure.mjs";
 
 const save = figures(import.meta.dirname);
 
@@ -19,7 +19,7 @@ save("one-stranger.svg", 1200, 560, "Five guesses, one stranger, one thing to bu
   text(600, 446, "“How do I start it?”", { size: 25, anchor: "middle" }),
   arrow(720, 300, 815, 300, C.product),
   text(1000, 60, "What you build next", { size: 26, weight: 600, fill: C.productInk, anchor: "middle" }),
-  box(840, 240, 320, 120, { stroke: C.product, fill: C.product, r: 60 }),
-  text(1000, 312, "Easier start", { size: 32, weight: 600, fill: "#fff", anchor: "middle" }),
+  icon("timer", 920, 200, 160),
+  text(1000, 412, "Easier start", { size: 32, weight: 600, fill: C.productInk, anchor: "middle" }),
 ]);
 console.log("✓ 1 figure");

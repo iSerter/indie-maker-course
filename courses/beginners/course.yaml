@@ -20,6 +20,7 @@ modules:
   - number: 1
     slug: maker-mindset
     title: "The Serial Indie Maker Mindset"
+    icon: stack
     skill: "Betting small, many times"
     summary: "Shift from building one big startup to shipping a portfolio of small, profitable bets."
     deliverable: "A one-page maker plan: your two-week deadline and three small ideas."
@@ -46,6 +47,7 @@ modules:
   - number: 2
     slug: tech-literacy
     title: "Tech Literacy for Non-Coders"
+    icon: puzzle-piece
     skill: "Knowing the parts of an app"
     summary: "Learn how software works, so you can talk to AI tools like a product manager."
     deliverable: "A labelled sketch of your app: what the user sees, what is saved and where it is saved."
@@ -78,6 +80,7 @@ modules:
   - number: 3
     slug: finding-winner-ideas
     title: "Finding Winner Ideas"
+    icon: lightbulb
     skill: "Spotting paid problems"
     summary: "Stop guessing and find problems people already pay to solve."
     deliverable: "One validated idea, scoped to a single screen."
@@ -110,6 +113,7 @@ modules:
   - number: 4
     slug: ui-ux-that-sells
     title: "UI/UX That Makes Apps Look Expensive & Sell"
+    icon: paint-brush
     skill: "Making it look trustworthy"
     summary: "Learn the few design rules that create most of the perceived value."
     deliverable: "A redesigned main screen, with a before and after."
@@ -142,6 +146,7 @@ modules:
   - number: 5
     slug: ai-toolkit
     title: "The AI & Vibe Coding Toolkit"
+    icon: magic-wand
     skill: "Setting up to build"
     summary: "Set up a clean, beginner-friendly way of building with AI."
     deliverable: "A chosen tool and a written blueprint for your app."
@@ -168,6 +173,7 @@ modules:
   - number: 6
     slug: first-mvp
     title: "Vibe Coding Your First MVP"
+    icon: hammer
     skill: "Building without syntax"
     summary: "Go from a blank screen to a working prototype without knowing how to code."
     deliverable: "A working prototype that does one thing, with a saved checkpoint."
@@ -200,6 +206,7 @@ modules:
   - number: 7
     slug: releasing-publishing
     title: "Releasing & Publishing to the World"
+    icon: rocket-launch
     skill: "Getting it live"
     summary: "Cross the finish line from “it works on my computer” to a live address or store listing."
     deliverable: "Your product at a public address, with a landing page."
@@ -232,6 +239,7 @@ modules:
   - number: 8
     slug: monetization-pricing
     title: "Monetization & Pricing Psychology"
+    icon: currency-circle-dollar
     skill: "Charging for it"
     summary: "Charge from day one and make paying easy."
     deliverable: "A price, a working checkout and a first offer."
@@ -258,6 +266,7 @@ modules:
   - number: 9
     slug: building-in-public
     title: "Building in Public"
+    icon: megaphone
     skill: "Growing an audience"
     summary: "Turn the process of making products into a way of finding people who care."
     deliverable: "Your first three posts and a sign-up form."
@@ -284,6 +293,7 @@ modules:
   - number: 10
     slug: zero-budget-marketing
     title: "Zero-Budget Marketing Playbooks"
+    icon: magnet
     skill: "Finding the first users"
     summary: "Get your first paying users without spending money on ads."
     deliverable: "One outreach plan and one small free tool."
@@ -310,6 +320,7 @@ modules:
   - number: 11
     slug: content-marketing
     title: "Content Marketing & Social Media Playbooks"
+    icon: film-slate
     skill: "Making repeatable content"
     summary: "Create short-form content you can repeat and that brings people to the product."
     deliverable: "One demo video and the five posts made from it."
@@ -336,6 +347,7 @@ modules:
   - number: 12
     slug: going-serial
     title: "Going Serial — Systems & Scaling"
+    icon: arrows-clockwise
     skill: "Running a small studio"
     summary: "Move from “I built an app” to running a repeatable indie studio."
     deliverable: "A keep, pivot or kill decision, and a starter kit for your next product."

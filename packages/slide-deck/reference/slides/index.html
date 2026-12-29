@@ -12,23 +12,15 @@
   <div class="deck-stage">
     <main class="deck">
 
-      <!-- title, dark -->
-      <section class="slide" data-layout="title" data-theme="ink">
+      <!-- title -->
+      <section class="slide" data-layout="title" data-theme="cover">
         <header class="slide-head">
-          <p class="eyebrow">Reference · title layout, dark</p>
+          <p class="eyebrow">Reference · title layout</p>
           <h1>Every layout and component</h1>
-          <p class="lead">Copy what you need. Any slide can be light or dark.</p>
+          <p class="lead">Copy what you need. Slides can be light, dark or cobalt.</p>
         </header>
         <div class="slide-visual">
-          <svg viewBox="0 0 720 620" role="img" aria-label="Nine app icons. Eight are dashed outlines, ideas nobody has tested. One is solid: a timer that shipped.">
-            <g class="d-dashed">
-              <rect x="72" y="22" width="176" height="176" rx="44" /><rect x="272" y="22" width="176" height="176" rx="44" /><rect x="472" y="22" width="176" height="176" rx="44" />
-              <rect x="72" y="222" width="176" height="176" rx="44" /><rect x="272" y="222" width="176" height="176" rx="44" />
-              <rect x="72" y="422" width="176" height="176" rx="44" /><rect x="272" y="422" width="176" height="176" rx="44" /><rect x="472" y="422" width="176" height="176" rx="44" />
-            </g>
-            <rect class="d-fill" x="460" y="210" width="200" height="200" rx="50" />
-            <path class="d-on-fill" d="M560 258a52 52 0 1 1-52 52M560 310V280" />
-          </svg>
+          <img src="../../../icons/cover-three-shipped.svg" alt="Nine app icons. Six are dashed outlines, ideas nobody has tested. Three are solid, products that shipped." />
         </div>
       </section>
 
@@ -45,7 +37,7 @@
       <section class="slide" data-layout="statement">
         <header class="slide-head">
           <p class="eyebrow">Statement layout</p>
-          <h2>One claim people should remember, with nothing beside it.</h2>
+          <h2>One claim people should <em class="key">remember</em>, with nothing beside it.</h2>
         </header>
       </section>
 
@@ -53,7 +45,7 @@
       <section class="slide" data-layout="diagram">
         <header class="slide-head">
           <p class="eyebrow">Concept colours</p>
-          <h2>Solid is real. Dashed is not proven yet.</h2>
+          <h2><em class="key">Solid is real.</em> Dashed is not proven yet.</h2>
         </header>
         <div class="slide-body">
           <div class="flow" style="gap: 24px">
@@ -91,15 +83,18 @@
         <div class="slide-body">
           <div class="grid-3">
             <div class="card">
+              <img class="icon" src="../../../icons/package.svg" alt="" />
               <h3>Neutral</h3>
               <p>The default. Most cards should look like this.</p>
             </div>
             <div class="card card-risk">
+              <img class="icon" src="../../../icons/heart-break.svg" alt="" />
               <span class="badge badge-risk">Risk</span>
               <h3>Six months, no users</h3>
               <p>Tinted only when the concept is the point.</p>
             </div>
             <div class="card card-draft">
+              <img class="icon" src="../../../icons/lightbulb.svg" alt="" />
               <span class="badge badge-draft">Draft</span>
               <h3>Weekly streaks</h3>
               <p>Dashed, because nobody has asked for it.</p>
@@ -291,15 +286,16 @@ button.addEventListener("click", startTimer);
       </section>
 
       <!-- takeaway -->
-      <section class="slide" data-layout="takeaway" data-theme="ink">
+      <section class="slide" data-layout="takeaway" data-theme="cover">
         <header class="slide-head">
           <p class="eyebrow">Key takeaway</p>
-          <h2>Let one stranger use it before you add anything.</h2>
+          <h2>Let <em class="key">one stranger</em> use it before you add anything.</h2>
         </header>
         <div class="slide-visual">
           <svg viewBox="0 0 380 380" aria-hidden="true">
             <rect class="d-dashed" x="4" y="4" width="250" height="250" rx="62" />
             <rect class="d-fill" x="120" y="120" width="256" height="256" rx="64" />
+            <svg x="178" y="178" width="140" height="140" viewBox="0 0 256 256" color="#2f5bff"><path fill="currentColor" d="M128 40a96 96 0 1 0 96 96a96.11 96.11 0 0 0-96-96m45.66 61.66l-40 40a8 8 0 0 1-11.32-11.32l40-40a8 8 0 0 1 11.32 11.32M96 16a8 8 0 0 1 8-8h48a8 8 0 0 1 0 16h-48a8 8 0 0 1-8-8"/></svg>
           </svg>
         </div>
         <aside class="notes">Land on the one sentence. It matches the closing frame of the video.</aside>

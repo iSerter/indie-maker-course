@@ -18,7 +18,7 @@ Write three before choosing, in words only. They should be three different films
 
 | | |
 | :-- | :-- |
-| Grounds | Desk `#e9edf8` for the world; navy `#101736` for the close |
+| Grounds | Desk `#e9edf8` for the world; cobalt `#2448e0` for the close |
 | Hero size | The main object covers at least 40% of the frame. It is often the app itself, in `.phone` |
 | Type | Bricolage Grotesque 700 for big words, Inter for the rest. Nothing smaller than 40 px |
 | Meaning | Dashed magenta = not proven yet. Solid cobalt = real. Orange = people. Green = money. Red = risk |

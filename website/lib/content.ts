@@ -22,6 +22,8 @@ export interface CourseModule {
   number: number;
   slug: string;
   title: string;
+  /** A file name in packages/icons/, without .svg */
+  icon?: string;
   skill: string;
   summary: string;
   deliverable: string;

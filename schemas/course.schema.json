@@ -116,6 +116,11 @@
             "type": "string",
             "minLength": 3
           },
+          "icon": {
+            "type": "string",
+            "description": "A file name in packages/icons/, without .svg, shown beside the module on the website",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
           "skill": {
             "type": "string",
             "minLength": 3

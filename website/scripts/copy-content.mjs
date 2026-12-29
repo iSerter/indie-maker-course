@@ -14,7 +14,7 @@ const SHOW_DRAFTS = process.env.SHOW_DRAFTS === "1";
 
 fs.rmSync(OUT, { recursive: true, force: true });
 
-for (const file of ["slide-deck/slide-deck.css", "slide-deck/slide-deck.js", "design-tokens/tokens.css", "design-tokens/fonts.css", "design-tokens/fonts"]) {
+for (const file of ["slide-deck/slide-deck.css", "slide-deck/slide-deck.js", "design-tokens/tokens.css", "design-tokens/fonts.css", "design-tokens/fonts", "icons"]) {
   fs.cpSync(path.join(REPO, "packages", file), path.join(OUT, "packages", file), { recursive: true });
 }
 
