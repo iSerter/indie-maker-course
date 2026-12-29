@@ -1,0 +1,360 @@
+id: beginners
+title: "Indie Maker Course for Beginners"
+subtitle: "Find a small idea, build it with AI, put it online and charge for it. No coding needed."
+persona: "Beginners"
+status: planned
+audience: "Anyone who wants to make and sell small digital products and has never written code."
+prerequisites:
+  - "No coding experience needed"
+  - "You can create online accounts and use a web browser with confidence"
+tools:
+  - "A computer and a phone to test on"
+  - "An AI app builder, chosen in Module 5"
+  - "Web hosting and a payment service, chosen in Modules 7 and 8"
+project:
+  name: "Focus Timer"
+  summary: "A 25-minute focus timer that opens instantly, works offline and needs no account. Every module takes it one step further, from an idea to a live product with a paid extra. Copy it, or follow the same steps with your own idea."
+  spec_path: "./project.md"
+
+modules:
+  - number: 1
+    slug: maker-mindset
+    title: "The Serial Indie Maker Mindset"
+    skill: "Betting small, many times"
+    summary: "Shift from building one big startup to shipping a portfolio of small, profitable bets."
+    deliverable: "A one-page maker plan: your two-week deadline and three small ideas."
+    lessons:
+      - ref: core/01-maker-mindset/01-portfolio-strategy
+        title: "The Portfolio Strategy"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/01-maker-mindset/02-what-you-can-build-solo
+        title: "What You Can Actually Build Solo"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/01-maker-mindset/03-two-week-shipping-rule
+        title: "The 2-Week Shipping Rule"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+
+  - number: 2
+    slug: tech-literacy
+    title: "Tech Literacy for Non-Coders"
+    skill: "Knowing the parts of an app"
+    summary: "Learn how software works, so you can talk to AI tools like a product manager."
+    deliverable: "A labelled sketch of your app: what the user sees, what is saved and where it is saved."
+    lessons:
+      - ref: beginners/02-tech-literacy/01-frontend-vs-backend
+        title: "Frontend vs. Backend Explained Simply"
+        track: beginners
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: beginners/02-tech-literacy/02-databases-auth-storage
+        title: "Databases, Auth & Object Storage"
+        track: beginners
+        kind: concept
+        duration_target_sec: 300
+        status: planned
+      - ref: beginners/02-tech-literacy/03-complexity-ladder
+        title: "The Complexity Ladder"
+        track: beginners
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: beginners/02-tech-literacy/04-apis-and-webhooks
+        title: "APIs & Webhooks in Plain English"
+        track: beginners
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+
+  - number: 3
+    slug: finding-winner-ideas
+    title: "Finding Winner Ideas"
+    skill: "Spotting paid problems"
+    summary: "Stop guessing and find problems people already pay to solve."
+    deliverable: "One validated idea, scoped to a single screen."
+    lessons:
+      - ref: core/03-finding-winner-ideas/01-itch-vs-complaints
+        title: "Scratching Your Own Itch vs. Mining Complaints"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/03-finding-winner-ideas/02-boring-and-profitable
+        title: "The “Boring & Profitable” Filter"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/03-finding-winner-ideas/03-48-hour-validation
+        title: "48-Hour Validation Before Building"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/03-finding-winner-ideas/04-weekend-mvp
+        title: "Scoping the “Weekend MVP”"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+
+  - number: 4
+    slug: ui-ux-that-sells
+    title: "UI/UX That Makes Apps Look Expensive & Sell"
+    skill: "Making it look trustworthy"
+    summary: "Learn the few design rules that create most of the perceived value."
+    deliverable: "A redesigned main screen, with a before and after."
+    lessons:
+      - ref: core/04-ui-ux-that-sells/01-trust-at-first-glance
+        title: "The “Trust at First Glance” Formula"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/04-ui-ux-that-sells/02-60-second-aha
+        title: "Designing the 60-Second “Aha!” Moment"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/04-ui-ux-that-sells/03-copying-layouts-ethically
+        title: "Copying Layouts Ethically"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/04-ui-ux-that-sells/04-micro-interactions-polish
+        title: "Micro-Interactions & Polish"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+
+  - number: 5
+    slug: ai-toolkit
+    title: "The AI & Vibe Coding Toolkit"
+    skill: "Setting up to build"
+    summary: "Set up a clean, beginner-friendly way of building with AI."
+    deliverable: "A chosen tool and a written blueprint for your app."
+    lessons:
+      - ref: beginners/05-ai-toolkit/01-choosing-your-lane
+        title: "Choosing Your Vibe Coding Lane"
+        track: beginners
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: beginners/05-ai-toolkit/02-product-blueprint-prompt
+        title: "Writing a “Product Blueprint” Prompt"
+        track: beginners
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: beginners/05-ai-toolkit/03-ai-context-and-memory
+        title: "Managing AI Context & Memory"
+        track: beginners
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+
+  - number: 6
+    slug: first-mvp
+    title: "Vibe Coding Your First MVP"
+    skill: "Building without syntax"
+    summary: "Go from a blank screen to a working prototype without knowing how to code."
+    deliverable: "A working prototype that does one thing, with a saved checkpoint."
+    lessons:
+      - ref: beginners/06-first-mvp/01-core-loop-first
+        title: "Building the Core Loop First"
+        track: beginners
+        kind: build
+        duration_target_sec: 300
+        status: planned
+      - ref: beginners/06-first-mvp/02-debugging-without-code
+        title: "Debugging Without Knowing Code"
+        track: beginners
+        kind: build
+        duration_target_sec: 240
+        status: planned
+      - ref: beginners/06-first-mvp/03-simple-backups
+        title: "Never Lose Your Work: Simple Backups"
+        track: beginners
+        kind: build
+        duration_target_sec: 180
+        status: planned
+      - ref: beginners/06-first-mvp/04-testing-like-a-user
+        title: "Testing Like a Real User"
+        track: beginners
+        kind: build
+        duration_target_sec: 180
+        status: planned
+
+  - number: 7
+    slug: releasing-publishing
+    title: "Releasing & Publishing to the World"
+    skill: "Getting it live"
+    summary: "Cross the finish line from “it works on my computer” to a live address or store listing."
+    deliverable: "Your product at a public address, with a landing page."
+    lessons:
+      - ref: core/07-releasing-publishing/01-web-vs-app-stores
+        title: "Web vs. App Store vs. Play Store"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/07-releasing-publishing/02-domains-hosting-deploys
+        title: "Domains, Hosting & One-Click Deploys"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/07-releasing-publishing/03-landing-pages-store-assets
+        title: "High-Converting Landing Pages & Store Assets"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/07-releasing-publishing/04-launch-day-playbook
+        title: "Launch Day Playbook"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+
+  - number: 8
+    slug: monetization-pricing
+    title: "Monetization & Pricing Psychology"
+    skill: "Charging for it"
+    summary: "Charge from day one and make paying easy."
+    deliverable: "A price, a working checkout and a first offer."
+    lessons:
+      - ref: core/08-monetization-pricing/01-picking-your-business-model
+        title: "Picking Your Business Model"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/08-monetization-pricing/02-payments-without-headaches
+        title: "Setting Up Payments Without Headaches"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/08-monetization-pricing/03-paywalls-and-offers
+        title: "Paywalls & Offers That Convert"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+
+  - number: 9
+    slug: building-in-public
+    title: "Building in Public"
+    skill: "Growing an audience"
+    summary: "Turn the process of making products into a way of finding people who care."
+    deliverable: "Your first three posts and a sign-up form."
+    lessons:
+      - ref: core/09-building-in-public/01-zero-followers
+        title: "Starting from Zero Followers"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/09-building-in-public/02-four-content-pillars
+        title: "The 4 Content Pillars of Building in Public"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/09-building-in-public/03-viewers-to-email-list
+        title: "Turning Viewers into an Email List"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+
+  - number: 10
+    slug: zero-budget-marketing
+    title: "Zero-Budget Marketing Playbooks"
+    skill: "Finding the first users"
+    summary: "Get your first paying users without spending money on ads."
+    deliverable: "One outreach plan and one small free tool."
+    lessons:
+      - ref: core/10-zero-budget-marketing/01-engineering-as-marketing
+        title: "Engineering-as-Marketing"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/10-zero-budget-marketing/02-niche-community-outreach
+        title: "Niche Community Outreach"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/10-zero-budget-marketing/03-basic-seo-and-aso
+        title: "Basic SEO & App Store Optimization (ASO)"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+
+  - number: 11
+    slug: content-marketing
+    title: "Content Marketing & Social Media Playbooks"
+    skill: "Making repeatable content"
+    summary: "Create short-form content you can repeat and that brings people to the product."
+    deliverable: "One demo video and the five posts made from it."
+    lessons:
+      - ref: core/11-content-marketing/01-breakout-demo-video
+        title: "The Anatomy of a Breakout Demo Video"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/11-content-marketing/02-faceless-vs-founder-led
+        title: "Faceless vs. Founder-Led Content"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/11-content-marketing/03-one-to-five-repurposing
+        title: "The 1-to-5 Repurposing System"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+
+  - number: 12
+    slug: going-serial
+    title: "Going Serial — Systems & Scaling"
+    skill: "Running a small studio"
+    summary: "Move from “I built an app” to running a repeatable indie studio."
+    deliverable: "A keep, pivot or kill decision, and a starter kit for your next product."
+    lessons:
+      - ref: core/12-going-serial/01-keep-pivot-kill
+        title: "Keep, Pivot, or Kill?"
+        track: core
+        kind: concept
+        duration_target_sec: 240
+        status: planned
+      - ref: core/12-going-serial/02-reusable-boilerplate
+        title: "Building Your Reusable Boilerplate"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned
+      - ref: core/12-going-serial/03-multiple-products-no-burnout
+        title: "Managing Multiple Products Without Burnout"
+        track: core
+        kind: concept
+        duration_target_sec: 180
+        status: planned

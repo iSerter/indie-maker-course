@@ -1,0 +1,21 @@
+# Task 1: Pilot module
+
+Take Module 1, `core/01-maker-mindset`, all the way through, so the format is settled before it is repeated 38 times.
+
+1. `01-portfolio-strategy` (3 min)
+2. `02-what-you-can-build-solo` (4 min)
+3. `03-two-week-shipping-rule` (3 min)
+
+## Work
+
+- [ ] Settle the open questions at the top of the [curriculum](../docs/curriculum/beginners-curriculum.md)
+- [ ] Write lesson 1: tutorial, then slides. Ilyas reviews it before the others start
+- [ ] Update the template, workflow guide and skills with what lesson 1 taught us
+- [ ] Write lessons 2 and 3
+- [ ] Give lesson 1 to two people who don't code, and note where they get lost
+- [ ] Make the video for lesson 1
+- [ ] Ilyas sets the lessons to `published`
+
+## Done when
+
+Ilyas is happy for every other lesson to look and read like these.
