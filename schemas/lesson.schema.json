@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://indie-maker-course.local/schemas/lesson.schema.json",
+  "title": "Lesson Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "track",
+    "kind",
+    "duration_target_sec",
+    "status",
+    "summary",
+    "deliverables",
+    "tags",
+    "prerequisites"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+/[0-9]{2}-[a-z0-9-]+/[0-9]{2}-[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "track": {
+      "type": "string",
+      "description": "One of modules/tracks.yaml, checked by pnpm validate",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "concept",
+        "build"
+      ]
+    },
+    "duration_target_sec": {
+      "type": "integer",
+      "minimum": 120,
+      "maximum": 300
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planned",
+        "drafting",
+        "in_review",
+        "published"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10
+    },
+    "deliverables": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tutorial",
+        "slides",
+        "video"
+      ],
+      "properties": {
+        "tutorial": {
+          "type": "boolean"
+        },
+        "slides": {
+          "type": "boolean"
+        },
+        "video": {
+          "type": "boolean"
+        }
+      }
+    },
+    "youtube_id": {
+      "type": "string",
+      "description": "Video id from the YouTube URL, added once the video is uploaded",
+      "pattern": "^[A-Za-z0-9_-]{11}$"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

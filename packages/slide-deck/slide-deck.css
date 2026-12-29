@@ -1,0 +1,1087 @@
+/*
+ * Indie Maker Course — Slide Deck
+ *
+ * Every slide is a fixed 1920x1080 canvas that slide-deck.js scales as a whole, so the
+ * stage, the overview, print and the HyperFrames videos all share the same pixel values.
+ * Write sizes in px, never vw. See reference/slides/index.html for every layout.
+ *
+ * Visual rule: SOLID outlines are real (built, shipped, paid for), DASHED ones are not proven
+ * yet (an idea, a guess, an unchecked AI draft). Colour only ever carries the meanings in
+ * tokens.json; it is never decoration.
+ */
+
+@import url("../design-tokens/fonts.css");
+@import url("../design-tokens/tokens.css");
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--imc-bg-canvas);
+  color: var(--imc-text-primary);
+  font-family: var(--imc-font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Stage ─────────────────────────────────────────────────────────────────── */
+
+.deck-stage {
+  height: 100%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+/* slide-deck.js wraps each .slide in a .slide-frame and sets --scale */
+.slide-frame {
+  display: none;
+  position: relative;
+  width: calc(1920px * var(--scale, 1));
+  height: calc(1080px * var(--scale, 1));
+  overflow: hidden;
+}
+
+.slide-frame.is-active {
+  display: block;
+}
+
+.slide {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  padding: 104px var(--imc-space-margin) 128px;
+  display: flex;
+  flex-direction: column;
+  background: var(--imc-bg-canvas);
+  color: var(--imc-text-primary);
+  font-size: var(--imc-size-body);
+  line-height: 1.45;
+  letter-spacing: var(--imc-tracking-body);
+  overflow: hidden;
+}
+
+.slide-frame > .slide {
+  transform: scale(var(--scale, 1));
+  transform-origin: 0 0;
+}
+
+.slide-foot {
+  position: absolute;
+  left: var(--imc-space-margin);
+  right: var(--imc-space-margin);
+  bottom: 52px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--imc-text-muted);
+}
+
+/* ── Type ──────────────────────────────────────────────────────────────────── */
+
+.slide :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote) {
+  margin: 0;
+}
+
+.slide :where(h1, h2, h3) {
+  font-family: var(--imc-font-display);
+  font-weight: 700;
+  color: var(--imc-text-primary);
+  text-wrap: balance;
+}
+
+.slide :where(h1) {
+  font-size: var(--imc-size-h1);
+  line-height: 1.04;
+  letter-spacing: var(--imc-tracking-display);
+}
+
+.slide :where(h2) {
+  font-size: var(--imc-size-h2);
+  line-height: 1.1;
+  letter-spacing: var(--imc-tracking-heading);
+}
+
+.slide :where(h3) {
+  font-size: var(--imc-size-h3);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.slide :where(p, li, dd) {
+  color: var(--imc-text-secondary);
+  text-wrap: pretty;
+}
+
+.slide :where(strong) {
+  font-weight: 600;
+  color: var(--imc-text-primary);
+}
+
+.eyebrow {
+  font-size: var(--imc-size-label);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--imc-text-muted);
+}
+
+.lead {
+  font-size: var(--imc-size-lead);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  max-width: 32em;
+}
+
+/* ── Slide structure: a head pinned top-left, a body that fills the rest ───── */
+
+.slide .lead {
+  text-wrap: balance;
+}
+
+.slide-head {
+  display: grid;
+  gap: 18px;
+  max-width: 1400px;
+}
+
+.slide-head .lead {
+  margin-top: 6px;
+}
+
+.slide-body {
+  flex: 1;
+  min-height: 0;
+  margin-top: var(--imc-space-6);
+  display: grid;
+  align-content: center;
+}
+
+/* title: words left, one visual right */
+.slide[data-layout="title"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 720px;
+  align-items: center;
+  gap: 72px;
+}
+
+.slide[data-layout="title"] .slide-head {
+  gap: 36px;
+}
+
+.slide[data-layout="title"] .slide-visual {
+  width: 720px;
+}
+
+.slide-visual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* section and statement: one thought, large */
+.slide:is([data-layout="section"], [data-layout="statement"], [data-layout="takeaway"]) {
+  justify-content: center;
+}
+
+.slide:is([data-layout="section"], [data-layout="statement"]) .slide-head {
+  gap: 32px;
+}
+
+.slide[data-layout="section"] h2 {
+  font-size: var(--imc-size-display);
+  line-height: 1.04;
+  letter-spacing: var(--imc-tracking-display);
+}
+
+.slide[data-layout="statement"] h2 {
+  font-size: 104px;
+  line-height: 1.04;
+  letter-spacing: var(--imc-tracking-display);
+}
+
+.slide[data-layout="takeaway"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  align-items: center;
+  gap: 120px;
+}
+
+.slide[data-layout="takeaway"] .slide-head {
+  gap: 36px;
+}
+
+.slide[data-layout="takeaway"] h2 {
+  font-size: 100px;
+  line-height: 1.04;
+  letter-spacing: var(--imc-tracking-display);
+}
+
+/* visual: one picture owns the whole canvas; the head sits on top of it.
+   Keep the heading to one line and start the art at y = 230 or lower */
+.slide[data-layout="visual"] > .slide-visual {
+  position: absolute;
+  inset: 0;
+}
+
+.slide[data-layout="visual"] > .slide-visual > svg {
+  width: 1920px;
+  height: 1080px;
+}
+
+.slide[data-layout="visual"] > .slide-head {
+  max-width: none;
+  position: relative;
+  z-index: 1;
+}
+
+/* Pieces for visual slides. Place them with .abs and inline left, top and width */
+.abs { position: absolute; }
+.mono { font-family: var(--imc-font-mono); }
+.desk { background: var(--imc-bg-surface); }
+
+/* A real thing lying on the desk: a receipt, a message, a page */
+.paper {
+  position: absolute;
+  background: #fff;
+  color: #131a35;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgb(16 23 54 / 8%), 0 30px 70px rgb(16 23 54 / 14%);
+}
+
+/* The number or word a slide is about, 160px or larger */
+.huge {
+  font-family: var(--imc-font-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* A stamp across a paper; angle it with rotate */
+.stamp {
+  --stamp: color-mix(in srgb, var(--imc-money) 62%, var(--imc-money-ink));
+  position: absolute;
+  padding: 8px 32px 14px;
+  border: 10px solid var(--stamp);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--stamp);
+  font-family: var(--imc-font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+@media print {
+  .paper { box-shadow: 0 0 0 2px var(--imc-border-subtle); }
+}
+
+/* ── Grids and panels ──────────────────────────────────────────────────────── */
+
+.grid-2,
+.grid-3 {
+  display: grid;
+  gap: var(--imc-space-4);
+  align-items: stretch;
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--imc-space-2);
+  min-height: 360px;
+  padding: 44px;
+  border-radius: var(--imc-radius-lg);
+  background: var(--imc-bg-surface);
+}
+
+.card h3 {
+  margin-top: auto;
+}
+
+/* ── Concepts: one class sets the colour, components read --c-* ────────────── */
+
+.is-product,
+.card-product,
+.badge-product {
+  --c: var(--imc-product);
+  --c-ink: var(--imc-product-ink);
+  --c-soft: var(--imc-product-soft);
+  --c-border: var(--imc-product-border);
+}
+
+.is-draft,
+.card-draft,
+.badge-draft {
+  --c: var(--imc-draft);
+  --c-ink: var(--imc-draft-ink);
+  --c-soft: var(--imc-draft-soft);
+  --c-border: var(--imc-draft-border);
+  --c-line: dashed;
+}
+
+.is-money,
+.card-money,
+.badge-money {
+  --c: var(--imc-money);
+  --c-ink: var(--imc-money-ink);
+  --c-soft: var(--imc-money-soft);
+  --c-border: var(--imc-money-border);
+}
+
+.is-audience,
+.card-audience,
+.badge-audience {
+  --c: var(--imc-audience);
+  --c-ink: var(--imc-audience-ink);
+  --c-soft: var(--imc-audience-soft);
+  --c-border: var(--imc-audience-border);
+}
+
+.is-risk,
+.card-risk,
+.badge-risk {
+  --c: var(--imc-risk);
+  --c-ink: var(--imc-risk-ink);
+  --c-soft: var(--imc-risk-soft);
+  --c-border: var(--imc-risk-border);
+}
+
+.card:is([class*="card-"]) {
+  background: var(--c-soft);
+}
+
+.card-draft {
+  border: var(--imc-stroke-line) dashed var(--c);
+}
+
+/* A quiet label: a small shape and a word. Each concept has its own shape, so colour is never the only cue */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  font-size: var(--imc-size-label);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--c-ink, var(--imc-text-secondary));
+}
+
+.badge::before {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: var(--imc-stroke-line) var(--c-line, solid) var(--c, var(--imc-border-strong));
+  border-radius: 6px;
+}
+
+.badge:is(.badge-draft, .badge-audience, .badge-money)::before {
+  border-radius: 50%;
+}
+
+.badge-money::before {
+  background: var(--c);
+}
+
+.badge-risk::before {
+  width: 17px;
+  height: 17px;
+  margin-inline: 2px;
+  border-radius: 3px;
+  rotate: 45deg;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 36px;
+}
+
+/* ── Flow: nodes joined by links, optionally inside an envelope ────────────── */
+
+.flow {
+  display: flex;
+  align-items: stretch;
+}
+
+.node {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 300px;
+  padding: 34px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: var(--imc-stroke-line) var(--c-line, solid) var(--c, var(--imc-border-strong));
+  border-radius: var(--imc-radius-md);
+  background: var(--imc-bg-canvas);
+}
+
+.node.is-draft {
+  border-radius: 72px;
+  padding-inline: 44px;
+  background: var(--c-soft);
+}
+
+.node .badge {
+  margin-bottom: 40px;
+}
+
+.node p {
+  font-size: 28px;
+  line-height: 1.38;
+}
+
+.link {
+  flex: 0 0 64px;
+  align-self: center;
+  position: relative;
+  height: var(--imc-stroke-line);
+  margin: 0 10px;
+  background: var(--imc-text-primary);
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  right: 1px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border: solid var(--imc-text-primary);
+  border-width: var(--imc-stroke-line) var(--imc-stroke-line) 0 0;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.envelope {
+  flex: 3.4 1 0;
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  padding: 96px 44px 48px;
+}
+
+/* The frame is its own element so it can be revealed after what it contains */
+.envelope-frame {
+  position: absolute;
+  inset: 0;
+  border: var(--imc-stroke-frame) solid var(--imc-product);
+  border-radius: 40px;
+  pointer-events: none;
+}
+
+.envelope-label {
+  position: absolute;
+  left: 39px;
+  top: 30px;
+  font-size: var(--imc-size-label);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--imc-product-ink);
+}
+
+/* Beside an envelope, align outer nodes and links with the nodes inside it */
+.flow:has(> .envelope) > :is(.node, .link) {
+  margin-block: 96px 48px;
+}
+
+/* ── Comparison table: the same questions asked of both sides ──────────────── */
+
+.compare {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  text-align: left;
+}
+
+.compare :is(th, td) {
+  padding: 38px 40px;
+  vertical-align: top;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.38;
+  color: var(--imc-text-secondary);
+}
+
+.compare tbody tr + tr > * {
+  border-top: var(--imc-stroke-hairline) solid var(--imc-border-subtle);
+}
+
+.compare thead th {
+  border-top: var(--imc-stroke-frame) solid transparent;
+  font-size: var(--imc-size-h3);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--imc-text-primary);
+}
+
+.compare tr > :first-child {
+  width: 300px;
+  padding-left: 0;
+  color: var(--imc-text-muted);
+}
+
+.compare .is-pick {
+  color: var(--imc-text-primary);
+  background: var(--imc-product-soft);
+  border-inline: var(--imc-stroke-frame) solid var(--imc-product);
+}
+
+.compare thead .is-pick {
+  border-top: var(--imc-stroke-frame) solid var(--imc-product);
+  border-radius: var(--imc-radius-lg) var(--imc-radius-lg) 0 0;
+}
+
+.compare tbody tr:last-child .is-pick {
+  border-bottom: var(--imc-stroke-frame) solid var(--imc-product);
+  border-radius: 0 0 var(--imc-radius-lg) var(--imc-radius-lg);
+}
+
+/* An inset line, so the row rule never cuts into the frame */
+.compare tbody tr + tr > .is-pick {
+  border-top: 0;
+  padding-top: 40px;
+  box-shadow: inset 0 var(--imc-stroke-hairline) var(--imc-product-border);
+}
+
+/* ── Code: always a dark panel, set data-theme="ink" on the figure ─────────── */
+
+.slide[data-layout="code"] .slide-body {
+  grid-template-columns: minmax(0, 1fr) 440px;
+  gap: 72px;
+  align-items: center;
+}
+
+.slide[data-layout="code"] .slide-body > .code:only-child {
+  grid-column: 1 / -1;
+}
+
+.slide .grid-2 .code :is(pre, .code-error) {
+  font-size: 28px;
+}
+
+/* With the full width to itself, code can be larger (up to about 11 lines) */
+.slide[data-layout="code"] .code:only-child pre {
+  font-size: 30px;
+}
+
+.code {
+  min-width: 0;
+  border-radius: var(--imc-radius-lg);
+  background: var(--imc-bg-code);
+  color: var(--imc-syntax-plain);
+  overflow: hidden;
+}
+
+.code figcaption {
+  padding: 26px 44px 0;
+  font-family: var(--imc-font-mono);
+  font-size: 22px;
+  color: var(--imc-text-muted);
+}
+
+.code pre {
+  margin: 0;
+  padding: 26px 0 36px;
+  font-family: var(--imc-font-mono);
+  font-size: var(--imc-size-code);
+  line-height: 1.5;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  tab-size: 2;
+}
+
+.code pre code {
+  font: inherit;
+}
+
+.code .line {
+  display: block;
+  min-height: 1.5em;
+  padding: 0 44px;
+}
+
+.code .has-focus .line:not(.is-focus) {
+  opacity: 0.6;
+}
+
+.code .has-focus .line.is-focus {
+  background: var(--imc-product-soft);
+  box-shadow: inset 6px 0 var(--imc-product);
+}
+
+.tok-keyword { color: var(--imc-syntax-keyword); }
+.tok-string { color: var(--imc-syntax-string); }
+.tok-number { color: var(--imc-syntax-number); }
+.tok-comment { color: var(--imc-syntax-comment); }
+
+.slide :where(p, li, td, dd) code {
+  font-family: var(--imc-font-mono);
+  font-size: 0.9em;
+  letter-spacing: 0;
+  color: var(--imc-text-primary);
+}
+
+.code-notes {
+  display: grid;
+  gap: 44px;
+}
+
+.code-notes h3 {
+  margin-bottom: 10px;
+}
+
+/* What the program printed when it failed, pinned to the bottom of the panel */
+.code {
+  display: flex;
+  flex-direction: column;
+}
+
+.code-error {
+  margin-top: auto;
+  padding: 30px 44px 34px;
+  background: var(--imc-risk-soft);
+  font-family: var(--imc-font-mono);
+  font-size: var(--imc-size-code);
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.slide .code-error {
+  color: var(--imc-risk-ink);
+}
+
+/* ── Prompt: what you ask the AI, and what comes back ──────────────────────── */
+
+.slide[data-layout="prompt"] .slide-body {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: stretch;
+}
+
+/* Your words: solid, because you wrote them. Mark the part that matters with <mark> */
+.you-ask {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-height: 500px;
+  padding: 52px 56px;
+  border-radius: 48px 48px 12px 48px;
+  background: var(--imc-bg-surface);
+}
+
+.you-ask p:not(.badge) {
+  font-size: 34px;
+  line-height: 1.42;
+  color: var(--imc-text-primary);
+}
+
+.you-ask mark {
+  padding: 2px 8px;
+  margin-inline: -8px;
+  border-radius: 8px;
+  background: var(--imc-product-border);
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.you-ask + .ai-says {
+  border-radius: 48px 48px 48px 12px;
+}
+
+/* The AI's words or work: dashed, because nobody has checked them yet */
+.ai-says {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 500px;
+  padding: 52px 56px;
+  border: var(--imc-stroke-line) dashed var(--imc-draft);
+  border-radius: 72px;
+  background: var(--imc-draft-soft);
+}
+
+.ai-says blockquote {
+  font-size: 42px;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  color: var(--imc-text-primary);
+}
+
+/* ── Trace: one real input followed through every stage ────────────────────── */
+
+.trace {
+  list-style: none;
+  padding: 0;
+  display: grid;
+}
+
+.trace > li {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) 700px;
+  align-items: center;
+  gap: 40px;
+  padding: 28px 0;
+  border-top: var(--imc-stroke-hairline) solid var(--imc-border-subtle);
+}
+
+.trace > li:last-child {
+  border-bottom: var(--imc-stroke-hairline) solid var(--imc-border-subtle);
+}
+
+.trace p {
+  color: var(--imc-text-primary);
+}
+
+.trace code {
+  padding: 18px 26px;
+  border: var(--imc-stroke-hairline) var(--c-line, solid) var(--c-border);
+  border-radius: 14px;
+  background: var(--c-soft);
+  font-family: var(--imc-font-mono);
+  font-size: 24px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--imc-text-primary);
+}
+
+/* ── Device frames: show the real app, not a description of it ─────────────── */
+
+/* <div class="phone"><div class="screen">…</div></div>, 420x860 unless you set --w */
+.phone {
+  --w: 420px;
+  width: var(--w);
+  aspect-ratio: 420 / 860;
+  padding: 14px;
+  border-radius: calc(var(--w) * 0.16);
+  background: #131a35;
+  box-shadow: 0 0 0 2px var(--imc-border-strong), 0 40px 80px rgb(16 23 54 / 22%);
+}
+
+.phone > .screen {
+  height: 100%;
+  border-radius: calc(var(--w) * 0.16 - 14px);
+}
+
+/* <div class="browser"><p class="address">…</p><div class="screen">…</div></div> */
+.browser {
+  display: flex;
+  flex-direction: column;
+  border: var(--imc-stroke-line) solid var(--imc-border-strong);
+  border-radius: 24px;
+  background: var(--imc-bg-surface);
+  overflow: hidden;
+}
+
+.browser > .address {
+  align-self: stretch;
+  margin: 14px 18px;
+  padding: 10px 24px;
+  border-radius: var(--imc-radius-pill);
+  background: var(--imc-bg-canvas);
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--imc-text-muted);
+}
+
+.browser > .screen {
+  flex: 1;
+}
+
+.screen {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  color: #131a35;
+}
+
+/* An app that is only imagined so far */
+:is(.phone, .browser).is-draft {
+  border: var(--imc-stroke-frame) dashed var(--imc-draft);
+  background: var(--imc-draft-soft);
+  box-shadow: none;
+}
+
+:is(.phone, .browser).is-draft > .screen {
+  background: none;
+  color: var(--imc-draft-ink);
+}
+
+/* ── Plain lists ───────────────────────────────────────────────────────────── */
+
+.slide :where(ul, ol):not(.trace) {
+  display: grid;
+  gap: 18px;
+  padding-left: 1.1em;
+}
+
+.slide li::marker {
+  color: var(--imc-text-muted);
+}
+
+/* ── SVG diagram helpers (title mark and custom diagrams) ──────────────────── */
+
+.d-solid { fill: none; stroke: var(--imc-product); stroke-width: 6; }
+.d-dashed { fill: var(--imc-draft-soft); stroke: var(--imc-draft); stroke-width: 4; stroke-dasharray: 14 12; stroke-linecap: round; }
+.d-maybe { fill: none; stroke: var(--imc-draft); stroke-width: 3; stroke-dasharray: 3 12; stroke-linecap: round; }
+.d-fill { fill: var(--imc-product); }
+.d-on-fill { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; }
+.d-line { fill: none; stroke: var(--imc-text-primary); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.d-stop { fill: none; stroke: var(--imc-text-muted); stroke-width: 4; stroke-linecap: round; }
+.d-port { fill: var(--imc-bg-canvas); stroke: var(--imc-product); stroke-width: 6; }
+.d-text { font: 500 24px var(--imc-font-body); fill: var(--imc-text-secondary); }
+.d-text-product { fill: var(--imc-product-ink); font-weight: 600; }
+.d-text-draft { fill: var(--imc-draft-ink); font-weight: 600; }
+
+/* ── Steps ─────────────────────────────────────────────────────────────────── */
+
+.step {
+  transition:
+    opacity var(--imc-motion-normal) var(--imc-motion-ease-out),
+    translate var(--imc-motion-normal) var(--imc-motion-ease-out);
+}
+
+.is-ready .step:not(.is-revealed) {
+  opacity: 0;
+  translate: 0 12px;
+}
+
+/* A link belongs to the node it points at */
+.link {
+  transition: opacity var(--imc-motion-normal) var(--imc-motion-ease-out);
+}
+
+.is-ready .link:has(+ .step:not(.is-revealed)) {
+  opacity: 0;
+}
+
+.slide .notes {
+  display: none;
+}
+
+/* ── Controls ──────────────────────────────────────────────────────────────── */
+
+.deck-hud {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 50;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid var(--imc-border-subtle);
+  border-radius: var(--imc-radius-pill);
+  background: var(--imc-bg-elevated);
+  box-shadow: var(--imc-shadow-float);
+  font-size: 14px;
+  color: var(--imc-text-secondary);
+  transition: opacity var(--imc-motion-normal) var(--imc-motion-ease-out);
+}
+
+.is-idle .deck-hud:not(:focus-within) {
+  opacity: 0;
+}
+
+.is-idle {
+  cursor: none;
+}
+
+.is-embed .deck-hud {
+  display: none;
+}
+
+.deck-btn {
+  appearance: none;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--imc-radius-pill);
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: inherit;
+  cursor: pointer;
+}
+
+.deck-btn:hover,
+.deck-btn[aria-pressed="true"] {
+  background: var(--imc-bg-surface);
+  color: var(--imc-text-primary);
+}
+
+.deck-btn svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.deck-btn[data-action="prev"],
+.deck-btn[data-action="next"] {
+  padding: 0 10px;
+}
+
+.deck-counter {
+  min-width: 56px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--imc-product);
+  outline-offset: 2px;
+}
+
+.deck-notes-drawer {
+  position: fixed;
+  right: 20px;
+  bottom: 76px;
+  z-index: 60;
+  width: min(440px, calc(100vw - 40px));
+  max-height: 45vh;
+  overflow: auto;
+  padding: 20px 24px;
+  border: 1px solid var(--imc-border-subtle);
+  border-radius: var(--imc-radius-md);
+  background: var(--imc-bg-elevated);
+  box-shadow: var(--imc-shadow-float);
+}
+
+.deck-notes-drawer[hidden] {
+  display: none;
+}
+
+.deck-notes-drawer h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.deck-notes-drawer p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--imc-text-secondary);
+}
+
+/* ── Overview ──────────────────────────────────────────────────────────────── */
+
+.is-overview .deck-stage {
+  display: block;
+  overflow: auto;
+  padding: 40px 40px 100px;
+  background: var(--imc-bg-surface);
+}
+
+.is-overview .deck {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr));
+  gap: 28px;
+}
+
+.is-overview .slide-frame {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--imc-border-subtle);
+  cursor: pointer;
+}
+
+.is-overview .slide-frame:is(.is-active, :hover) {
+  box-shadow: 0 0 0 3px var(--imc-product);
+}
+
+.is-overview .slide :is(.step, .link) {
+  opacity: 1 !important;
+  translate: none !important;
+  transition: none;
+}
+
+/* ── Print: one 16:9 page per slide ────────────────────────────────────────── */
+
+@media print {
+  @page {
+    size: 1920px 1080px;
+    margin: 0;
+  }
+
+  html,
+  body,
+  .deck-stage {
+    display: block !important;
+    height: auto;
+    padding: 0 !important;
+    overflow: visible;
+  }
+
+  .deck {
+    display: block !important;
+  }
+
+  .deck-hud,
+  .deck-notes-drawer {
+    display: none !important;
+  }
+
+  .slide-frame {
+    display: block !important;
+    width: 1920px !important;
+    height: 1080px !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .slide-frame + .slide-frame {
+    break-before: page;
+  }
+
+  .slide-frame > .slide {
+    transform: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .slide :is(.step, .link) {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

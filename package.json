@@ -1,0 +1,38 @@
+{
+  "name": "indie-maker-course",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Free Indie Maker courses, one per persona, starting with beginners: Markdown tutorials, HTML/CSS/JS slide decks and HyperFrames videos.",
+  "license": "GPL-3.0-only",
+  "author": "Ilyas Serter (https://www.iserter.com)",
+  "type": "module",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "validate": "node tooling/validate.mjs",
+    "status": "node tooling/status.mjs",
+    "new:module": "node tooling/scaffold.mjs module",
+    "new:lesson": "node tooling/scaffold.mjs lesson",
+    "new:video": "node tooling/scaffold.mjs video",
+    "lesson:status": "node tooling/set-status.mjs",
+    "tokens:sync": "node tooling/sync-tokens.mjs",
+    "slides:dev": "node packages/slide-deck/dev-server.mjs",
+    "site:dev": "pnpm --filter website dev",
+    "site:build": "pnpm --filter website build",
+    "look": "node tooling/look.mjs",
+    "video:check": "node tooling/video.mjs check",
+    "video:lint": "node tooling/video.mjs lint",
+    "video:preview": "node tooling/video.mjs preview",
+    "video:snapshot": "node tooling/video.mjs snapshot",
+    "video:voice": "node tooling/voiceover.mjs",
+    "video:music": "node tooling/music.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "yaml": "^2.7.1"
+  }
+}

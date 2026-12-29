@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# HyperFrames rendered outputs, rebuildable audio & local artifacts
+# Keep source compositions, SPEC.md, hyperframes.json, and small static assets in git.
+**/video/**/*.mp4
+**/video/**/*.mov
+**/video/**/*.webm
+**/video/**/*.mp3
+**/video/**/*.wav
+**/video/out/
+**/video/renders/
+.hyperframes/
+**/.hyperframes/
+**/video/**/.thumbnails/
+**/video/**/.waveform-cache/
+**/video/**/.takes/
+
+# Pictures from `pnpm look`
+.look/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+dist/
+build/
+
+# Logs & temporary files
+*.log
+tmp/
+.tmp/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/settings.json
+
+# Website build output and copied decks
+website/.next/
+website/out/
+website/public/content/
+website/next-env.d.ts
+*.tsbuildinfo

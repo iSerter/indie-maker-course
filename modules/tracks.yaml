@@ -1,0 +1,4 @@
+# The only list of tracks. Each key is a folder in modules/ and the first part of a lesson ref.
+# "core" lessons suit every persona. Add one line here for each new persona course.
+core: Core
+beginners: For Beginners
