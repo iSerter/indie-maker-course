@@ -1,0 +1,90 @@
+/* Shared look of the film: a light desk, the real app in a phone, and navy for the close. */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #e9edf8;
+  font-family: var(--imc-font-body);
+  font-optical-sizing: none; /* marks and masks are measured against the text cut of Inter */
+  color: var(--imc-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+}
+
+/* Every scene: one full-frame stage that owns its ground colour */
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #e9edf8;
+}
+
+.stage > .world {
+  position: absolute;
+  inset: 0;
+}
+
+.abs {
+  position: absolute;
+}
+
+.paper {
+  position: absolute;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(16, 23, 54, 0.06), 0 30px 60px rgba(16, 23, 54, 0.14);
+}
+
+.mono {
+  font-family: var(--imc-font-mono);
+  font-variant-ligatures: none;
+  letter-spacing: -0.01em;
+}
+
+.big {
+  font-family: var(--imc-font-display);
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1;
+}
+
+/* The app. Scenes put a .screen inside */
+.phone {
+  position: absolute;
+  padding: 18px;
+  border-radius: 84px;
+  background: #131a35;
+  box-shadow: 0 30px 70px rgba(16, 23, 54, 0.22);
+}
+
+.phone > .screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 66px;
+  background: #fff;
+}
+
+.real {
+  border: 6px solid var(--imc-product);
+}
+
+.draft {
+  border: 6px dashed var(--imc-draft);
+  background: var(--imc-draft-soft);
+}

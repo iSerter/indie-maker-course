@@ -1,0 +1,33 @@
+{
+  "voice": "Ilyas-Speaking-English",
+  "engine": "chatterbox",
+  "language": "en",
+  "takes": 3,
+  "takeaway": "Let one stranger use it before you add anything.",
+  "scenes": [
+    {
+      "id": "hook",
+      "lead": 0.5,
+      "tail": 0.6,
+      "lines": [
+        { "text": "Sam's timer has [streaks]streaks, [themes]themes and [badges]badges.", "pause": 0.4 },
+        { "text": "The first stranger to try it asks: how do I [start]start it?", "pause": 0 }
+      ]
+    },
+    {
+      "id": "concept",
+      "lead": 0.4,
+      "tail": 0.9,
+      "lines": [
+        { "text": "Every feature was a [guess]guess.", "pause": 0.4 },
+        { "text": "Two minutes with one stranger [showed]showed Sam what to fix. Now you [tap]tap the clock, and it [runs]runs.", "pause": 0 }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "lead": 0.5,
+      "tail": 2.4,
+      "lines": [{ "text": "Let one stranger use it before you add anything.", "pause": 0 }]
+    }
+  ]
+}

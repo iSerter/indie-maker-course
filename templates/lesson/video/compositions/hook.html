@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hk-phone { left: 200px; top: 60px; width: 560px; height: 960px; }
+    #hk-ring { position: absolute; left: 82px; top: 90px; width: 360px; height: 360px; }
+    #hk-time { position: absolute; left: 0; top: 234px; width: 524px; text-align: center; font-size: 92px; }
+    .hk-chip { position: absolute; left: 42px; width: 440px; height: 106px; display: grid; place-items: center; border-radius: 34px; border: 6px dashed var(--imc-draft); background: var(--imc-draft-soft); font-size: 48px; font-weight: 600; color: var(--imc-draft-ink); }
+    #hk-say { left: 860px; top: 330px; width: 940px; padding: 64px 72px 74px; border-radius: 70px 70px 70px 12px; }
+    #hk-say small { display: block; font-size: 44px; font-weight: 500; color: var(--imc-audience-ink); }
+    #hk-say p { margin-top: 26px; font-size: 128px; }
+    #hk-word { display: inline-block; }
+    #hk-note { right: 120px; bottom: 110px; font-size: 40px; color: #646b88; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="hk-phone" class="phone">
+        <div class="screen">
+          <svg id="hk-ring" viewBox="0 0 360 360" fill="none"><circle cx="180" cy="180" r="160" stroke="#dfe3ef" stroke-width="28" /></svg>
+          <p id="hk-time" class="big">25:00</p>
+          <div id="hk-c1" class="hk-chip" style="top: 510px">Streaks</div>
+          <div id="hk-c2" class="hk-chip" style="top: 640px">Themes</div>
+          <div id="hk-c3" class="hk-chip" style="top: 770px">Badges</div>
+        </div>
+      </div>
+      <div id="hk-say" class="paper">
+        <small>The first stranger</small>
+        <p class="big">“How do I<br /><span id="hk-word">start</span> it?”</p>
+      </div>
+      <p id="hk-note" class="abs">Example story</p>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("hook");
+      const E = film.ease;
+      // Frame 0 is the working timer. Each feature lands as it is named and crowds the screen
+      ["streaks", "themes", "badges"].forEach((name, i) => {
+        tl.fromTo(`#hk-c${i + 1}`, { scale: 0, rotation: i % 2 ? 9 : -9 }, { scale: 1, rotation: 0, duration: 0.4, ease: E.land }, cue(name, -0.08));
+        tl.fromTo("#hk-phone", { rotation: 0 }, { rotation: i % 2 ? -0.8 : 0.8, duration: 0.07, yoyo: true, repeat: 1, ease: "none", immediateRender: false }, cue(name, 0.05));
+      });
+      tl.fromTo("#hk-say", { x: 1200, rotation: 5 }, { x: 0, rotation: 0, duration: 0.7, ease: E.enter }, cue("line2", 0.3));
+      tl.fromTo("#hk-word", { color: "#131a35", scale: 1 }, { color: "#2f5bff", scale: 1.08, duration: 0.25, ease: E.land }, cue("start", -0.05));
+      // Hand over: the phone stays exactly where it is, and the next scene starts from it
+      tl.to("#hk-say, #hk-note", { x: 1200, duration: 0.45, ease: E.exit }, end - 0.47);
+      window.__timelines["hook"] = tl;
+    }
+  </script>
+</template>

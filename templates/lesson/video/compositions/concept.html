@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cc-phone { left: 200px; top: 60px; width: 560px; height: 960px; }
+    #cc-ring { position: absolute; left: 82px; top: 90px; width: 360px; height: 360px; overflow: visible; }
+    #cc-time { position: absolute; left: 0; top: 234px; width: 524px; text-align: center; font-size: 92px; }
+    .cc-chip { width: 440px; height: 106px; display: grid; place-items: center; border-radius: 34px; border: 6px dashed var(--imc-draft); background: var(--imc-draft-soft); font-size: 48px; font-weight: 600; color: var(--imc-draft-ink); }
+    #cc-finger { left: 430px; top: 330px; width: 100px; height: 100px; border-radius: 50%; background: rgba(244, 122, 31, 0.85); border: 8px solid #fff; box-shadow: 0 10px 30px rgba(16, 23, 54, 0.3); }
+    #cc-word { left: 900px; top: 400px; width: 900px; font-size: 150px; color: var(--imc-draft-ink); }
+    #cc-word2 { left: 900px; top: 325px; width: 900px; font-size: 150px; color: var(--imc-product-ink); }
+  </style>
+  <div id="root" data-composition-id="concept" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="cc-phone" class="phone">
+        <div class="screen">
+          <svg id="cc-ring" viewBox="0 0 360 360" fill="none">
+            <circle cx="180" cy="180" r="160" stroke="#dfe3ef" stroke-width="28" />
+            <circle id="cc-run" cx="180" cy="180" r="160" stroke="#2f5bff" stroke-width="28" stroke-linecap="round" pathLength="1000" stroke-dasharray="1000" transform="rotate(-90 180 180)" />
+          </svg>
+          <p id="cc-time" class="big">25:00</p>
+        </div>
+      </div>
+      <div id="cc-c1" class="abs cc-chip" style="left: 260px; top: 588px">Streaks</div>
+      <div id="cc-c2" class="abs cc-chip" style="left: 260px; top: 718px">Themes</div>
+      <div id="cc-c3" class="abs cc-chip" style="left: 260px; top: 848px">Badges</div>
+      <p id="cc-word" class="abs big">Three guesses</p>
+      <p id="cc-word2" class="abs big">One thing<br />to fix</p>
+      <div id="cc-finger" class="abs"></div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("concept");
+      const E = film.ease;
+      tl.fromTo("#cc-word", { x: 1100 }, { x: 0, duration: 0.6, ease: E.enter }, cue("guess", -0.15));
+      // The guesses fall off the phone
+      ["#cc-c1", "#cc-c2", "#cc-c3"].forEach((chip, i) => {
+        tl.fromTo(chip, { y: 0, rotation: 0 }, { y: 700, rotation: i % 2 ? 24 : -18, duration: 0.6, ease: E.exit }, cue("line2", 0.25 + (2 - i) * 0.12));
+      });
+      // The two lines swap by moving, so they never sit on top of each other
+      tl.to("#cc-word", { y: -900, duration: 0.45, ease: E.exit }, cue("showed", -0.6));
+      tl.fromTo("#cc-word2", { y: 900 }, { y: 0, duration: 0.6, ease: E.enter }, cue("showed", -0.1));
+      tl.fromTo("#cc-finger", { x: 500, y: 760 }, { x: 0, y: 0, duration: 0.7, ease: E.move }, cue("tap", -0.75));
+      tl.to("#cc-finger", { scale: 0.75, duration: 0.09, yoyo: true, repeat: 1, ease: "none" }, cue("tap"));
+      tl.fromTo("#cc-ring", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.05, duration: 0.12, yoyo: true, repeat: 1, ease: "none" }, cue("tap", 0.05));
+      tl.to("#cc-finger", { x: 500, y: 760, duration: 0.6, ease: E.exit }, cue("tap", 0.4));
+      tl.fromTo("#cc-run", { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none" }, cue("tap", 0.1));
+      tl.fromTo("#cc-run", { strokeDashoffset: 1000 }, { strokeDashoffset: 0, duration: 0.6, ease: E.move }, cue("tap", 0.1));
+      film.count(tl, "#cc-time", 1500, 1499, cue("runs", -0.1), 0.2, (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`);
+      tl.to({}, { duration: 0.01 }, end - 0.01);
+      window.__timelines["concept"] = tl;
+    }
+  </script>
+</template>

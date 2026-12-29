@@ -1,0 +1,66 @@
+{
+  "music": {
+    "prompt": "Light playful underscore for a friendly explainer, 100 BPM, soft marimba, muted plucked synth, warm bass, finger snaps, sparse, curious, instrumental, no vocals, clean mix",
+    "seconds": 30,
+    "seed": 42,
+    "under": 0.2,
+    "open": 0.42,
+    "gap": 1.1,
+    "fadeIn": 0.3,
+    "fadeOut": 2.6,
+    "moments": [
+      {
+        "from": "hook.start",
+        "to": "hook.end-0.1",
+        "v": 0.06
+      }
+    ]
+  },
+  "effects": {
+    "pop": {
+      "prompt": "single soft rounded bubble pop, short, dry, playful",
+      "seconds": 2,
+      "seed": 11,
+      "keep": 0.4
+    },
+    "tap": {
+      "prompt": "single finger tap on a glass phone screen, short, crisp, dry",
+      "seconds": 2,
+      "seed": 23,
+      "keep": 0.35
+    },
+    "close": {
+      "prompt": "single deep soft vault door closing thump, short, controlled low end, dry",
+      "seconds": 3,
+      "seed": 31,
+      "keep": 1.0
+    }
+  },
+  "hits": [
+    {
+      "at": "hook.streaks",
+      "effect": "pop",
+      "volume": 0.3
+    },
+    {
+      "at": "hook.themes",
+      "effect": "pop",
+      "volume": 0.3
+    },
+    {
+      "at": "hook.badges",
+      "effect": "pop",
+      "volume": 0.3
+    },
+    {
+      "at": "concept.tap",
+      "effect": "tap",
+      "volume": 0.45
+    },
+    {
+      "at": "takeaway.line1",
+      "effect": "close",
+      "volume": 0.35
+    }
+  ]
+}

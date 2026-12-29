@@ -1,0 +1,15 @@
+id: core/00-template/01-sample-lesson
+title: "Sample Lesson: One Stranger First"
+track: core
+kind: concept
+duration_target_sec: 180
+status: planned
+summary: "The sample every new lesson is copied from: a tutorial, a figure, a slide deck and a narrated film that share one example and one takeaway."
+deliverables:
+  tutorial: true
+  slides: true
+  video: true
+tags:
+  - validation
+  - template
+prerequisites: []

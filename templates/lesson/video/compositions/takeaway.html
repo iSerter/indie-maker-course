@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #tk-stage { background: #101736; }
+    #tk-text { left: 120px; top: 0; width: 1120px; height: 1080px; display: flex; align-items: center; font-size: 132px; line-height: 1.04; color: #f4f6ff; text-wrap: balance; }
+    #tk-mark { left: 1310px; top: 300px; width: 480px; height: 480px; overflow: visible; }
+  </style>
+  <div id="root" data-composition-id="takeaway" data-width="1920" data-height="1080">
+    <div class="stage" id="tk-stage">
+      <p id="tk-text" class="abs big">Let one stranger use it before you add anything.</p>
+      <svg id="tk-mark" class="abs" viewBox="0 0 480 480" fill="none">
+        <rect id="tk-draft" x="8" y="8" width="312" height="312" rx="78" fill="#3d1c4a" stroke="#ff6bbd" stroke-width="10" stroke-dasharray="28 22" stroke-linecap="round" />
+        <rect id="tk-real" x="152" y="152" width="320" height="320" rx="80" fill="#6b8cff" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("takeaway");
+      const E = film.ease;
+      tl.fromTo("#tk-draft", { strokeDashoffset: 0 }, { strokeDashoffset: -300, duration: end, ease: "none" }, 0);
+      tl.fromTo("#tk-real", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.55, ease: E.land }, cue("line1", 0.1));
+      tl.fromTo("#tk-text", { x: -1300 }, { x: 0, duration: 0.7, ease: E.enter }, 0.05);
+      window.__timelines["takeaway"] = tl;
+    }
+  </script>
+</template>

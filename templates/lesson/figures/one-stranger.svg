@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="Five guesses, one stranger, one thing to build">
+<rect width="1200" height="560" rx="24" fill="#fff"/>
+<text x="40" y="60" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#AD1C75" text-anchor="start" xml:space="preserve">Your guesses</text>
+<rect x="40" y="90" width="320" height="68" rx="20" fill="#FEF0F8" stroke="#E0359C" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="200" y="133" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#AD1C75" text-anchor="middle" xml:space="preserve">Streaks</text>
+<rect x="40" y="178" width="320" height="68" rx="20" fill="#FEF0F8" stroke="#E0359C" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="200" y="221" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#AD1C75" text-anchor="middle" xml:space="preserve">Themes</text>
+<rect x="40" y="266" width="320" height="68" rx="20" fill="#FEF0F8" stroke="#E0359C" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="200" y="309" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#AD1C75" text-anchor="middle" xml:space="preserve">Easier start</text>
+<rect x="40" y="354" width="320" height="68" rx="20" fill="#FEF0F8" stroke="#E0359C" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="200" y="397" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#AD1C75" text-anchor="middle" xml:space="preserve">Badges</text>
+<rect x="40" y="442" width="320" height="68" rx="20" fill="#FEF0F8" stroke="#E0359C" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+<text x="200" y="485" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#AD1C75" text-anchor="middle" xml:space="preserve">Weekly report</text>
+<path d="M385 300L480 300M470.1 308.4L480 300L470.1 291.6" fill="none" stroke="#646B88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="600" y="60" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#A04505" text-anchor="middle" xml:space="preserve">One stranger</text>
+<circle cx="600" cy="300" r="105" fill="#FFF4EA" stroke="#F47A1F" stroke-width="4"/>
+<circle cx="600" cy="268" r="28" fill="#F47A1F"/><path d="M546 352a54 46 0 0 1 108 0Z" fill="#F47A1F"/>
+<text x="600" y="446" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="400" fill="#4A5170" text-anchor="middle" xml:space="preserve">“How do I start it?”</text>
+<path d="M720 300L815 300M805.1 308.4L815 300L805.1 291.6" fill="none" stroke="#2F5BFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1000" y="60" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="600" fill="#1F44D6" text-anchor="middle" xml:space="preserve">What you build next</text>
+<rect x="840" y="240" width="320" height="120" rx="60" fill="#2F5BFF" stroke="#2F5BFF" stroke-width="3"/>
+<text x="1000" y="312" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="32" font-weight="600" fill="#fff" text-anchor="middle" xml:space="preserve">Easier start</text>
+</svg>
