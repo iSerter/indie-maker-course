@@ -558,6 +558,52 @@ li::marker {
   }
 }
 
+/* Say that there is more to see */
+@media (max-width: 43rem) {
+  .prose .figure::before {
+    content: "Swipe sideways to see the whole picture";
+    position: sticky;
+    left: 0;
+    display: block;
+    width: max-content;
+    margin-bottom: 0.75em;
+    font-size: 0.875rem;
+    color: var(--imc-text-muted);
+  }
+}
+
+.prose .photo {
+  margin: 2em 0;
+}
+
+.prose .photo :is(img, video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+
+/* A clip and its picture: only one of them shows */
+.prose .has-clip img {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prose .has-clip video {
+    display: none;
+  }
+
+  .prose .has-clip img {
+    display: block;
+  }
+}
+
+@media (min-width: 72rem) {
+  .prose .photo {
+    margin-inline: -8rem;
+  }
+}
+
 .prose blockquote {
   margin-inline: 0;
   padding: 24px 28px;

@@ -4,7 +4,7 @@ Free courses on making and selling small digital products, one course per kind o
 
 | Course | For | Example project | Status |
 | :-- | :-- | :-- | :-- |
-| [Indie Maker Course for Beginners](./courses/beginners/README.md) | People with no coding experience | [Focus Timer](./courses/beginners/project.md) | Planned, 41 lessons |
+| [Indie Maker Course for Beginners](./courses/beginners/README.md) | People with no coding experience | [Focus Timer](./courses/beginners/project.md) | Planned, 42 lessons |
 
 Each lesson teaches one idea in 2 to 5 minutes, in three forms:
 
@@ -46,4 +46,4 @@ The tooling started as a copy of [ai-native-engineer-course](https://github.com/
 
 Copyright © 2026 [Ilyas Serter](https://www.iserter.com). Licensed under the [GNU General Public License v3.0](./LICENSE).
 
-The bundled Bricolage Grotesque, Inter and JetBrains Mono fonts keep their own SIL Open Font License, included in [packages/design-tokens/fonts/](./packages/design-tokens/fonts/). The icons in [packages/icons/](./packages/icons/) are drawn from [Phosphor Icons](https://phosphoricons.com), under the [MIT licence](./packages/icons/LICENSE-Phosphor.txt).
+The bundled Bricolage Grotesque, Inter and JetBrains Mono fonts keep their own SIL Open Font License, included in [packages/design-tokens/fonts/](./packages/design-tokens/fonts/). The icons in [packages/icons/](./packages/icons/) are drawn from [Phosphor Icons](https://phosphoricons.com), under the [MIT licence](./packages/icons/LICENSE-Phosphor.txt). Artwork and screenshots of SAGE GRIDS games and apps, in lessons’ `slides/assets/` folders, belong to SAGE GRIDS LTD and are not covered by the GPL.

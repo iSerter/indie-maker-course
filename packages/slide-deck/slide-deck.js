@@ -4,7 +4,7 @@
  * Load with <script defer>, not type="module": browsers block modules over file://,
  * and decks must open with a double-click.
  *
- * Keys: → / Space next · ← previous · Home / End · O or G overview · N notes · F fullscreen
+ * Keys: → / Space next · ← previous · Home / End · O or G overview · N notes · F fullscreen · P pause clips
  * Links: #slide-3 opens slide 3; #slide-3.2 opens it with two steps shown; #slide-3.all with all.
  * Embeds: add ?embed to hide the controls (keys and clicks still work), e.g. in an <iframe>.
  */
@@ -147,6 +147,17 @@
       history.replaceState(null, "", `#slide-${current + 1}${shown ? `.${shown}` : ""}`);
     }
 
+    // Clips (<video muted loop playsinline poster>) play only on the slide being shown. People who
+    // ask their computer for less motion see the poster, and P pauses or plays.
+    let clipsPaused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function playClips() {
+      deck.querySelectorAll("video").forEach((clip) => {
+        if (!clipsPaused && !isOverview() && slides[current].contains(clip)) clip.play().catch(() => {});
+        else clip.pause();
+      });
+    }
+
     function goTo(index, shownSteps = 0) {
       current = Math.max(0, Math.min(slides.length - 1, index));
       frames.forEach((frame, i) => frame.classList.toggle("is-active", i === current));
@@ -157,6 +168,7 @@
         slide.querySelector(".notes")?.textContent.trim().replace(/\s+/g, " ") || "No notes for this slide.";
       // Letterbox bars take the slide's own background
       body.dataset.theme = slide.dataset.theme;
+      playClips();
       writeHash();
     }
 
@@ -164,6 +176,7 @@
       body.classList.toggle("is-overview", on);
       button("overview").setAttribute("aria-pressed", String(on));
       fit();
+      playClips();
       if (on) frames[current].scrollIntoView({ block: "center" });
     }
 
@@ -239,6 +252,10 @@
       g: actions.overview,
       n: actions.notes,
       f: toggleFullscreen,
+      p: () => {
+        clipsPaused = !clipsPaused;
+        playClips();
+      },
       Escape: () => {
         setOverview(false);
         setNotes(false);

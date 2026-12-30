@@ -13,6 +13,8 @@ Until this repo has a finished film, learn from the [pilot film](https://github.
 
 Write three storylines that are three different films. Judge each one: would a stranger keep watching after five seconds, and does the picture itself prove the idea? Let Ilyas pick, unless they asked you to go ahead. Don't start from the slides.
 
+Real footage of Ilyas's games is in each game's own repo, `../<Game>/demo/`; its `record_demo.sh` records more. If the video file is missing, run the script.
+
 These films are for people who don't code, so show the app, the person or the money, not boxes with labels.
 
 ## 2. Script

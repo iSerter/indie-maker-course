@@ -1,0 +1,17 @@
+id: core/01-maker-mindset/02-what-you-can-build-solo
+title: What You Can Actually Build Solo
+track: core
+kind: concept
+duration_target_sec: 240
+status: in_review
+summary: "The same idea can be a website, an extension, an app or a game. How to choose the one that reaches a stranger soonest."
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+tags:
+  - platforms
+  - scope
+  - app-stores
+prerequisites:
+  - core/01-maker-mindset/01-portfolio-strategy

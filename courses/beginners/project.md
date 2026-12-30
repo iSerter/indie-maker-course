@@ -8,6 +8,34 @@ A focus timer in the browser. You open it, press Start and get 25 minutes. It op
 
 **Why this one:** it is useful on day one, it runs entirely on the user’s device, so there is no login, database or server to look after, and it has an easy paid extra.
 
+## Who is telling it
+
+Ilyas Serter, who made this course. “I” in a lesson, slide or video always means Ilyas, so it must be true. Use the facts below. If you need another one, ask Ilyas and add it here first.
+
+- I’m a programmer with twenty years of experience. Say so whenever a lesson uses my products as proof: a reader who doesn’t code may need longer.
+- I had never used Godot (a free tool for making games) or made 3D models before my games. AI wrote most of the code of the games and the desktop apps.
+- I did give the AI some high-level instructions, such as “build the fighting engine as a part other games can reuse” and “keep the data in SQLite”. A small first product rarely needs this, but knowing the big ideas helps. That is what Module 2 is for.
+- In the past year I made more than twenty-five products and dropped about ten of them. The sixteen I kept are on [sagegrids.com](https://sagegrids.com): eleven tools, four games and Udeha (December 2026).
+- I started Arcana Alchemist, Kut-Combat and Startup Combat on the same day, 14 November 2026, against my own advice.
+- I choose new tools, languages and frameworks on purpose, to learn them. Small products are good practice for programmers too, not only for people who don’t code.
+- Each game took me about a week of work, with breaks in between. Getting a game into the stores is extra time, so always say so next to the week.
+- I’m making the focus timer as part of this course. Until it is built, write it as a plan: “I’m going to…”.
+
+| Product | What it is | Status, checked 29 December 2026 |
+| :-- | :-- | :-- |
+| [Maha-Combat](https://games.sagegrids.com/maha-combat) | Fighting game for phones | Live on the App Store and Google Play |
+| [Arcana Alchemist](https://games.sagegrids.com/arcana-alchemist) | Merge puzzle with tarot cards, for phones | Live on [Google Play](https://play.google.com/store/apps/details?id=com.sagegrids.arcanaalchemist). App Store: not found yet |
+| [Kut-Combat](https://games.sagegrids.com/kut-combat) | Fighting game for phones, same engine as Maha-Combat | Not released: “Coming soon” |
+| [Startup Combat](https://games.sagegrids.com/startup-combat) | Fighting game for phones, same engine | Not released: “Concept Preview” |
+| [Mograph Sage](https://sagegrids.com/products/mograph-sage) | Desktop app to plan and review product videos. The person’s own AI agent makes the videos; the app doesn’t | On sale |
+| [SG Product Posts Generator](https://sagegrids.com/products/SG-Product-Posts-Generator-for-WordPress) | WordPress plugin that plans and drafts articles with AI | On sale |
+| [SAGE GRIDS products](https://sagegrids.com/products) | Six desktop apps and five WordPress plugins | On sale. Open the product’s page before naming it |
+| [Udeha](https://sagegrids.com/work/udeha) | Mindset program: website, server, iPhone and Android apps | Live |
+
+**Udeha is the large example.** Lesson 1.1 shows it in its opening; explain it only in later lessons. It has the parts a small product can skip, and I made many more technical decisions for it. It shows how far one person with AI can go, not where to start.
+
+Status changes, so open the page again on the day you write. Never state or suggest what any of these earn.
+
 ## Version 1
 
 - One screen, one countdown, one button that starts and pauses
@@ -16,6 +44,24 @@ A focus timer in the browser. You open it, press Start and get 25 minutes. It op
 - Works offline after the first visit
 
 **Left out on purpose:** accounts, statistics, streaks, themes, teams and settings. They stay dashed on every slide until somebody asks for them.
+
+## The 14-day plan
+
+Lesson 1.3 publishes this as Ilyas's own plan. **Ilyas still has to confirm it.** Modules 6 and 7 must match it, or say what changed.
+
+| Day | Work |
+| :-- | :-- |
+| 1–2 | One screen that counts down from 25 minutes |
+| 3 | A button that starts and pauses it |
+| 4 | A sound and a clear message at the end |
+| 5 | The right time after a refresh, or after the phone sleeps |
+| 6 | Works without internet |
+| 7 | Online, however plain it looks |
+| 8 | One stranger uses it |
+| 9–10 | Fix the first place where they got stuck |
+| 11–12 | Make it look cared for |
+| 13 | Empty |
+| 14 | Release day: tell people, and share the address |
 
 ## The paid extra
 

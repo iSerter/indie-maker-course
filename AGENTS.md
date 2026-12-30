@@ -42,11 +42,12 @@ pnpm icon          # add an app icon: pnpm icon rocket-launch product
 **Content**
 - One idea per lesson, taught through one example from start to finish. In the beginners course that example is the focus timer.
 - Assume no coding knowledge. Explain a technical word the first time it appears, or don't use it.
+- “I” is Ilyas, in tutorials, slides and videos, so every “I” must be true. The facts are in [project.md](./courses/beginners/project.md); ask rather than invent. Everyone else in a story is made up, and labelled so.
 - Write plainly. No hype, no filler, no "it's easy".
 - Never promise or hint at income. Label invented sales, visitor and review numbers as examples, right where they appear.
 - Tools, prices, store fees and platform rules change often. Check them on the official page, link it, and write the month you checked. Prefer teaching how to choose over naming a winner.
 - Don't state a statistic without a source you have opened.
-- Copy no real product's brand, screenshots or reviews without permission. Make up the examples.
+- Copy no real product's brand, screenshots or reviews without permission. Make up the examples, or use Ilyas's own public products listed in `project.md`.
 - `core` lessons must also make sense to a later persona, so don't write "as a beginner" in them.
 - Replace all sample text, including `summary`, `tags` and `prerequisites` in `lesson.yaml`.
 - The takeaway sentence is identical in the tutorial, the last slide and the video.
@@ -62,7 +63,7 @@ pnpm icon          # add an app icon: pnpm icon rocket-launch product
 - Don't edit generated files: `tokens.css` (edit `tokens.json`), `figures/*.svg` (edit `figures/build.mjs`), `video/assets/cues.js` and `timing.json` (edit `narration.json`), `website/public/content/`, `website/out/`.
 - Keep `status` the same in `lesson.yaml` and every `course.yaml`. `pnpm lesson:status` does it.
 - Only Ilyas sets a lesson to `published`. Stop at `in_review`.
-- Don't commit rendered videos, audio, secrets or API keys.
+- Don't commit rendered videos, audio, secrets or API keys. Clips under 1 MB in `slides/assets/` are fine.
 
 **Git**
 - Work on `main` unless told otherwise. Commit or push only when asked.

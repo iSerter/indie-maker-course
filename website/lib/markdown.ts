@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { Marked } from "marked";
 import { createCssVariablesTheme, createHighlighter } from "shiki";
+import { withBase } from "./site";
 
 const theme = createCssVariablesTheme({ name: "imc", variablePrefix: "--shiki-" });
 const LANGS = ["ts", "tsx", "js", "json", "python", "go", "bash", "sql", "yaml", "toml", "html", "css", "diff", "docker"];
@@ -13,10 +14,24 @@ const escapeHtml = (text: string) =>
 const slugify = (html: string) =>
   html.replace(/<[^>]+>|&\w+;/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-/** SVG figures are placed in the page itself, so their labels use the site's fonts. */
+/**
+ * SVG figures are placed in the page itself, so their labels use the site's fonts. Photos and screenshots
+ * come from the lesson's slides/assets/, which scripts/copy-content.mjs copies along with the deck.
+ * If wall.jpg has a wall.mp4 beside it, the page plays that short silent clip, and people who ask
+ * their computer for less motion see the picture. GitHub always shows the picture.
+ */
 function figure(href: string, alt: string, dir: string) {
   const file = path.resolve(dir, href);
-  if (!href.endsWith(".svg") || !fs.existsSync(file)) throw new Error(`Tutorial figure not found or not an SVG: ${href} in ${dir}`);
+  const photo = file.replaceAll(path.sep, "/").match(/\/(modules\/[^/]+\/[^/]+\/lessons\/[^/]+\/slides\/assets\/[^/]+\.(?:jpg|png|webp))$/);
+  if (photo && fs.existsSync(file)) {
+    const src = withBase(`/content/${photo[1]}`);
+    const label = escapeHtml(alt).replace(/"/g, "&quot;");
+    const img = `<img src="${src}" alt="${label}" />`;
+    const toMp4 = (name: string) => name.replace(/\.\w+$/, ".mp4");
+    if (!fs.existsSync(toMp4(file))) return `<figure class="photo">${img}</figure>\n`;
+    return `<figure class="photo has-clip"><video src="${toMp4(src)}" poster="${src}" aria-label="${label}" autoplay muted loop playsinline controls></video>${img}</figure>\n`;
+  }
+  if (!href.endsWith(".svg") || !fs.existsSync(file)) throw new Error(`Tutorial figure not found, or neither an SVG nor a picture in slides/assets/: ${href} in ${dir}`);
   const svg = fs.readFileSync(file, "utf8").replace(/aria-label="[^"]*"/, () => `aria-label="${escapeHtml(alt).replace(/"/g, "&quot;")}"`);
   return `<figure class="figure" tabindex="0">${svg}</figure>\n`;
 }

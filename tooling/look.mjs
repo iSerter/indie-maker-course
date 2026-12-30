@@ -164,10 +164,34 @@ function auditSlide() {
     const b = img.getBoundingClientRect();
     const [x, y] = [2, 2];
     if (b.left + x < 0 || b.top + y < 0 || b.right - x > 1920 || b.bottom - y > 1080) problems.push(`${name} runs off the slide`);
-    const hit = seen.find(({ r }) => Math.min(r.right, b.right - x) - Math.max(r.left, b.left + x) > 2 && Math.min(r.bottom, b.bottom - y) - Math.max(r.top, b.top + y) > r.height * 0.3);
+    // A label placed on top of a picture is fine; a picture on top of text is not
+    const above = ({ el, r }) => {
+      const stack = document.elementsFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2);
+      return stack.includes(el) && stack.indexOf(el) < stack.indexOf(img);
+    };
+    const hit = seen.find(({ el, r }) => !above({ el, r }) && Math.min(r.right, b.right - x) - Math.max(r.left, b.left + x) > 2 && Math.min(r.bottom, b.bottom - y) - Math.max(r.top, b.top + y) > r.height * 0.3);
     if (hit) problems.push(`${name} covers ${hit.label}`);
   }
+  for (const clip of slide.querySelectorAll("video")) {
+    const name = clip.getAttribute("src")?.split("/").at(-1);
+    if (!clip.poster) problems.push(`${name} has no poster, the picture shown when it doesn't play`);
+    if (!clip.muted || !clip.loop || !clip.playsInline) problems.push(`${name} needs muted, loop and playsinline, or browsers won't start it`);
+  }
   return [...new Set(problems)];
+}
+
+/** Clips are kept in git with the lesson, so they have to exist and stay small. */
+function auditClips(deck) {
+  const html = fs.readFileSync(deck, "utf8");
+  const problems = [];
+  for (const [, tag] of html.matchAll(/<video\b([^>]*)>/g)) {
+    for (const [, attr, ref] of tag.matchAll(/\b(src|poster)="([^"]+)"/g)) {
+      const file = path.join(path.dirname(deck), ref);
+      if (!fs.existsSync(file)) problems.push(`${ref} doesn't exist`);
+      else if (attr === "src" && fs.statSync(file).size > 1_000_000) problems.push(`${ref} is over 1 MB: make the clip shorter or smaller`);
+    }
+  }
+  return problems;
 }
 
 if (!target) fail("Usage: pnpm look <lesson | deck.html | http://page> [--width 500]");
@@ -204,6 +228,7 @@ try {
     await page.open(`${pathToFileURL(deck)}?embed=1`);
     const count = await page.run(`document.querySelectorAll(".slide-frame").length`);
     if (!count) fail("The deck has no slides, or slide-deck.js didn't load");
+    for (const p of auditClips(deck)) console.log(`✗ ${p}`), problems++;
     const files = [];
     for (let n = 1; n <= count; n++) {
       await page.run(`location.hash = "#slide-${n}.all"; new Promise((r) => setTimeout(r, 350))`);

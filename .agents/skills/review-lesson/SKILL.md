@@ -18,6 +18,7 @@ Then do "Your Turn" in your head for a product of your own. Is it clear what to 
 - **Facts:** open the official page for each tool, price, fee, limit and platform rule. Is it still true? Does the page say what the lesson claims, and does it say anything important the lesson leaves out? Is there a link and a date?
 - **Numbers:** recalculate every sum. Compare the tutorial, figures, slides and notes with each other, with `project.md` and with the module's other lessons.
 - **Prompts and code:** if the lesson shows a prompt, would a reader get something like the result shown? Run any code in a temporary folder outside the repo.
+- **The first person:** every “I” is Ilyas. Check each claim against `project.md`, and each product's status on its own page.
 - **Honesty:** look for promised or implied income, invented results without an "example" label, survivor stories told as if they were typical, and statistics without a source.
 - **Advice that could hurt:** anything that could get an account banned, break a store or community rule, copy someone's work, leak a key, or be read as legal or tax advice.
 - **Figures:** open each one from `figures/`. `pnpm look` doesn't photograph them.

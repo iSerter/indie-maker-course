@@ -1,0 +1,17 @@
+id: core/01-maker-mindset/03-two-week-shipping-rule
+title: The 2-Week Shipping Rule
+track: core
+kind: concept
+duration_target_sec: 180
+status: in_review
+summary: "How a fixed date decides what gets cut, so you ship a small product instead of polishing a big one."
+deliverables:
+  tutorial: true
+  slides: true
+  video: false
+tags:
+  - shipping
+  - scope
+  - planning
+prerequisites:
+  - core/01-maker-mindset/02-what-you-can-build-solo

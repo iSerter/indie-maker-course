@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Portfolio Strategy — Indie Maker Course</title>
+  <link rel="stylesheet" href="../../../../../../packages/slide-deck/slide-deck.css" />
+  <script defer src="../../../../../../packages/slide-deck/slide-deck.js"></script>
+  <style>
+    /* A game's own icon. Solid outline: people can play it. Dashed: not released */
+    .game { position: absolute; margin: 0; }
+    .game img { display: block; width: 100%; border-radius: 22%; }
+    .game .tile { padding: 14px; border: 6px solid var(--imc-product); border-radius: 25%; }
+    .game.is-draft .tile { border: 5px dashed var(--imc-draft); }
+    .game figcaption { margin-top: 22px; font-size: 30px; font-weight: 600; line-height: 1.25; color: var(--imc-text-primary); }
+    .game .badge { margin-top: 10px; }
+    /* A real screenshot with a label */
+    .shot { position: absolute; margin: 0; overflow: hidden; border-radius: 22px; }
+    .shot :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .shot figcaption { position: absolute; left: 16px; bottom: 16px; padding: 8px 20px; border-radius: 99px; background: #101736; color: #fff; font-size: 26px; font-weight: 600; line-height: 1.3; }
+  </style>
+</head>
+<body>
+  <div class="deck-stage">
+    <main class="deck">
+
+      <!-- 1. Title -->
+      <section class="slide" data-layout="title" data-theme="cover">
+        <header class="slide-head">
+          <p class="eyebrow">Core · Lesson 1</p>
+          <h1>The Portfolio Strategy</h1>
+          <p class="lead">Why I made more than twenty-five products in a year.</p>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 720 720" role="img" aria-label="One giant dashed app outline. In front of it, five small solid apps.">
+            <rect x="60" y="20" width="600" height="600" rx="142" fill="#ffffff14" stroke="#ffffff8c" stroke-width="6" stroke-dasharray="22 20" stroke-linecap="round" />
+            <rect x="0" y="540" width="124" height="124" rx="30" fill="#fff" /><svg x="28.52" y="568.52" width="66.96" height="66.96" viewBox="0 0 256 256" color="#2f5bff"><path fill="currentColor" d="M224 128v80a16 16 0 0 1-16 16H48a16 16 0 0 1-16-16V48a16 16 0 0 1 16-16h80a8 8 0 0 1 0 16H48v160h160v-80a8 8 0 0 1 16 0m5.66-58.34l-96 96A8 8 0 0 1 128 168H96a8 8 0 0 1-8-8v-32a8 8 0 0 1 2.34-5.66l96-96a8 8 0 0 1 11.32 0l32 32a8 8 0 0 1 0 11.32m-17-5.66L192 43.31L179.31 56L200 76.69Z"/></svg>
+            <rect x="149" y="540" width="124" height="124" rx="30" fill="#fff" /><svg x="177.52" y="568.52" width="66.96" height="66.96" viewBox="0 0 256 256" color="#2f5bff"><path fill="currentColor" d="M248 152a8 8 0 0 1-8 8h-16v16a8 8 0 0 1-16 0v-16h-16a8 8 0 0 1 0-16h16v-16a8 8 0 0 1 16 0v16h16a8 8 0 0 1 8 8M56 72h16v16a8 8 0 0 0 16 0V72h16a8 8 0 0 0 0-16H88V40a8 8 0 0 0-16 0v16H56a8 8 0 0 0 0 16m128 120h-8v-8a8 8 0 0 0-16 0v8h-8a8 8 0 0 0 0 16h8v8a8 8 0 0 0 16 0v-8h8a8 8 0 0 0 0-16m35.31-112L80 219.31a16 16 0 0 1-22.62 0l-20.7-20.68a16 16 0 0 1 0-22.63L176 36.69a16 16 0 0 1 22.63 0l20.68 20.68a16 16 0 0 1 0 22.63M208 68.69L187.31 48l-32 32L176 100.69Z"/></svg>
+            <rect x="298" y="540" width="124" height="124" rx="30" fill="#fff" /><svg x="326.52" y="568.52" width="66.96" height="66.96" viewBox="0 0 256 256" color="#2f5bff"><path fill="currentColor" d="M205.41 159.07a60.9 60.9 0 0 1-31.83 8.86a71.7 71.7 0 0 1-27.36-5.66A55.55 55.55 0 0 0 136 194.51V224a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.25v-12.44l-38.62-38.62A52.5 52.5 0 0 1 63.44 176a45.8 45.8 0 0 1-23.92-6.67C17.73 156.09 6 125.62 8.27 87.79a8 8 0 0 1 7.52-7.52c37.83-2.23 68.3 9.46 81.5 31.25a46 46 0 0 1 6.45 28.48a4 4 0 0 1-6.89 2.43l-19.2-20.1a8 8 0 0 0-11.31 11.31l53.88 55.25c.06-.78.13-1.56.21-2.33a68.56 68.56 0 0 1 18.64-39.46l50.59-53.46a8 8 0 0 0-11.31-11.32l-49 51.82a4 4 0 0 1-6.78-1.74c-4.74-17.48-2.65-34.88 6.4-49.82c17.86-29.48 59.42-45.26 111.18-42.22a8 8 0 0 1 7.52 7.52c3 51.77-12.78 93.33-42.26 111.19"/></svg>
+            <rect x="447" y="540" width="124" height="124" rx="30" fill="#fff" /><svg x="475.52" y="568.52" width="66.96" height="66.96" viewBox="0 0 256 256" color="#2f5bff"><path fill="currentColor" d="M232 32a8 8 0 0 0-8-8c-44.08 0-89.31 49.71-114.43 82.63A60 60 0 0 0 32 164c0 30.88-19.54 44.73-20.47 45.37A8 8 0 0 0 16 224h76a60 60 0 0 0 57.37-77.57C182.3 121.31 232 76.08 232 32m-107.58 81.55q5.14-6.66 10.09-12.55A76.2 76.2 0 0 1 155 121.49q-5.9 4.94-12.55 10.09a60.5 60.5 0 0 0-18.03-18.03m42.7-2.68a92.6 92.6 0 0 0-22-22c31.78-34.53 55.75-45 69.9-47.91c-2.85 14.16-13.37 38.13-47.9 69.91"/></svg>
+            <rect x="596" y="540" width="124" height="124" rx="30" fill="#fff" /><svg x="624.52" y="568.52" width="66.96" height="66.96" viewBox="0 0 256 256" color="#2f5bff"><path fill="currentColor" d="M165.78 224H208a16 16 0 0 0 16-16v-37.65a8 8 0 0 0-11.06-7.35a23.4 23.4 0 0 1-8.94 1.77c-13.23 0-24-11.1-24-24.73s10.77-24.73 24-24.73a23.4 23.4 0 0 1 8.94 1.77a8 8 0 0 0 11.06-7.43V72a16 16 0 0 0-16-16h-36.22a35 35 0 0 0 .22-4a36 36 0 0 0-72 0a35 35 0 0 0 .22 4H64a16 16 0 0 0-16 16v32.22a35 35 0 0 0-4-.22a36 36 0 0 0 0 72a35 35 0 0 0 4-.22V208a16 16 0 0 0 16 16h42.22"/></svg>
+          </svg>
+        </div>
+        <aside class="notes">
+          The big outline is the dream app many of us carry around. The small ones exist. Go to the next slide quickly: the products are the hook.
+        </aside>
+      </section>
+
+      <!-- 2. The hook: real products -->
+      <section class="slide" data-layout="visual" data-theme="ink">
+        <header class="slide-head">
+          <h2>I made all of these in <em class="key">the past year</em></h2>
+        </header>
+        <div class="slide-visual">
+          <figure class="shot" style="left: 120px; top: 226px; width: 1058px; height: 510px"><video src="assets/maha-combat-clip.mp4" poster="assets/maha-combat-clip.jpg" aria-label="Maha-Combat: an archer fires glowing arrows at a warrior with a spear." muted loop playsinline></video><figcaption>A fighting game</figcaption></figure>
+          <figure class="shot" style="left: 1202px; top: 226px; width: 287px; height: 510px"><video src="assets/arcana-alchemist-clip.mp4" poster="assets/arcana-alchemist-clip.jpg" aria-label="Arcana Alchemist: glowing balls merge in a glass box and set off a chain." muted loop playsinline></video><figcaption>A puzzle game</figcaption></figure>
+          <figure class="shot" style="left: 1513px; top: 226px; width: 287px; height: 510px"><img src="assets/udeha.jpg" alt="Udeha: day 3 of a program, with a grid of days." /><figcaption>A mindset program</figcaption></figure>
+          <figure class="shot" style="left: 120px; top: 760px; width: 402px; height: 232px"><video src="assets/kut-combat-clip.mp4" poster="assets/kut-combat-clip.jpg" aria-label="Kut-Combat: a warrior leaps over another in front of a burning sea fort." muted loop playsinline></video><figcaption>Another fighting game</figcaption></figure>
+          <figure class="shot" style="left: 546px; top: 760px; width: 402px; height: 232px"><video src="assets/startup-combat-clip.mp4" poster="assets/startup-combat-clip.jpg" aria-label="Startup Combat: a founder in a hoodie knocks down an investor with a halo." muted loop playsinline></video><figcaption>A game about startups</figcaption></figure>
+          <figure class="shot" style="left: 972px; top: 760px; width: 402px; height: 232px"><img src="assets/mograph-sage.jpg" alt="Mograph Sage: a board of videos in a desktop app." /><figcaption>A desktop app</figcaption></figure>
+          <figure class="shot" style="left: 1398px; top: 760px; width: 402px; height: 232px"><img src="assets/sg-product-posts.jpg" alt="SG Product Posts Generator: a dashboard inside WordPress." /><figcaption>A WordPress plugin</figcaption></figure>
+        </div>
+        <aside class="notes">
+          The four games play by themselves here: 3 seconds each, the computer playing itself. Press P to pause them. If you can, play Maha-Combat live too. Udeha is the largest: a website, a server and phone apps. AI wrote most of the code of the games and the desktop apps. Don't say or hint what any of them earn.
+        </aside>
+      </section>
+
+      <!-- 3. Kept and dropped -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head">
+          <h2>More than 25 products. I dropped <em class="key">about ten</em></h2>
+        </header>
+        <div class="slide-visual">
+          <p class="abs" style="left: 120px; top: 262px; font-size: 34px; font-weight: 600; color: var(--imc-product-ink)">Some of the ones I kept</p>
+          <div class="abs" style="left: 0; top: 0">
+            <img class="abs" src="assets/maha-combat-icon.webp" alt="" style="left: 120px; top: 326px; width: 148px; max-width: none; border-radius: 34px" />
+            <img class="abs" src="assets/udeha-icon.webp" alt="" style="left: 290.2px; top: 326px; width: 148px; max-width: none; border-radius: 34px" />
+            <img class="abs" src="assets/arcana-alchemist-icon.webp" alt="" style="left: 460.4px; top: 326px; width: 148px; max-width: none; border-radius: 34px" />
+            <img class="abs" src="assets/mograph-sage-icon.png" alt="" style="left: 612.6px; top: 308px; width: 184px; max-width: none; border-radius: 34px" />
+            <div class="abs" style="left: 800.8px; top: 326px; width: 148px; height: 148px; padding: 9px; border: 4px dashed var(--imc-draft); border-radius: 38px"><img src="assets/kut-combat-icon.webp" alt="" style="display: block; width: 100%; border-radius: 26px" /></div>
+            <img class="abs" src="assets/sg-social-sage-icon.png" alt="" style="left: 971px; top: 326px; width: 148px; max-width: none; border-radius: 34px" />
+            <div class="abs" style="left: 1141.2px; top: 326px; width: 148px; height: 148px; padding: 9px; border: 4px dashed var(--imc-draft); border-radius: 38px"><img src="assets/startup-combat-icon.webp" alt="" style="display: block; width: 100%; border-radius: 26px" /></div>
+            <img class="abs" src="assets/sg-listing-pilot-icon.png" alt="" style="left: 1293.4px; top: 308px; width: 184px; max-width: none; border-radius: 34px" />
+            <img class="abs" src="assets/sg-market-scout-icon.png" alt="" style="left: 1463.6px; top: 308px; width: 184px; max-width: none; border-radius: 34px" />
+            <img class="abs" src="assets/sg-lead-manager-icon.png" alt="" style="left: 1633.8px; top: 308px; width: 184px; max-width: none; border-radius: 34px" />
+          </div>
+          <p class="abs step" style="left: 120px; top: 560px; font-size: 34px; font-weight: 600; color: var(--imc-risk-ink)">The ones I dropped along the way</p>
+          <svg class="step" viewBox="0 0 1920 1080" style="position: absolute; inset: 0; width: 1920px; height: 1080px" role="img" aria-label="Ten crossed-out squares">
+            <g fill="#fff1f0" stroke="#f7c0bc" stroke-width="4"><rect x="122" y="626" width="144" height="144" rx="33" /><rect x="292.2" y="626" width="144" height="144" rx="33" /><rect x="462.4" y="626" width="144" height="144" rx="33" /><rect x="632.6" y="626" width="144" height="144" rx="33" /><rect x="802.8" y="626" width="144" height="144" rx="33" /><rect x="973" y="626" width="144" height="144" rx="33" /><rect x="1143.2" y="626" width="144" height="144" rx="33" /><rect x="1313.4" y="626" width="144" height="144" rx="33" /><rect x="1483.6" y="626" width="144" height="144" rx="33" /><rect x="1653.8" y="626" width="144" height="144" rx="33" /></g>
+            <path d="M172 676l44 44m0-44l-44 44M342.2 676l44 44m0-44l-44 44M512.4 676l44 44m0-44l-44 44M682.6 676l44 44m0-44l-44 44M852.8 676l44 44m0-44l-44 44M1023 676l44 44m0-44l-44 44M1193.2 676l44 44m0-44l-44 44M1363.4 676l44 44m0-44l-44 44M1533.6 676l44 44m0-44l-44 44M1703.8 676l44 44m0-44l-44 44" stroke="#e23b3b" stroke-width="8" stroke-linecap="round" />
+          </svg>
+          <p class="abs step" style="left: 120px; top: 846px; width: 1500px; font-size: 38px; line-height: 1.4; color: var(--imc-text-primary)">I’m a programmer, so I had a head start. You don’t need that many.</p>
+        </div>
+        <aside class="notes">
+          Sixteen are kept: eleven tools, four games and Udeha. The row shows ten of them. The two dashed games aren't released yet. Show the products first, then reveal the dropped ones. Now ask: what if all that time had gone into one big app, and it was one of the ones I dropped?
+        </aside>
+      </section>
+
+      <!-- 4. What goes wrong -->
+      <section class="slide desk" data-layout="visual">
+        <header class="slide-head">
+          <h2>Now imagine two years on <em class="key">one big app</em></h2>
+        </header>
+        <div class="slide-visual">
+          <div class="browser is-draft abs" style="left: 120px; top: 236px; width: 1130px; height: 690px">
+            <p class="address">everything-planner.example</p>
+            <div class="screen" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding: 22px 28px 30px; font-size: 32px; font-weight: 600; text-align: center">
+              <p style="grid-column: span 2; display: grid; place-items: center; border-radius: 22px; background: #ffffffb0; color: inherit">Plan your day</p>
+              <p style="display: grid; place-items: center; border-radius: 22px; background: #ffffffb0; color: inherit">Habits</p>
+              <p style="display: grid; place-items: center; border-radius: 22px; background: #ffffffb0; color: inherit">Team tasks</p>
+              <p style="display: grid; place-items: center; border-radius: 22px; background: #ffffffb0; color: inherit">Reports</p>
+              <p style="display: grid; place-items: center; border-radius: 22px; background: #fff; border: 5px solid #f47a1f; color: #a04505">Timer</p>
+            </div>
+          </div>
+          <div class="paper step" style="left: 1236px; top: 560px; width: 564px; padding: 48px 50px 54px; border-radius: 60px 60px 60px 10px">
+            <p style="font-size: 30px; color: #a04505">The first stranger, after one minute</p>
+            <p style="margin-top: 18px; font: 700 72px/1.06 var(--imc-font-display); letter-spacing: -0.022em; color: #131a35">“Nice. I’d only use the timer.”</p>
+          </div>
+        </div>
+        <aside class="notes">
+          Say that this story is made up. Read out the features first, then reveal the stranger. One question, "does anyone want this?", and two years of waiting for the answer.
+        </aside>
+      </section>
+
+      <!-- 5. The idea -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head">
+          <h2>The same two years can give you <em class="key">five answers</em></h2>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 1920 1080" role="img" aria-label="One dream app gets one answer after two years. Five small products get five answers in the same time.">
+            <text x="120" y="300" style="font: 600 34px var(--imc-font-body)" fill="#ad1c75">One dream app</text>
+            <image href="../../../../../../packages/icons/notebook.svg" x="120" y="326" width="200" height="200" />
+            <path d="M356 426H1740" stroke="#e0359c" stroke-width="8" stroke-linecap="round" stroke-dasharray="4 22" />
+            <circle cx="1786" cy="426" r="18" fill="#f47a1f" />
+            <text x="1800" y="494" text-anchor="end" style="font: 600 32px var(--imc-font-body)" fill="#a04505">“I’d only use the timer”</text>
+          </svg>
+          <svg class="step" viewBox="0 0 1920 1080" style="position: absolute; inset: 0; width: 1920px; height: 1080px" aria-hidden="true">
+            <text x="120" y="628" style="font: 600 34px var(--imc-font-body)" fill="#1f44d6">Five small products</text>
+            <g stroke="#2f5bff" stroke-width="8" stroke-linecap="round">
+              <path d="M306 734H396M642 734H732M978 734H1068M1314 734H1404M1650 734H1740" />
+            </g>
+            <image href="../../../../../../packages/icons/note-pencil.svg" x="120" y="654" width="160" height="160" />
+            <image href="../../../../../../packages/icons/magic-wand.svg" x="456" y="654" width="160" height="160" />
+            <image href="../../../../../../packages/icons/plant.svg" x="792" y="654" width="160" height="160" />
+            <image href="../../../../../../packages/icons/paint-brush.svg" x="1128" y="654" width="160" height="160" />
+            <image href="../../../../../../packages/icons/puzzle-piece.svg" x="1464" y="654" width="160" height="160" />
+            <g fill="#f47a1f"><circle cx="424" cy="734" r="18" /><circle cx="760" cy="734" r="18" /><circle cx="1096" cy="734" r="18" /><circle cx="1432" cy="734" r="18" /><circle cx="1786" cy="734" r="18" /></g>
+            <g text-anchor="end" style="font: 600 32px var(--imc-font-body)" fill="#a04505">
+              <text x="438" y="868">Nobody came</text><text x="774" y="868">Wrong people</text><text x="1110" y="868">Too slow</text><text x="1446" y="868">Used once</text><text x="1800" y="868">They came back</text>
+            </g>
+          </svg>
+          <p class="abs" style="left: 120px; top: 916px; font-size: 28px; color: var(--imc-text-muted)">Both rows are two years long. The orange answers are made-up examples.</p>
+        </div>
+        <aside class="notes">
+          Each orange dot is a moment when strangers used it and you learned something. Top row first, then reveal the bottom one. Most of the five answers are bad news. That is normal, and the reason to keep each bet small.
+        </aside>
+      </section>
+
+      <!-- 6. Where the four bets stand -->
+      <section class="slide" data-layout="visual">
+        <header class="slide-head">
+          <h2>My four games: strangers can play <em class="key">two</em></h2>
+        </header>
+        <div class="slide-visual">
+          <figure class="game" style="left: 120px; top: 240px; width: 430px">
+            <div class="tile"><img src="assets/maha-combat-icon.webp" alt="" /></div>
+            <figcaption style="font-size: 36px">Maha-Combat</figcaption>
+            <span class="badge badge-product">In both app stores</span>
+          </figure>
+          <figure class="game" style="left: 590px; top: 240px; width: 430px">
+            <div class="tile"><img src="assets/arcana-alchemist-icon.webp" alt="" /></div>
+            <figcaption style="font-size: 36px">Arcana Alchemist</figcaption>
+            <span class="badge badge-product">On Google Play</span>
+          </figure>
+          <figure class="game is-draft step" style="left: 1100px; top: 344px; width: 330px">
+            <div class="tile"><img src="assets/kut-combat-icon.webp" alt="" /></div>
+            <figcaption>Kut-Combat</figcaption>
+            <span class="badge badge-draft">Not released</span>
+          </figure>
+          <figure class="game is-draft step" style="left: 1470px; top: 344px; width: 330px">
+            <div class="tile"><img src="assets/startup-combat-icon.webp" alt="" /></div>
+            <figcaption>Startup Combat</figcaption>
+            <span class="badge badge-draft">Not released</span>
+          </figure>
+          <p class="abs step" style="left: 120px; top: 858px; width: 1680px; font-size: 36px; line-height: 1.4; color: var(--imc-text-primary)">About a week of work each, plus the time to get into the stores. If a game fails, I still know how to make games.</p>
+        </div>
+        <aside class="notes">
+          The two solid ones can show me what players think. The dashed ones are still guesses. I had never used Godot, the free tool I made them with, or made a 3D model, and I chose new tools on purpose. Status on 29 December 2026; check the stores before you present. Being in a store proves nothing about money. All four could fail. I started three of them on the same day, which is a mistake: make one, let people use it, then start the next.
+        </aside>
+      </section>
+
+      <!-- 7. The next bet -->
+      <section class="slide desk" data-layout="visual">
+        <header class="slide-head">
+          <h2>My next bet is <em class="key">one piece</em> of the big app</h2>
+        </header>
+        <div class="slide-visual">
+          <div class="abs" style="left: 120px; top: 300px; width: 800px; display: grid; gap: 26px; font-size: 44px; font-weight: 600; color: var(--imc-text-muted)">
+            <p style="color: inherit; text-decoration: line-through">Plan your day</p>
+            <p style="color: inherit; text-decoration: line-through">Habits</p>
+            <p style="color: inherit; text-decoration: line-through">Team tasks</p>
+            <p style="color: inherit; text-decoration: line-through">Reports</p>
+            <p style="margin-top: 14px; font: 700 120px/1 var(--imc-font-display); letter-spacing: -0.03em; color: var(--imc-text-primary)">Timer</p>
+            <p style="font-size: 34px; font-weight: 400; line-height: 1.4; color: var(--imc-text-secondary)">One screen, one button, 25 minutes. Dashed, because I haven’t made it yet.</p>
+          </div>
+          <div class="phone is-draft abs step" style="left: 1240px; top: 222px; --w: 370px">
+            <div class="screen" style="display: grid; justify-items: center; align-content: center; gap: 70px">
+              <svg viewBox="0 0 280 280" style="width: 270px" role="img" aria-label="A timer showing 25 minutes">
+                <circle cx="140" cy="140" r="122" fill="none" stroke="#e0359c" stroke-width="12" stroke-dasharray="20 18" stroke-linecap="round" />
+                <text x="140" y="162" text-anchor="middle" style="font: 700 66px var(--imc-font-display)" fill="#ad1c75">25:00</text>
+              </svg>
+              <span style="padding: 18px 58px; border: 4px dashed #e0359c; border-radius: 99px; font-size: 32px; font-weight: 600">Start</span>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          You don't have to throw a big idea away. Look for the one piece a stranger would use on its own, and make that first. The next lessons follow this timer from idea to product.
+        </aside>
+      </section>
+
+      <!-- 8. Your turn -->
+      <section class="slide desk" data-layout="visual">
+        <header class="slide-head">
+          <h2>Your turn: write down <em class="key">three</em> small ideas</h2>
+        </header>
+        <div class="slide-visual">
+          <div class="paper" style="left: 120px; top: 246px; width: 1120px; height: 680px; padding: 56px 70px; rotate: -0.6deg">
+            <p style="font-size: 30px; color: #646b88">My maker plan</p>
+            <p style="margin-top: 26px; font-size: 36px; line-height: 1.35; color: #4a5170"><strong style="color: #131a35">Example:</strong> It helps people who get distracted to focus for 25 minutes.</p>
+            <p style="margin-top: 36px; padding-bottom: 20px; border-bottom: 3px solid #dfe3ef; font: 700 56px/1.16 var(--imc-font-display); color: #131a35">1. It helps … to …</p>
+            <p style="margin-top: 36px; padding-bottom: 20px; border-bottom: 3px solid #dfe3ef; font: 700 56px/1.16 var(--imc-font-display); color: #131a35">2. It helps … to …</p>
+            <p style="margin-top: 36px; padding-bottom: 20px; border-bottom: 3px solid #dfe3ef; font: 700 56px/1.16 var(--imc-font-display); color: #131a35">3. It helps … to …</p>
+          </div>
+          <div class="abs step" style="left: 1320px; top: 400px; width: 480px">
+            <p style="font: 700 52px/1.12 var(--imc-font-display); letter-spacing: -0.02em; color: var(--imc-text-primary)">Check each one</p>
+            <p style="margin-top: 20px; font-size: 36px; line-height: 1.4">Would a stranger use it on its own? If not, choose another piece of the idea.</p>
+          </div>
+        </div>
+        <aside class="notes">
+          Ten minutes. The example is mine. If someone has only one big idea, ask for three pieces of it. Keep the sheet: the next two lessons add to it.
+        </aside>
+      </section>
+
+      <!-- 9. Takeaway -->
+      <section class="slide" data-layout="takeaway" data-theme="cover">
+        <header class="slide-head">
+          <h2><em class="key">Five small bets</em> teach you more than one big one.</h2>
+        </header>
+        <div class="slide-visual">
+          <svg viewBox="0 0 380 380" aria-hidden="true">
+            <rect x="20" y="4" width="340" height="340" rx="80" fill="#ffffff14" stroke="#ffffff8c" stroke-width="5" stroke-dasharray="16 15" stroke-linecap="round" />
+            <rect x="0" y="300" width="64" height="64" rx="16" fill="#fff" /><svg x="14.72" y="314.72" width="34.56" height="34.56" viewBox="0 0 256 256" color="#2f5bff"><path fill="currentColor" d="M224 128v80a16 16 0 0 1-16 16H48a16 16 0 0 1-16-16V48a16 16 0 0 1 16-16h80a8 8 0 0 1 0 16H48v160h160v-80a8 8 0 0 1 16 0m5.66-58.34l-96 96A8 8 0 0 1 128 168H96a8 8 0 0 1-8-8v-32a8 8 0 0 1 2.34-5.66l96-96a8 8 0 0 1 11.32 0l32 32a8 8 0 0 1 0 11.32m-17-5.66L192 43.31L179.31 56L200 76.69Z"/></svg>
+            <rect x="79" y="300" width="64" height="64" rx="16" fill="#fff" /><svg x="93.72" y="314.72" width="34.56" height="34.56" viewBox="0 0 256 256" color="#2f5bff"><path fill="currentColor" d="M248 152a8 8 0 0 1-8 8h-16v16a8 8 0 0 1-16 0v-16h-16a8 8 0 0 1 0-16h16v-16a8 8 0 0 1 16 0v16h16a8 8 0 0 1 8 8M56 72h16v16a8 8 0 0 0 16 0V72h16a8 8 0 0 0 0-16H88V40a8 8 0 0 0-16 0v16H56a8 8 0 0 0 0 16m128 120h-8v-8a8 8 0 0 0-16 0v8h-8a8 8 0 0 0 0 16h8v8a8 8 0 0 0 16 0v-8h8a8 8 0 0 0 0-16m35.31-112L80 219.31a16 16 0 0 1-22.62 0l-20.7-20.68a16 16 0 0 1 0-22.63L176 36.69a16 16 0 0 1 22.63 0l20.68 20.68a16 16 0 0 1 0 22.63M208 68.69L187.31 48l-32 32L176 100.69Z"/></svg>
+            <rect x="158" y="300" width="64" height="64" rx="16" fill="#fff" /><svg x="172.72" y="314.72" width="34.56" height="34.56" viewBox="0 0 256 256" color="#2f5bff"><path fill="currentColor" d="M205.41 159.07a60.9 60.9 0 0 1-31.83 8.86a71.7 71.7 0 0 1-27.36-5.66A55.55 55.55 0 0 0 136 194.51V224a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.25v-12.44l-38.62-38.62A52.5 52.5 0 0 1 63.44 176a45.8 45.8 0 0 1-23.92-6.67C17.73 156.09 6 125.62 8.27 87.79a8 8 0 0 1 7.52-7.52c37.83-2.23 68.3 9.46 81.5 31.25a46 46 0 0 1 6.45 28.48a4 4 0 0 1-6.89 2.43l-19.2-20.1a8 8 0 0 0-11.31 11.31l53.88 55.25c.06-.78.13-1.56.21-2.33a68.56 68.56 0 0 1 18.64-39.46l50.59-53.46a8 8 0 0 0-11.31-11.32l-49 51.82a4 4 0 0 1-6.78-1.74c-4.74-17.48-2.65-34.88 6.4-49.82c17.86-29.48 59.42-45.26 111.18-42.22a8 8 0 0 1 7.52 7.52c3 51.77-12.78 93.33-42.26 111.19"/></svg>
+            <rect x="237" y="300" width="64" height="64" rx="16" fill="#fff" /><svg x="251.72" y="314.72" width="34.56" height="34.56" viewBox="0 0 256 256" color="#2f5bff"><path fill="currentColor" d="M232 32a8 8 0 0 0-8-8c-44.08 0-89.31 49.71-114.43 82.63A60 60 0 0 0 32 164c0 30.88-19.54 44.73-20.47 45.37A8 8 0 0 0 16 224h76a60 60 0 0 0 57.37-77.57C182.3 121.31 232 76.08 232 32m-107.58 81.55q5.14-6.66 10.09-12.55A76.2 76.2 0 0 1 155 121.49q-5.9 4.94-12.55 10.09a60.5 60.5 0 0 0-18.03-18.03m42.7-2.68a92.6 92.6 0 0 0-22-22c31.78-34.53 55.75-45 69.9-47.91c-2.85 14.16-13.37 38.13-47.9 69.91"/></svg>
+            <rect x="316" y="300" width="64" height="64" rx="16" fill="#fff" /><svg x="330.72" y="314.72" width="34.56" height="34.56" viewBox="0 0 256 256" color="#2f5bff"><path fill="currentColor" d="M165.78 224H208a16 16 0 0 0 16-16v-37.65a8 8 0 0 0-11.06-7.35a23.4 23.4 0 0 1-8.94 1.77c-13.23 0-24-11.1-24-24.73s10.77-24.73 24-24.73a23.4 23.4 0 0 1 8.94 1.77a8 8 0 0 0 11.06-7.43V72a16 16 0 0 0-16-16h-36.22a35 35 0 0 0 .22-4a36 36 0 0 0-72 0a35 35 0 0 0 .22 4H64a16 16 0 0 0-16 16v32.22a35 35 0 0 0-4-.22a36 36 0 0 0 0 72a35 35 0 0 0 4-.22V208a16 16 0 0 0 16 16h42.22"/></svg>
+          </svg>
+        </div>
+        <aside class="notes">Say the sentence once and stop.</aside>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

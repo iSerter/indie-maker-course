@@ -12,5 +12,5 @@ One film per lesson, made after its tutorial and slides are approved. Use the `m
 ## Work
 
 - [ ] Lesson 1.1, as part of the [pilot](./01-pilot-module.md)
-- [ ] The other 40, module by module
+- [ ] The other 41, module by module
 - [ ] Add each `youtube_id` to `lesson.yaml` after uploading; the website then shows the video

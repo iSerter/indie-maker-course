@@ -2,7 +2,7 @@
 
 Find a small idea, build it with AI, put it online and charge for it. No coding needed.
 
-12 modules, 41 lessons of 2 to 5 minutes, about two and a half hours in all. The course is free.
+12 modules, 42 lessons of 2 to 5 minutes, about two and a half hours in all. The course is free.
 
 ## Who it’s for
 
@@ -21,7 +21,7 @@ Every module follows one example, a [focus timer](./project.md), from an idea to
 | 3 | Finding Winner Ideas | 4 | One validated idea, scoped to a single screen. |
 | 4 | UI/UX That Makes Apps Look Expensive & Sell | 4 | A redesigned main screen, with a before and after. |
 | 5 | The AI & Vibe Coding Toolkit | 3 | A chosen tool and a written blueprint for your app. |
-| 6 | Vibe Coding Your First MVP | 4 | A working prototype that does one thing, with a saved checkpoint. |
+| 6 | Vibe Coding Your First MVP | 5 | A working prototype that does one thing, with a saved checkpoint. |
 | 7 | Releasing & Publishing to the World | 4 | Your product at a public address, with a landing page. |
 | 8 | Monetization & Pricing Psychology | 3 | A price, a working checkout and a first offer. |
 | 9 | Building in Public | 3 | Your first three posts and a sign-up form. |

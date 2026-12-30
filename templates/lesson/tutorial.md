@@ -28,7 +28,7 @@ Dashed means not proven yet. Solid means real.
 
 ## Example
 
-<!-- One moment with the example project, followed from start to finish. -->
+<!-- One moment with the example project, followed from start to finish. “I” is Ilyas, so it must be true. -->
 
 Sam tries again, this time with a plan:
 

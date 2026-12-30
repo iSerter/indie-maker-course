@@ -22,7 +22,7 @@ modules:
     title: "The Serial Indie Maker Mindset"
     icon: stack
     skill: "Betting small, many times"
-    summary: "Shift from building one big startup to shipping a portfolio of small, profitable bets."
+    summary: "Shift from building one big startup to shipping a portfolio of small bets."
     deliverable: "A one-page maker plan: your two-week deadline and three small ideas."
     lessons:
       - ref: core/01-maker-mindset/01-portfolio-strategy
@@ -30,19 +30,19 @@ modules:
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
       - ref: core/01-maker-mindset/02-what-you-can-build-solo
         title: "What You Can Actually Build Solo"
         track: core
         kind: concept
         duration_target_sec: 240
-        status: planned
+        status: in_review
       - ref: core/01-maker-mindset/03-two-week-shipping-rule
         title: "The 2-Week Shipping Rule"
         track: core
         kind: concept
         duration_target_sec: 180
-        status: planned
+        status: in_review
 
   - number: 2
     slug: tech-literacy
@@ -202,6 +202,12 @@ modules:
         kind: build
         duration_target_sec: 180
         status: planned
+      - ref: beginners/06-first-mvp/05-safe-before-strangers
+        title: "Check It’s Safe Before Strangers Use It"
+        track: beginners
+        kind: build
+        duration_target_sec: 240
+        status: planned
 
   - number: 7
     slug: releasing-publishing
@@ -241,7 +247,7 @@ modules:
     title: "Monetization & Pricing Psychology"
     icon: currency-circle-dollar
     skill: "Charging for it"
-    summary: "Charge from day one and make paying easy."
+    summary: "Add something worth paying for and make paying easy."
     deliverable: "A price, a working checkout and a first offer."
     lessons:
       - ref: core/08-monetization-pricing/01-picking-your-business-model

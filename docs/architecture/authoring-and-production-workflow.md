@@ -69,8 +69,23 @@ What makes these lessons work:
 - **Teach how to choose,** then name an example. The tool will change; the reasons last longer.
 - **Say what can still go wrong.** Most products earn little or nothing. Readers trust a course that says so.
 - **Label invented numbers** as examples, next to the number.
+- **Say what makes the example unusual.** If Ilyas’s experience helped, say so in the same section, and say what a reader should expect instead.
+- **Admit it when Ilyas broke the rule.** Lesson 1.1 says they started three games on one day. It is more useful than a perfect record.
+- **Carry one thing forward.** In Module 1 every “Your Turn” adds to the same sheet of paper.
+
+The finished example is [lesson 1.1](../../modules/core/01-maker-mindset/lessons/01-portfolio-strategy/tutorial.md).
 
 **Figures** are SVG files in `figures/`, drawn by `figures/build.mjs` with the helpers in `packages/figures/figure.mjs`. Edit the script and run it again; never edit the SVG. `icon("timer", x, y, size)` draws an app icon into a figure.
+
+**Photos and screenshots** go in `slides/assets/`, so the deck and the tutorial can share them: `![What it shows](./slides/assets/name.jpg)`. Only show Ilyas’s own products, listed in `project.md`, and check that no private data is visible.
+
+**Short clips** also go in `slides/assets/`: silent, 2 to 5 seconds, under 1 MB each, with a picture of the same name for print and for people who ask for less motion.
+
+```html
+<video src="assets/name.mp4" poster="assets/name.jpg" aria-label="What it shows" muted loop playsinline></video>
+```
+
+The deck plays them only on the slide being shown, and P pauses them. In a tutorial, link the picture as usual: if `name.mp4` sits beside `name.jpg`, the website plays it. Each game records its own full demo with `demo/record_demo.sh` in its own repo, so cut clips from those.
 
 **Links to other lessons** point at the other tutorial, such as `../02-what-you-can-build-solo/tutorial.md`. The website turns them into page links. Everything else must be a full web address.
 
@@ -98,6 +113,9 @@ Turn the tutorial into **6 to 10 visual slides**. Pick a layout by what the slid
 - Write sizes in `px`, never `vw`: body text at least 28px, labels at least 22px.
 - Use `.step` to reveal things one at a time. A `.link` appears with the node it points at.
 - In `prompt` slides, put `<mark>` around the words that matter. In `code` slides, count blank lines when you set `data-lines="4-6"`.
+- Open with the strongest true thing you can show. Lesson 1.1 shows real products on slide 2, and explains nothing until slide 3.
+- A picture that another lesson already has can be used from there: `../../01-portfolio-strategy/slides/assets/name.jpg`. Don’t copy it.
+- Say when a slide’s facts were checked, in the notes or on the slide, if they can change.
 - Add short speaker notes in `<aside class="notes">`. The video gets its own script.
 - Look at every slide before calling a deck done:
 

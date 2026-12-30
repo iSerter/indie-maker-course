@@ -1,0 +1,13 @@
+id: core/01-maker-mindset
+track: core
+title: The Serial Indie Maker Mindset
+summary: Shift from building one big startup to shipping a portfolio of small bets.
+status: drafting
+learning_objectives:
+  - Explain why several small products teach you more than one big one.
+  - Choose a kind of product that one person can finish.
+  - Set a two-week date and decide what gets cut to meet it.
+lessons:
+  - 01-portfolio-strategy
+  - 02-what-you-can-build-solo
+  - 03-two-week-shipping-rule

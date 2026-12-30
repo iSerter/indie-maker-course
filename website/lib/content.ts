@@ -61,6 +61,8 @@ let cache: Course[] | undefined;
 
 export function getCourses(): Course[] {
   const rank = (id: string) => (COURSE_ORDER.indexOf(id) + 1 || 99);
+  // While previewing, read again each time, so a new lesson or status shows without a restart
+  if (process.env.NODE_ENV === "development") cache = undefined;
   return (cache ??= fs
     .globSync("courses/*/course.yaml", { cwd: REPO })
     .map((file) => YAML.parse(read(file)) as Course)

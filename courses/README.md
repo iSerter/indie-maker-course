@@ -4,7 +4,7 @@ One folder per persona. A course is a list of lessons from [`modules/`](../modul
 
 | Course | Folder | Lessons |
 | :-- | :-- | :-: |
-| [Indie Maker Course for Beginners](./beginners/README.md) | `beginners/` | 41 |
+| [Indie Maker Course for Beginners](./beginners/README.md) | `beginners/` | 42 |
 
 ## Where a lesson belongs
 

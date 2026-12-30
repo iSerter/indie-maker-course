@@ -9,7 +9,7 @@ The rules are in `AGENTS.md` and steps 1–3 of `docs/architecture/authoring-and
 
 ## 1. Learn the standard
 
-Read one finished lesson in full: the tutorial, the figure script and the deck. Until this repo has one, read `templates/lesson/`. Then read the lesson's row in the curriculum, `courses/<persona>/project.md` and the neighbouring lessons, so the example, names and numbers carry on.
+Read one finished lesson in full: the tutorial, the figure script and the deck. `core/01-maker-mindset/01-portfolio-strategy` is the one Ilyas approved. Then read the lesson's row in the curriculum, `courses/<persona>/project.md` and the neighbouring lessons, so the example, names and numbers carry on.
 
 ## 2. Settle four things in a few lines
 
@@ -25,6 +25,7 @@ The curriculum's idea and picture are suggestions. Replace them if you have clea
 - Open the official page for every tool, price, fee, limit and platform rule. Keep the link and the month.
 - If the lesson shows a prompt or an app, run it and keep the real result. Don't imagine what an AI tool would answer.
 - Do every sum with a script.
+- Every “I” is Ilyas: take the facts from `project.md`, open each product's page or store listing again, and write the date. If a fact is missing, ask.
 - If something surprises you, it probably belongs in the lesson.
 
 ## 4. Write the tutorial
@@ -33,6 +34,7 @@ The curriculum's idea and picture are suggestions. Replace them if you have clea
 - Start with the failure. No introduction, no "in this lesson".
 - Short sentences and common words. Explain a term the first time it appears, with something from everyday life if it helps.
 - "Your Turn" is one action on the student's own product, 15 minutes or less, with a result they can see.
+- Say what made it easier for Ilyas than for the reader, and where they broke the rule themselves.
 - Label invented numbers as examples. Promise nothing about income.
 - Draw figures with `figures/build.mjs`, and open them to check.
 - Read it once as someone who has never coded, tired, on a phone. Cut whatever they would skip.
