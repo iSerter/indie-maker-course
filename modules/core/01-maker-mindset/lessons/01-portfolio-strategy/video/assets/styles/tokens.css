@@ -1,0 +1,194 @@
+/* AUTO-SYNCED from packages/design-tokens/tokens.css — run `pnpm tokens:sync` to update. */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/bricolage-grotesque-latin-opsz-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter-latin-opsz-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("../fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+ * Indie Maker Course — Design Tokens v1.1.0
+ * GENERATED from tokens.json. Edit that file, then run `pnpm tokens:sync`.
+ *
+ * Per concept: base = strokes and fills, -ink = text, -soft = panel fill, -border = quiet outline.
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --imc-bg-canvas: #FFFFFF;
+  --imc-bg-surface: #F1F3FA;
+  --imc-bg-elevated: #FFFFFF;
+  --imc-bg-code: #101736;
+  --imc-border-subtle: #DFE3EF;
+  --imc-border-strong: #BCC3D8;
+  --imc-text-primary: #131A35;
+  --imc-text-secondary: #4A5170;
+  --imc-text-muted: #646B88;
+  --imc-text-inverse: #FFFFFF;
+
+  /* What you build and ship: screens, features, a live app. Solid outline. */
+  --imc-product: #2F5BFF;
+  --imc-product-ink: #1F44D6;
+  --imc-product-soft: #EDF1FF;
+  --imc-product-border: #C0CEFF;
+
+  /* Not proven yet: ideas, guesses, AI output nobody has checked. Dashed outline. */
+  --imc-draft: #E0359C;
+  --imc-draft-ink: #AD1C75;
+  --imc-draft-soft: #FEF0F8;
+  --imc-draft-border: #F6BCDE;
+
+  /* People: users, followers, community, feedback */
+  --imc-audience: #F47A1F;
+  --imc-audience-ink: #A04505;
+  --imc-audience-soft: #FFF4EA;
+  --imc-audience-border: #FBD0A9;
+
+  /* Prices, payments, revenue */
+  --imc-money: #12A15F;
+  --imc-money-ink: #0A6E42;
+  --imc-money-soft: #E9F8F0;
+  --imc-money-border: #A3DEC0;
+
+  /* Failure, wasted time, cost, warnings */
+  --imc-risk: #E23B3B;
+  --imc-risk-ink: #B92020;
+  --imc-risk-soft: #FFF1F0;
+  --imc-risk-border: #F7C0BC;
+
+  /* Code syntax: deliberately not concept colours; always on a dark panel */
+  --imc-syntax-plain: #F4F6FF;
+  --imc-syntax-keyword: #A3B8FF;
+  --imc-syntax-string: #8FE0B8;
+  --imc-syntax-number: #FFC38F;
+  --imc-syntax-comment: #99A2C8;
+
+  /* Type (px values are for the 1920x1080 canvas) */
+  --imc-font-display: "Bricolage Grotesque", "Inter", sans-serif;
+  --imc-font-body: "Inter", sans-serif;
+  --imc-font-mono: "JetBrains Mono", monospace;
+  --imc-size-display: 116px;
+  --imc-size-h1: 96px;
+  --imc-size-h2: 68px;
+  --imc-size-h3: 38px;
+  --imc-size-lead: 38px;
+  --imc-size-body: 30px;
+  --imc-size-label: 24px;
+  --imc-size-code: 24px;
+  --imc-tracking-display: -0.022em;
+  --imc-tracking-heading: -0.014em;
+  --imc-tracking-body: -0.011em;
+
+  /* Space, shape, motion */
+  --imc-space-1: 8px;
+  --imc-space-2: 16px;
+  --imc-space-3: 24px;
+  --imc-space-4: 32px;
+  --imc-space-5: 48px;
+  --imc-space-6: 64px;
+  --imc-space-7: 96px;
+  --imc-space-margin: 120px;
+  --imc-radius-sm: 10px;
+  --imc-radius-md: 20px;
+  --imc-radius-lg: 32px;
+  --imc-radius-pill: 9999px;
+  --imc-stroke-hairline: 2px;
+  --imc-stroke-line: 3px;
+  --imc-stroke-frame: 5px;
+  --imc-motion-fast: 150ms;
+  --imc-motion-normal: 260ms;
+  --imc-motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --imc-shadow-float: 0 1px 2px rgba(0, 0, 0, 0.05), 0 12px 32px rgba(0, 0, 0, 0.10);
+}
+
+/* Dark accent: put data-theme="ink" on any slide, scene or code panel */
+[data-theme="ink"] {
+  color-scheme: dark;
+  --imc-bg-canvas: #101736;
+  --imc-bg-surface: #192148;
+  --imc-bg-elevated: #222B58;
+  --imc-bg-code: #192148;
+  --imc-border-subtle: #2E3868;
+  --imc-border-strong: #4C578C;
+  --imc-text-primary: #F4F6FF;
+  --imc-text-secondary: #BCC4E3;
+  --imc-text-muted: #99A2C8;
+  --imc-text-inverse: #101736;
+  --imc-product: #6B8CFF;
+  --imc-product-ink: #A3B8FF;
+  --imc-product-soft: #1C2C6B;
+  --imc-product-border: #3B55B4;
+  --imc-draft: #FF6BBD;
+  --imc-draft-ink: #FF9CD2;
+  --imc-draft-soft: #3D1C4A;
+  --imc-draft-border: #8A3C80;
+  --imc-audience: #FF9A47;
+  --imc-audience-ink: #FFB97F;
+  --imc-audience-soft: #3B2734;
+  --imc-audience-border: #80503C;
+  --imc-money: #35C987;
+  --imc-money-ink: #74E0B0;
+  --imc-money-soft: #123A44;
+  --imc-money-border: #22705F;
+  --imc-risk: #FF6E6A;
+  --imc-risk-ink: #FF9F9B;
+  --imc-risk-soft: #421F3A;
+  --imc-risk-border: #8E3F54;
+}
+
+/* Cobalt covers: data-theme="cover" for openings and takeaways */
+[data-theme="cover"] {
+  color-scheme: light;
+  --imc-bg-canvas: #2448E0;
+  --imc-bg-surface: #1C3BC6;
+  --imc-bg-elevated: #FFFFFF;
+  --imc-bg-code: #101736;
+  --imc-border-subtle: #5470EA;
+  --imc-border-strong: #A9B9F9;
+  --imc-text-primary: #FFFFFF;
+  --imc-text-secondary: #E0E6FF;
+  --imc-text-muted: #D0D9FF;
+  --imc-text-inverse: #131A35;
+  --imc-product: #FFFFFF;
+  --imc-product-ink: #FFFFFF;
+  --imc-product-soft: #1C3BC6;
+  --imc-product-border: #A9B9F9;
+  --imc-draft: #FFB0DC;
+  --imc-draft-ink: #FFDDF0;
+  --imc-draft-soft: #1C3BC6;
+  --imc-draft-border: #A9B9F9;
+  --imc-audience: #FFC08A;
+  --imc-audience-ink: #FFE6D0;
+  --imc-audience-soft: #1C3BC6;
+  --imc-audience-border: #A9B9F9;
+  --imc-money: #8AF0BD;
+  --imc-money-ink: #D2FBE6;
+  --imc-money-soft: #1C3BC6;
+  --imc-money-border: #A9B9F9;
+  --imc-risk: #FFB3B3;
+  --imc-risk-ink: #FFE1E1;
+  --imc-risk-soft: #1C3BC6;
+  --imc-risk-border: #A9B9F9;
+}

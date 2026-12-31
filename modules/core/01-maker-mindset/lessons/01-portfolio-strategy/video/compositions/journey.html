@@ -1,0 +1,185 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #jo-blue { inset: 0; background: #2448e0; }
+    #jo-desk { inset: 0; background: #e9edf8; }
+    .jo { position: absolute; inset: 0; }
+    .jo-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    .jo-stop { position: absolute; top: 500px; width: 240px; height: 240px; }
+    .jo-l { position: absolute; top: 780px; width: 520px; text-align: center; font-size: 70px; line-height: 1; color: #131a35; }
+    #jo-oops { left: 120px; top: 90px; font-size: 120px; color: #b92020; }
+    #jo-hello { left: 120px; top: 90px; font-size: 120px; color: #131a35; }
+    .jo-app { position: absolute; top: 400px; width: 280px; height: 280px; }
+    .jo-dot { position: absolute; width: 84px; height: 84px; border-radius: 50%; background: #f47a1f; border: 8px solid #fff; box-shadow: 0 10px 24px rgba(16, 23, 54, 0.28); }
+    .jo-dot.is-none { background: transparent; border: 8px solid #8a92b3; box-shadow: none; }
+    .jo-dot.is-gone { background: #f3cbab; box-shadow: none; }
+    .jo-h { position: absolute; left: 120px; top: 130px; font-size: 180px; color: #131a35; white-space: nowrap; }
+    #jo-kit { left: 120px; top: 850px; width: 1680px; height: 150px; border-radius: 40px; background: #131a35; }
+    #jo-kit p { position: absolute; left: 50px; top: 34px; font-size: 76px; line-height: 1; color: #fff; }
+    #jo-kit img { position: absolute; top: 20px; width: 110px; height: 110px; }
+    #jo-fh { left: 120px; top: 56px; font-size: 118px; color: #131a35; white-space: nowrap; }
+    #jo-end { left: 120px; top: 946px; font-size: 48px; font-weight: 500; color: #535b7d; }
+    .jo-slot { position: absolute; top: 500px; width: 240px; height: 240px; }
+    #jo-mk, #jo-sl { left: 470px; font-size: 130px; white-space: nowrap; }
+    #jo-mk { top: 390px; color: var(--imc-product-ink); }
+    #jo-sl { top: 660px; color: var(--imc-audience-ink); }
+    .jo-st { position: absolute; top: 390px; width: 360px; height: 270px; border-radius: 40px; background: #fff; box-shadow: 0 12px 30px rgba(16, 23, 54, 0.16); }
+    .jo-st img { position: absolute; left: 115px; top: 28px; width: 130px; height: 130px; }
+    .jo-st p { position: absolute; left: 0; top: 178px; width: 360px; text-align: center; font-size: 62px; line-height: 1; color: #131a35; }
+    .jo-item { position: absolute; left: 0; top: 700px; width: 120px; height: 120px; }
+    .jo-item svg { position: absolute; inset: 0; }
+    #jo-belt { left: -40px; top: 826px; width: 2000px; height: 44px; background: #131a35; }
+    #jo-ok { left: 1210px; top: 912px; width: 400px; height: 124px; border-radius: 62px; background: #f47a1f; }
+    #jo-ok p { width: 400px; text-align: center; font-size: 68px; line-height: 116px; color: #131a35; }
+    #jo-you { left: 760px; top: 930px; width: 420px; text-align: right; font-size: 68px; color: var(--imc-audience-ink); }
+    #jo-last { inset: 0; background: #2448e0; }
+    .jo-idea { position: absolute; top: 300px; width: 420px; height: 420px; }
+    #jo-tw { left: 0; top: 790px; width: 1920px; text-align: center; font-size: 130px; color: #fff; }
+    #jo-one { left: 720px; top: 170px; width: 480px; height: 480px; }
+    #jo-lw { left: 0; top: 740px; width: 1920px; text-align: center; font-size: 190px; color: #fff; }
+  </style>
+  <div id="root" data-composition-id="journey" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="jo-blue" class="abs"></div>
+      <div id="jo-desk" class="abs"></div>
+      <div id="jo-a" class="jo">
+        <p id="jo-hello" class="abs big">The rest of the course</p>
+        <p id="jo-oops" class="abs big">The mistakes I made</p>
+        <svg class="jo-svg" viewBox="0 0 1920 1080" fill="none">
+          <defs><clipPath id="jo-ac"><rect id="jo-ar" x="-100" y="0" width="2200" height="1080" /></clipPath></defs>
+          <path clip-path="url(#jo-ac)" d="M-80 620H200Q520 120 840 620Q1160 120 1480 620Q1760 160 2060 500" stroke="#8a92b3" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 26" />
+          <path id="jo-road" d="M-80 620H200Q520 120 840 620Q1160 120 1480 620Q1760 160 2060 500" stroke="#2f5bff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" pathLength="1000" stroke-dasharray="1000" />
+          <g id="jo-x" stroke="#e23b3b" stroke-width="30" stroke-linecap="round"><path d="M475 575l90 90m0-90l-90 90" /><path d="M1115 575l90 90m0-90l-90 90" /><path d="M1745 575l90 90m0-90l-90 90" /></g>
+        </svg>
+        <svg class="jo-slot" id="jo-e0" style="left: 80px" viewBox="0 0 240 240" fill="none"><rect x="6" y="6" width="228" height="228" rx="56" fill="#e9edf8" stroke="#8a92b3" stroke-width="8" stroke-dasharray="26 20" /></svg>
+        <svg class="jo-slot" id="jo-e1" style="left: 720px" viewBox="0 0 240 240" fill="none"><rect x="6" y="6" width="228" height="228" rx="56" fill="#e9edf8" stroke="#8a92b3" stroke-width="8" stroke-dasharray="26 20" /></svg>
+        <svg class="jo-slot" id="jo-e2" style="left: 1360px" viewBox="0 0 240 240" fill="none"><rect x="6" y="6" width="228" height="228" rx="56" fill="#e9edf8" stroke="#8a92b3" stroke-width="8" stroke-dasharray="26 20" /></svg>
+        <img class="jo-stop" id="jo-s0" src="assets/mindset.svg" alt="" style="left: 80px" />
+        <img class="jo-stop" id="jo-s1" src="assets/icons/chat-circle-text.svg" alt="" style="left: 720px" />
+        <img class="jo-stop" id="jo-s2" src="assets/icons/megaphone.svg" alt="" style="left: 1360px" />
+        <p class="jo-l big" id="jo-l0" style="left: -60px">Mindset</p>
+        <p class="jo-l big" id="jo-l1" style="left: 580px">Early feedback</p>
+        <p class="jo-l big" id="jo-l2" style="left: 1220px">Building in public</p>
+      </div>
+      <div id="jo-b" class="jo">
+        <p class="jo-h big" id="jo-h1">Indie maker</p>
+        <p class="jo-h big" id="jo-h2">Serial indie maker</p>
+        <p id="jo-mk" class="abs big">makes it</p>
+        <p id="jo-sl" class="abs big">sells it</p>
+        <div id="jo-apps"></div>
+        <div id="jo-kit" class="abs"><p class="big">AI tools</p><img src="assets/icons/note-pencil.svg" alt="" style="left: 1070px" /><img src="assets/icons/hammer.svg" alt="" style="left: 1215px" /><img src="assets/icons/arrows-clockwise.svg" alt="" style="left: 1360px" /><img src="assets/icons/rocket-launch.svg" alt="" style="left: 1505px" /></div>
+      </div>
+      <div id="jo-c" class="jo">
+        <p id="jo-fh" class="abs big">Software product factory</p>
+        <p id="jo-end" class="abs">By the end of the course</p>
+        <svg class="jo-svg" viewBox="0 0 1920 1080" fill="none"><path id="jo-roof" d="M70 890V350L300 240V350L640 240V350L980 240V350L1320 240V350L1660 240V350H1850V890" stroke="#e0359c" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="36 26" /></svg>
+        <div id="jo-items"></div>
+        <div id="jo-belt" class="abs"></div>
+        <div class="jo-st" id="jo-t0" style="left: 130px"><img src="assets/icons/note-pencil.svg" alt="" /><p class="big">Plan</p></div>
+        <div class="jo-st" id="jo-t1" style="left: 560px"><img src="assets/icons/hammer.svg" alt="" /><p class="big">Build</p></div>
+        <div class="jo-st" id="jo-t2" style="left: 990px"><img src="assets/icons/arrows-clockwise.svg" alt="" /><p class="big">Revise</p></div>
+        <div class="jo-st" id="jo-t3" style="left: 1420px"><img src="assets/icons/rocket-launch.svg" alt="" /><p class="big">Distribute</p></div>
+        <div id="jo-user" class="jo-dot" style="left: 1744px; top: 706px; width: 120px; height: 120px"></div>
+        <p id="jo-you" class="abs big">You</p>
+        <div id="jo-ok" class="abs"><p class="big">Approve</p></div>
+      </div>
+      <div id="jo-last" class="abs">
+        <div id="jo-three"></div>
+        <p id="jo-tw" class="abs big">Your three ideas</p>
+        <svg id="jo-one" class="abs" viewBox="0 0 220 220" fill="none"><rect x="5" y="5" width="210" height="210" rx="52" stroke="#ffb0dc" stroke-width="8" stroke-dasharray="22 16" /><circle cx="110" cy="118" r="50" stroke="#fff" stroke-width="12" /><path d="M110 118l20-20M94 46h32" stroke="#fff" stroke-width="12" stroke-linecap="round" /></svg>
+        <p id="jo-lw" class="abs big">One small bet</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("journey");
+      const E = film.ease;
+      const show = (id, at, d = 0.2) => tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: d, ease: "none" }, at);
+      const pop = (id, at) => tl.fromTo(id, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: E.land }, at);
+
+      // The road ahead. Each stop appears as it is named
+      tl.fromTo("#jo-desk", { y: 1080 }, { y: 0, duration: 0.55, ease: E.move }, 0);
+      tl.fromTo("#jo-hello", { clipPath: "inset(-10% 100% -25% 0)" }, { clipPath: "inset(-10% 0% -25% 0)", duration: 0.55, ease: E.move }, 0.35);
+      [0.8, 2.4, 3.6].forEach((at, i) => pop(`#jo-e${i}`, at));
+      // The way ahead as a dotted line, until each part is named
+      tl.fromTo("#jo-ar", { attr: { width: 0 } }, { attr: { width: 2200 }, duration: cue("mind", -0.4) - 1.1, ease: "power1.inOut" }, 1.1);
+      const stops = [cue("mind", -0.1), cue("feedback", -0.45), cue("public", -0.6)];
+      const more = cue("line2", -0.5);
+      const road = [0.16, 0.44, 0.74];
+      tl.fromTo("#jo-road", { strokeDashoffset: 1000 }, { strokeDashoffset: 1000 - 1000 * road[0], duration: Math.max(0.5, stops[0] - 0.8), ease: "power1.inOut" }, 0.8);
+      [1, 2].forEach((i) => tl.to("#jo-road", { strokeDashoffset: 1000 - 1000 * road[i], duration: Math.min(0.9, stops[i] - stops[i - 1]), ease: E.move }, stops[i] - Math.min(0.9, stops[i] - stops[i - 1]) + 0.1));
+      tl.to("#jo-road", { strokeDashoffset: 0, duration: 0.8, ease: E.move }, more - 0.6);
+      stops.forEach((at, i) => { pop(`#jo-s${i}`, at); show(`#jo-l${i}`, at + 0.12); });
+      const mis = cue("mistakes", -0.1);
+      tl.to("#jo-hello", { opacity: 0, duration: 0.15, ease: "none" }, mis - 0.15);
+      show("#jo-oops", mis);
+      [1, 2, 3].forEach((n, i) => pop(`#jo-x path:nth-child(${n})`, mis + 0.1 + i * 0.15));
+
+      // One product with one buyer, then again and again
+      const X = [120, 470, 820, 1170, 1520];
+      const names = ["note-pencil", "magic-wand", "plant", "paint-brush", "puzzle-piece"];
+      document.querySelector("#jo-apps").innerHTML = names.map((n, i) => `<img class="jo-app" id="jo-a${i}" src="assets/icons/${n}.svg" alt="" style="left:${X[i]}px" /><div class="jo-dot${["", " is-none", " is-gone", " is-gone", ""][i]}" id="jo-d${i}" style="left:${X[i] + 98}px;top:712px"></div>`).join("");
+      const b = cue("line3", 0), again = cue("again", -0.1), tools = cue("tools", -0.3), serial = cue("serial", -0.2);
+      tl.to("#jo-a", { x: -2300, duration: 0.5, ease: E.move }, b - 0.15);
+      tl.fromTo("#jo-b", { x: 1950 }, { x: 0, duration: 0.5, ease: E.move }, b - 0.15);
+      tl.fromTo("#jo-h1", { clipPath: "inset(-10% 100% -25% 0)" }, { clipPath: "inset(-10% 0% -25% 0)", duration: 0.45, ease: E.move }, b + 0.2);
+      pop("#jo-a0", b + 0.45);
+      const mks = cue("makes", -0.1), sel = cue("sells", -0.1);
+      tl.fromTo("#jo-mk", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: E.enter }, mks);
+      tl.fromTo("#jo-sl", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: E.enter }, sel);
+      tl.to("#jo-mk, #jo-sl", { opacity: 0, duration: 0.15, ease: "none" }, again - 0.2);
+      pop("#jo-d0", sel);
+      [1, 2, 3, 4].forEach((i) => { pop(`#jo-a${i}`, again + (i - 1) * 0.22); pop(`#jo-d${i}`, again + 0.2 + (i - 1) * 0.22); });
+      tl.fromTo("#jo-kit", { y: 300 }, { y: 0, duration: 0.5, ease: E.enter }, tools);
+      tl.to("#jo-h1", { opacity: 0, duration: 0.12, ease: "none" }, serial);
+      tl.fromTo("#jo-h2", { clipPath: "inset(-10% 100% -25% 0)" }, { clipPath: "inset(-10% 0% -25% 0)", duration: 0.5, ease: E.move }, serial + 0.08);
+
+      // The factory. Its outline is dashed: nobody watching has built it yet
+      const c = cue("line4", 0.1);
+      tl.to("#jo-b", { y: -1100, duration: 0.45, ease: E.exit }, c - 0.35);
+      tl.fromTo("#jo-c", { y: 1100 }, { y: 0, duration: 0.55, ease: E.enter }, c);
+      tl.fromTo("#jo-roof", { clipPath: "inset(-5% 100% -5% -5%)" }, { clipPath: "inset(-5% -5% -5% -5%)", duration: Math.max(1, cue("plan", -0.6) - c - 0.4), ease: "power1.inOut" }, c + 0.4);
+      tl.fromTo("#jo-fh", { clipPath: "inset(-10% 100% -25% 0)" }, { clipPath: "inset(-10% 0% -25% 0)", duration: 0.55, ease: E.move }, cue("factory", -0.55));
+      ["plan", "build", "revise", "ship"].forEach((n, i) => tl.fromTo(`#jo-t${i}`, { y: -700, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: E.land }, cue(n, -0.2)));
+      // Ideas ride in dashed and come out solid. The line waits once, for you
+      const from = cue("plan", 0), ok = cue("approve", 0.25), out = cue("line6", -0.1);
+      const N = 9, SPEED = 250;
+      document.querySelector("#jo-items").innerHTML = Array.from({ length: N }, (_, i) => `<div class="jo-item" id="jo-i${i}"><svg id="jo-g${i}" viewBox="0 0 120 120" fill="none"><rect x="5" y="5" width="110" height="110" rx="28" fill="#fdeef8" stroke="#e0359c" stroke-width="8" stroke-dasharray="17 12" /></svg><img id="jo-r${i}" src="assets/icons/${names[i % 5]}.svg" alt="" style="position:absolute;inset:0;width:120px;height:120px" /></div>`).join("");
+      const stop = cue("line5", 0.15);
+      const run1 = stop - from, travelled = run1 * SPEED;
+      const lead = 1290 - travelled; // the first idea stops under Revise, before Distribute
+      for (let i = 0; i < N; i++) {
+        const x0 = lead - i * 330;
+        tl.fromTo(`#jo-i${i}`, { x: x0 }, { x: x0 + travelled, duration: run1, ease: "none" }, from);
+        const run2 = out + 0.6 - (ok + 0.25);
+        tl.to(`#jo-i${i}`, { x: x0 + travelled + run2 * 420, duration: run2, ease: "power1.in" }, ok + 0.25);
+        // Solid only after Approve, and only what has been built (past x = 740)
+        const need = (740 - x0) / SPEED;
+        const at = need <= run1 ? ok + 0.1 + i * 0.1 : ok + 0.25 + run2 * Math.sqrt(Math.min(1, Math.max(0, (740 - x0 - travelled) / (run2 * 420))));
+        tl.fromTo(`#jo-r${i}`, { opacity: 0, scale: 0.5, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.2, ease: E.land }, at);
+        tl.to(`#jo-g${i}`, { opacity: 0, duration: 0.1, ease: "none" }, at + 0.1);
+      }
+      tl.fromTo("#jo-ok", { y: 260 }, { y: 0, duration: 0.45, ease: E.enter }, stop);
+      show("#jo-you", stop + 0.2);
+      pop("#jo-user", ok + 0.55);
+      tl.to("#jo-ok", { scale: 0.88, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", transformOrigin: "50% 50%" }, ok);
+
+      // Back to the first step
+      tl.fromTo("#jo-last", { clipPath: "circle(0% at 50% 40%)" }, { clipPath: "circle(120% at 50% 40%)", duration: 0.55, ease: "power3.inOut" }, out);
+      tl.to("#jo-c", { opacity: 0, duration: 0.05, ease: "none" }, out + 0.6);
+      // The three ideas from the exercise, then one of them
+      const go = cue("bet", -1.35);
+      document.querySelector("#jo-three").innerHTML = [0, 1, 2].map((i) => `<svg class="jo-idea" id="jo-n${i}" style="left:${230 + i * 520}px" viewBox="0 0 420 420" fill="none"><rect x="9" y="9" width="402" height="402" rx="98" stroke="#ffb0dc" stroke-width="16" stroke-dasharray="44 32" /><text x="210" y="286" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="220" fill="#fff">${i + 1}</text></svg>`).join("");
+      [0, 1, 2].forEach((i) => pop(`#jo-n${i}`, cue("line6", 0.55) + i * (cue("ideas", -0.3) - cue("line6", 0.55)) / 2));
+      tl.fromTo("#jo-tw", { clipPath: "inset(-10% 100% -25% 0)" }, { clipPath: "inset(-10% 0% -25% 0)", duration: 0.55, ease: E.move }, cue("line6", 0.75));
+      tl.to("#jo-tw", { opacity: 0, duration: 0.15, ease: "none" }, go - 0.15);
+      tl.to("#jo-n0, #jo-n2", { scale: 0, duration: 0.3, ease: E.exit }, go - 0.2);
+      tl.to("#jo-n1", { opacity: 0, duration: 0.15, ease: "none" }, go);
+      pop("#jo-one", go);
+      tl.fromTo("#jo-lw", { clipPath: "inset(-10% 100% -25% 0)" }, { clipPath: "inset(-10% 0% -25% 0)", duration: 0.55, ease: E.move }, cue("bet", -0.6));
+      tl.to({}, { duration: 0.01 }, end - 0.01);
+      window.__timelines["journey"] = tl;
+    }
+  </script>
+</template>

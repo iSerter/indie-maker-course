@@ -1,0 +1,164 @@
+/* Shared look of the film: a light desk, the real app in a phone, and cobalt for the close. */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #e9edf8;
+  font-family: var(--imc-font-body);
+  font-optical-sizing: none; /* marks and masks are measured against the text cut of Inter */
+  color: var(--imc-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+}
+
+/* Every scene: one full-frame stage that owns its ground colour */
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #e9edf8;
+}
+
+.stage > .world {
+  position: absolute;
+  inset: 0;
+}
+
+.abs {
+  position: absolute;
+}
+
+.paper {
+  position: absolute;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(16, 23, 54, 0.06), 0 30px 60px rgba(16, 23, 54, 0.14);
+}
+
+.mono {
+  font-family: var(--imc-font-mono);
+  font-variant-ligatures: none;
+  letter-spacing: -0.01em;
+}
+
+.big {
+  font-family: var(--imc-font-display);
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1;
+}
+
+/* The app. Scenes put a .screen inside */
+.phone {
+  position: absolute;
+  padding: 18px;
+  border-radius: 84px;
+  background: #131a35;
+  box-shadow: 0 30px 70px rgba(16, 23, 54, 0.22);
+}
+
+.phone > .screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 66px;
+  background: #fff;
+}
+
+.real {
+  border: 6px solid var(--imc-product);
+}
+
+.draft {
+  border: 6px dashed var(--imc-draft);
+  background: var(--imc-draft-soft);
+}
+
+/* The wall. White or full of pictures: made and kept. Red cross: dropped. The empty place is for the next one */
+.wall {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2944px;
+  height: 1470px;
+  transform-origin: 0 0;
+}
+
+.tile {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(16, 23, 54, 0.08), 0 14px 30px rgba(16, 23, 54, 0.14);
+}
+
+.tile > :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.tile > img.app {
+  inset: 32px 120px;
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+}
+
+.tile.is-dropped {
+  background: none;
+  box-shadow: none;
+}
+
+.tile .blank,
+.tile .off {
+  position: absolute;
+  inset: 0;
+}
+
+.tile .blank {
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: inset 0 0 0 4px #c3cdf0;
+}
+
+.tile .blank b {
+  position: absolute;
+  left: 9%;
+  height: 12%;
+  border-radius: 99px;
+  background: #dbe2f8;
+}
+
+.tile .blank b:nth-child(1) { top: 16%; width: 34%; background: #9db3ff; }
+.tile .blank b:nth-child(2) { top: 42%; width: 78%; }
+.tile .blank b:nth-child(3) { top: 66%; width: 56%; }
+
+.tile .off { overflow: visible; }
+.tile .off rect { fill: #fff1f0; stroke: #f0a9a4; stroke-width: 6; stroke-dasharray: 18 14; }
+.tile .off path { stroke: #e23b3b; stroke-width: 18; stroke-linecap: round; fill: none; }
+
+.tile.is-empty {
+  background: #dfe5f6;
+  box-shadow: inset 0 6px 14px rgba(16, 23, 54, 0.12);
+}
+
+.tile > video[id*="udeha"] { object-position: 50% 0; }

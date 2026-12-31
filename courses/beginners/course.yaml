@@ -29,7 +29,7 @@ modules:
         title: "The Portfolio Strategy"
         track: core
         kind: concept
-        duration_target_sec: 180
+        duration_target_sec: 280
         status: in_review
       - ref: core/01-maker-mindset/02-what-you-can-build-solo
         title: "What You Can Actually Build Solo"

@@ -4,7 +4,7 @@ import { C, figures, icon, text } from "../../../../../../packages/figures/figur
 
 const save = figures(import.meta.dirname);
 
-// Two years, left to right. Both rows use the same scale.
+// One year, left to right. Both rows use the same scale.
 const LEFT = 50;
 const WIDTH = 1100;
 const bets = [
@@ -24,7 +24,7 @@ const answer = (x, y, words, drop = 48) => [
 const line = (x1, x2, y, color, dash) =>
   `<path d="M${x1} ${y}H${x2}" stroke="${color}" stroke-width="6" stroke-linecap="round"${dash ? ' stroke-dasharray="4 16"' : ""}/>`;
 
-save("same-two-years.svg", 1200, 760, "Two years spent on one dream app gives one answer. The same two years spent on five small products gives five", [
+save("same-year.svg", 1200, 760, "A year spent on one dream app gives one answer. The same year spent on five small products gives five", [
   text(LEFT, 62, "One dream app", { size: 30, weight: 600, fill: C.draftInk }),
   icon("notebook", LEFT, 92, 170),
   line(LEFT + 200, LEFT + WIDTH - 30, 177, C.draft, true),
@@ -39,8 +39,8 @@ save("same-two-years.svg", 1200, 760, "Two years spent on one dream app gives on
 
   `<path d="M${LEFT} 640H${LEFT + WIDTH}M${LEFT} 628v24M${LEFT + WIDTH / 2} 628v24M${LEFT + WIDTH} 628v24" stroke="${C.line}" stroke-width="3" stroke-linecap="round"/>`,
   text(LEFT, 688, "Today", { size: 23, fill: C.muted }),
-  text(LEFT + WIDTH / 2, 688, "1 year", { size: 23, fill: C.muted, anchor: "middle" }),
-  text(LEFT + WIDTH, 688, "2 years", { size: 23, fill: C.muted, anchor: "end" }),
+  text(LEFT + WIDTH / 2, 688, "6 months", { size: 23, fill: C.muted, anchor: "middle" }),
+  text(LEFT + WIDTH, 688, "1 year", { size: 23, fill: C.muted, anchor: "end" }),
   `<circle cx="${LEFT + 11}" cy="725" r="10" fill="${C.audience}"/>`,
   text(LEFT + 34, 733, "An answer from strangers. These are made-up examples", { size: 23, fill: C.audienceInk }),
 ]);

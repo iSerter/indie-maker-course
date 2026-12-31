@@ -1,0 +1,267 @@
+{
+  "voice": "Ilyas-Speaking-English",
+  "engine": "chatterbox",
+  "language": "en",
+  "takes": 3,
+  "takeaway": "Five small bets teach you more than one big one.",
+  "scenes": [
+    {
+      "id": "wall",
+      "lead": 0.6,
+      "tail": 0.7,
+      "lines": [
+        {
+          "text": "I made [this]this game. I made [two]this one, and [three]this app.",
+          "pause": 0.5
+        },
+        {
+          "text": "In the past [year]year, I made more than twenty-five products.",
+          "pause": 0.35
+        },
+        {
+          "text": "[games]Phone games, [apps]desktop apps, and [plugins]add-ons for websites.",
+          "pause": 0.9
+        },
+        {
+          "text": "And I [dropped]dropped about ten of them.",
+          "pause": 2.5
+        },
+        {
+          "text": "Now imagine I had made only [one]one. And it was [that]this one.",
+          "pause": 0.5
+        }
+      ]
+    },
+    {
+      "id": "dream",
+      "lead": 0.4,
+      "tail": 0.9,
+      "lines": [
+        {
+          "text": "It could go like this. You have an [idea]idea for an app that [plan]plans your day. It tracks your [habits]habits. It shares [tasks]tasks with your team. It writes [reports]reports. And it has a [timer]timer, to help you focus.",
+          "pause": 0.5
+        },
+        {
+          "text": "You work on it every [evening]evening, for a whole [years]year.",
+          "pause": 1.3
+        },
+        {
+          "text": "Then you show it to the first [stranger]stranger. They look around for a minute, and they say:",
+          "pause": 0.35
+        },
+        {
+          "text": "[nice]Nice. I'd only use the [only]timer.",
+          "pause": 1.4
+        },
+        {
+          "text": "I made that story up. But [look]look at what happens in it. You ask one [question]question, and you wait a year for the [answer]answer.",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "bets",
+      "lead": 0.4,
+      "tail": 0.9,
+      "lines": [
+        {
+          "text": "A product can't tell you if people want it, until a stranger can [use]use it. Until then, it's a [guess]guess.",
+          "pause": 0.5
+        },
+        {
+          "text": "So every product is a [bet]bet. You put in your time first, and you find out later.",
+          "pause": 0.6
+        },
+        {
+          "text": "Now take the [same]same year, and make five small products instead.",
+          "pause": 0.5
+        },
+        {
+          "text": "[a1]Nobody came.",
+          "pause": 0.55
+        },
+        {
+          "text": "[a2]Wrong people.",
+          "pause": 0.55
+        },
+        {
+          "text": "[a3]Too slow.",
+          "pause": 0.55
+        },
+        {
+          "text": "They used it [a4]once.",
+          "pause": 0.55
+        },
+        {
+          "text": "And this time, they came [a5]back.",
+          "pause": 0.8
+        },
+        {
+          "text": "Most of those answers are [bad]bad news. That's normal. It's the reason to keep each bet [small]small.",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "games",
+      "lead": 0.4,
+      "tail": 0.8,
+      "lines": [
+        {
+          "text": "Four of my own bets are [four]phone games. I was new to games, and I had never made a [model]3D model. [ai]AI wrote most of the [code]code.",
+          "pause": 1.0
+        },
+        {
+          "text": "Each game took me about a [week]week of work. Getting it into the [stores]stores takes extra time.",
+          "pause": 0.6
+        },
+        {
+          "text": "[out]Two of them are out. A stranger can play them today.",
+          "pause": 0.4
+        },
+        {
+          "text": "The other two are still [still]guesses.",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "lead": 0.4,
+      "tail": 0.8,
+      "lines": [
+        {
+          "text": "I'm a [programmer]programmer, so I had a small advantage. But I [vibe]vibe coded [half]half of my products. That means I [said]described what I wanted, and AI wrote the [aicode]code.",
+          "pause": 1.0
+        },
+        {
+          "text": "If you don't have a technical background, your first product may take a little [longer]longer. It's still very doable, and you can make something really [good]good.",
+          "pause": 0.5
+        },
+        {
+          "text": "And you don't need [many]twenty-five.",
+          "pause": 0.6
+        },
+        {
+          "text": "Any of these games could [fail]fail. If one does, I lose [weeks]weeks of work. Not a whole [years]year.",
+          "pause": 0.7
+        },
+        {
+          "text": "I also broke my own rule. I started [three]three games on the same day, and [two]two of them still aren't [late]out.",
+          "pause": 1.3
+        },
+        {
+          "text": "So [make]make one. Let people [let]use it. Then start the [next]next.",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "early",
+      "lines": [
+        {
+          "text": "Small bets work even better when people see them [soon]early. Go back to my made-up [planner]planner. What if the stranger had seen it in the [first]first month?",
+          "pause": 0.4
+        },
+        {
+          "text": "I'd only use the [only]timer. The same answer, eleven months [sooner]sooner.",
+          "pause": 0.9
+        },
+        {
+          "text": "That's early [feedback]feedback. To get it, show your work while you're still [making]making it. That's called building in [public]public.",
+          "pause": 0.7
+        },
+        {
+          "text": "Some people will say [no]no. Most will say [nothing]nothing. That can hurt, so you need the right [mindset]mindset. A no is about the [bet]bet. It's not about [you]you.",
+          "pause": 0
+        }
+      ],
+      "lead": 0.4,
+      "tail": 0.9
+    },
+    {
+      "id": "next",
+      "lead": 0.4,
+      "tail": 0.6,
+      "lines": [
+        {
+          "text": "My next bet is smaller than any of them. A [timer]focus timer. One [screen]screen, one [button]button, twenty-five [minutes]minutes.",
+          "pause": 0.4
+        },
+        {
+          "text": "It's the one piece the stranger [wanted]wanted.",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "turn",
+      "lead": 0.4,
+      "tail": 0.8,
+      "lines": [
+        {
+          "text": "Now it's your turn. Take a sheet of [paper]paper, and write down three small ideas.",
+          "pause": 0.4
+        },
+        {
+          "text": "It helps [who]someone, to do [thing]one thing.",
+          "pause": 0.7
+        },
+        {
+          "text": "If you only have one [big]big idea, write down three [pieces]pieces of it.",
+          "pause": 0.5
+        },
+        {
+          "text": "Then ask, for each one: would a [ask]stranger use this on its own?",
+          "pause": 1.5
+        },
+        {
+          "text": "If the answer is no, choose [swap]another piece.",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "lead": 0.7,
+      "tail": 1.5,
+      "lines": [
+        {
+          "text": "[five]Five small bets teach you more than one [big]big one.",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "journey",
+      "lines": [
+        {
+          "text": "This lesson is only the [start]start. In the rest of the course, I'll dig into all of this: [mind]mindset, early [feedback]feedback, building in [public]public, and a lot more.",
+          "pause": 0.35
+        },
+        {
+          "text": "I'll share what I've learned, and the [mistakes]mistakes I made, so you don't have to make them.",
+          "pause": 0.6
+        },
+        {
+          "text": "First, you become an [indie]indie maker. That's someone who [makes]makes and [sells]sells their own small products. Then you do it [again]again and again, with a strong set of [tools]AI tools. That's a [serial]serial indie maker.",
+          "pause": 0.7
+        },
+        {
+          "text": "And by the end, we'll build a software product [factory]factory. It can [plan]plan a product, [build]build it, [revise]revise it and [ship]distribute it, mostly on its [own]own.",
+          "pause": 0.4
+        },
+        {
+          "text": "You only step in to [approve]approve what matters.",
+          "pause": 0.9
+        },
+        {
+          "text": "But first, write down your three [ideas]ideas. It all starts with one small [bet]bet.",
+          "pause": 0
+        }
+      ],
+      "lead": 0.6,
+      "tail": 3.2
+    }
+  ]
+}

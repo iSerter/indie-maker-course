@@ -1,0 +1,129 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #be-world { position: absolute; left: 0; top: 0; width: 1920px; height: 1700px; transform-origin: 0 0; }
+    #be-tile { left: 120px; top: 350px; width: 280px; height: 280px; }
+    #be-dot, .be-dot { position: absolute; width: 120px; height: 120px; border-radius: 50%; background: #f47a1f; border: 10px solid #fff; box-shadow: 0 14px 34px rgba(16, 23, 54, 0.32); }
+    #be-dot { left: 1700px; top: 430px; }
+    #be-years { left: 900px; top: 320px; font-size: 130px; color: var(--imc-draft-ink); }
+    .be-g { position: absolute; top: 398px; font-size: 76px; color: var(--imc-draft-ink); }
+    #be-ask { left: 120px; top: 690px; font-size: 92px; color: #131a35; white-space: nowrap; }
+    #be-reply { right: 100px; top: 690px; font-size: 92px; color: var(--imc-audience-ink); text-align: right; }
+    #be-time { left: 450px; top: 560px; width: 1230px; height: 104px; border-radius: 26px; background: #131a35; overflow: hidden; }
+    #be-time p { position: absolute; left: 40px; top: 20px; font-size: 58px; color: #fff; white-space: nowrap; }
+    #be-find { right: 100px; top: 690px; font-size: 92px; color: var(--imc-audience-ink); }
+    .be-row { position: absolute; left: 0; top: 880px; width: 1920px; height: 300px; }
+    .be-app { position: absolute; top: 0; width: 170px; height: 170px; }
+    .be-app svg { position: absolute; inset: 0; width: 170px; height: 170px; }
+    .be-none { position: absolute; left: 360px; top: 55px; width: 60px; height: 60px; border-radius: 50%; border: 7px solid #8a92b3; }
+    .be-dot { top: 55px; width: 60px; height: 60px; border-width: 6px; }
+    .be-a { position: absolute; top: 196px; width: 400px; font-size: 52px; line-height: 1.02; white-space: nowrap; color: var(--imc-audience-ink); }
+    #be-label { left: 120px; bottom: 44px; font-size: 44px; font-weight: 500; color: #535b7d; }
+    #be-lose1 { left: 96px; top: 336px; width: 1734px; height: 308px; border-radius: 90px; border: 12px solid #e23b3b; }
+    #be-lose2 { left: 92px; top: 850px; width: 346px; height: 218px; border-radius: 66px; border: 12px solid #e23b3b; }
+    #be-flood { inset: 0; background: #2f5bff; }
+  </style>
+  <div id="root" data-composition-id="bets" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="be-world" data-layout-allow-overflow>
+        <div id="be-tile" class="abs"><svg viewBox="0 0 220 220" fill="none"><rect x="5" y="5" width="210" height="210" rx="52" fill="#fdeef8" stroke="#e0359c" stroke-width="10" stroke-dasharray="24 18" /><g fill="#ad1c75"><rect x="48" y="58" width="76" height="48" rx="9" /><rect x="132" y="58" width="40" height="48" rx="9" /><rect x="48" y="114" width="36" height="48" rx="9" /><rect x="92" y="114" width="36" height="48" rx="9" /><rect x="136" y="114" width="36" height="48" rx="9" /></g></svg></div>
+        <svg class="abs" viewBox="0 0 1920 1080" fill="none" style="left: 0; top: 0; width: 1920px; height: 1080px"><path d="M458 490H1690" stroke="#e0359c" stroke-width="12" stroke-linecap="round" stroke-dasharray="4 26" /></svg>
+        <p id="be-years" class="abs big">1 year</p>
+        <div id="be-guesses"></div>
+        <div id="be-time" class="abs"><p class="big">Your time goes in first</p></div>
+        <p id="be-ask" class="abs big">Does anyone want this?</p>
+        <p id="be-reply" class="abs big">“Only the timer.”</p>
+        <p id="be-find" class="abs big">You find out</p>
+        <div id="be-dot"></div>
+        <div class="be-row" id="be-row"></div>
+        <div id="be-lose1" class="abs"></div>
+        <div id="be-lose2" class="abs"></div>
+      </div>
+      <p id="be-label" class="abs">The answers are made-up examples</p>
+      <div id="be-flood" class="abs"></div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("bets");
+      const E = film.ease;
+      const STEP = 340;
+      const icons = ["note-pencil", "magic-wand", "plant", "paint-brush", "puzzle-piece"];
+      const answers = ["Nobody came", "Wrong people", "Too slow", "Used once", "They came back"];
+      document.querySelector("#be-guesses").innerHTML = [500, 810, 1120, 1430].map((x, i) => `<p class="be-g big" id="be-g${i}" style="left:${x}px">guess</p>`).join("");
+      document.querySelector("#be-row").innerHTML = icons
+        .map((icon, i) => {
+          const x = 120 + i * STEP;
+          return `<div class="be-app" id="be-app${i}" style="left:${x}px">
+            <svg class="guess" viewBox="0 0 170 170" fill="none"><rect x="4" y="4" width="162" height="162" rx="40" fill="#fdeef8" stroke="#e0359c" stroke-width="8" stroke-dasharray="20 15" /></svg>
+            <img class="made" src="assets/icons/${icon}.svg" alt="" style="position:absolute;inset:0;width:170px;height:170px" /></div>
+            <svg style="position:absolute;left:${x + 170}px;top:0;width:170px;height:170px" viewBox="0 0 170 170" fill="none"><path id="be-l${i}" d="M16 85H66" stroke="#2f5bff" stroke-width="10" stroke-linecap="round" pathLength="1000" stroke-dasharray="1000" /></svg>
+            <div class="be-dot" id="be-d${i}" style="left:${x + 240}px"></div>
+            <p class="be-a big" id="be-a${i}" style="left:${x}px">${answers[i]}</p>${i ? "" : '<div class="be-none" id="be-none"></div>'}`;
+        })
+        .join("");
+
+      const same = cue("same", -0.5);
+      const first = cue("a1", -0.7);
+      const seg = (i) => 120 + i * STEP + 170;
+      const keys = [
+        { t: 0, x: 960, y: 540, s: 1 },
+        { t: same + 0.9, d: 0.9, x: 960, y: 725, s: 0.95, ease: "power3.inOut" },
+        { t: first + 0.55, d: 0.75, x: seg(0) + 30, y: 1005, s: 2.5, ease: "power3.inOut" },
+      ];
+      for (let i = 1; i < 5; i++) keys.push({ t: cue(`a${i + 1}`, -0.12), d: 0.6, x: seg(i) + (i === 4 ? 10 : 30), y: 1005, s: 2.5, ease: "power3.inOut" });
+      const bad = cue("bad", 0.1);
+      keys.push({ t: bad + 0.7, d: 1.3, x: 960, y: 725, s: 0.95, ease: "power3.inOut" });
+      film.camera(tl, "#be-world", end, keys);
+
+      // Until a stranger can use it, every month of it is a guess
+      const use = cue("use", -0.05), guess = cue("guess", -0.15);
+      tl.fromTo("#be-dot", { x: 0 }, { x: 420, duration: 0.5, ease: E.exit }, 0.75);
+      tl.fromTo("#be-reply", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "none" }, 0.75);
+      tl.to("#be-dot", { x: 0, duration: 0.5, ease: E.enter }, use - 0.45);
+      tl.fromTo("#be-dot", { scale: 1 }, { scale: 1.35, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, use);
+      tl.to("#be-years", { y: -112, duration: 0.45, ease: E.move }, guess - 0.35);
+      tl.fromTo(".be-g", { opacity: 0, scale: 0.4, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.3, stagger: 0.1, ease: E.land }, guess);
+      // Time goes in first; the answer comes at the end
+      const bet = cue("bet", -0.1);
+      const later = cue("line2", 3.2);
+      tl.to("#be-ask", { y: 60, opacity: 0, duration: 0.3, ease: E.exit }, bet - 0.1);
+      tl.fromTo("#be-time", { clipPath: "inset(0 100% 0 0 round 26px)" }, { clipPath: "inset(0 0% 0 0 round 26px)", duration: later - bet - 0.2, ease: "power1.inOut" }, bet + 0.2);
+      tl.fromTo("#be-find", { opacity: 0, scale: 0.7, transformOrigin: "100% 0%" }, { opacity: 1, scale: 1, duration: 0.35, ease: E.land }, later);
+      tl.to("#be-dot", { scale: 1.35, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, later);
+
+      // The same year, five times
+      for (let i = 0; i < 5; i++) {
+        const land = cue("same", 0.75 + i * 0.16);
+        tl.fromTo(`#be-app${i}`, { y: -420, rotation: i % 2 ? 9 : -9, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.45, ease: E.land }, land);
+        const at = cue(`a${i + 1}`, i === 3 || i === 4 ? 0 : 0.05);
+        tl.fromTo(`#be-l${i}`, { strokeDashoffset: 1000, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.3, ease: E.move }, at - 0.32);
+        // Nobody came: an empty place. Three came and left again. The last one came back
+        if (i === 0) tl.fromTo("#be-none", { scale: 0 }, { scale: 1, duration: 0.3, ease: E.land }, at - 0.08);
+        const come = i === 4 ? cue("line8", 0.05) : at - 0.08;
+        tl.fromTo(`#be-d${i}`, { scale: 0, opacity: i ? 1 : 0, x: 0 }, { scale: 1, duration: 0.3, ease: E.land }, come);
+        if (i) tl.to(`#be-d${i}`, { x: 14, opacity: 0.28, duration: 0.35, ease: E.move }, come + 0.45);
+        if (i === 4) tl.to(`#be-d${i}`, { x: 0, opacity: 1, duration: 0.4, ease: E.land }, at - 0.1);
+        if (i) tl.to(`#be-a${i - 1}`, { opacity: 0, duration: 0.2, ease: "none" }, cue(`a${i + 1}`, -0.62));
+        tl.fromTo(`#be-app${i} .made`, { scale: 0.3, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.28, ease: E.land }, at - 0.35);
+        tl.to(`#be-app${i} .guess`, { opacity: 0, duration: 0.1, ease: "none" }, at - 0.15);
+        tl.fromTo(`#be-a${i}`, { clipPath: "inset(-10% 100% -20% 0)" }, { clipPath: "inset(-10% 0% -20% 0)", duration: 0.35, ease: E.move }, at - 0.02);
+      }
+      tl.fromTo("#be-label", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, same + 0.8);
+
+      tl.to("#be-a0, #be-a1, #be-a2, #be-a3", { opacity: 1, duration: 0.3, ease: "none" }, bad - 0.3);
+      tl.to("#be-a4", { color: "#1f44d6", duration: 0.25, ease: "none" }, bad + 0.5);
+      tl.to("#be-a0, #be-a1, #be-a2, #be-a3", { color: "#b92020", duration: 0.25, stagger: 0.1, ease: "none" }, bad + 0.5);
+      tl.set("#be-time, #be-find", { opacity: 0 }, same + 0.95);
+      tl.set("#be-reply", { opacity: 1 }, same + 0.95);
+      // What a wrong bet costs
+      const small = cue("small", 0);
+      const box = (id, at) => tl.fromTo(id, { opacity: 0, scale: 1.15, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: E.enter }, at);
+      box("#be-lose1", cue("line9", 2.6));
+      tl.to("#be-lose1", { opacity: 0, duration: 0.2, ease: "none" }, small - 0.15);
+      box("#be-lose2", small - 0.05);
+      tl.fromTo("#be-flood", { clipPath: "circle(0% at 80% 71%)" }, { clipPath: "circle(110% at 80% 71%)", duration: 0.5, ease: "power3.in" }, end - 0.52);
+      window.__timelines["bets"] = tl;
+    }
+  </script>
+</template>

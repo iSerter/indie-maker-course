@@ -15,16 +15,17 @@ Ilyas Serter, who made this course. “I” in a lesson, slide or video always m
 - I’m a programmer with twenty years of experience. Say so whenever a lesson uses my products as proof: a reader who doesn’t code may need longer.
 - I had never used Godot (a free tool for making games) or made 3D models before my games. AI wrote most of the code of the games and the desktop apps.
 - I did give the AI some high-level instructions, such as “build the fighting engine as a part other games can reuse” and “keep the data in SQLite”. A small first product rarely needs this, but knowing the big ideas helps. That is what Module 2 is for.
+- I vibe coded half of my products: I described what I wanted, and AI wrote the code. Being a programmer gave me a small advantage. Someone without a technical background may need a little longer for the first product, but it is still very doable (Ilyas, December 2026).
 - In the past year I made more than twenty-five products and dropped about ten of them. The sixteen I kept are on [sagegrids.com](https://sagegrids.com): eleven tools, four games and Udeha (December 2026).
 - I started Arcana Alchemist, Kut-Combat and Startup Combat on the same day, 14 November 2026, against my own advice.
 - I choose new tools, languages and frameworks on purpose, to learn them. Small products are good practice for programmers too, not only for people who don’t code.
 - Each game took me about a week of work, with breaks in between. Getting a game into the stores is extra time, so always say so next to the week.
 - I’m making the focus timer as part of this course. Until it is built, write it as a plan: “I’m going to…”.
 
-| Product | What it is | Status, checked 29 December 2026 |
+| Product | What it is | Status, checked 31 December 2026 |
 | :-- | :-- | :-- |
 | [Maha-Combat](https://games.sagegrids.com/maha-combat) | Fighting game for phones | Live on the App Store and Google Play |
-| [Arcana Alchemist](https://games.sagegrids.com/arcana-alchemist) | Merge puzzle with tarot cards, for phones | Live on [Google Play](https://play.google.com/store/apps/details?id=com.sagegrids.arcanaalchemist). App Store: not found yet |
+| [Arcana Alchemist](https://games.sagegrids.com/arcana-alchemist) | Merge puzzle with tarot cards, for phones | Live on the [App Store](https://apps.apple.com/us/app/arcana-alchemist/id6840096364) since 30 December 2026, and on [Google Play](https://play.google.com/store/apps/details?id=com.sagegrids.arcanaalchemist) |
 | [Kut-Combat](https://games.sagegrids.com/kut-combat) | Fighting game for phones, same engine as Maha-Combat | Not released: “Coming soon” |
 | [Startup Combat](https://games.sagegrids.com/startup-combat) | Fighting game for phones, same engine | Not released: “Concept Preview” |
 | [Mograph Sage](https://sagegrids.com/products/mograph-sage) | Desktop app to plan and review product videos. The person’s own AI agent makes the videos; the app doesn’t | On sale |
@@ -47,7 +48,7 @@ Status changes, so open the page again on the day you write. Never state or sugg
 
 ## The 14-day plan
 
-Lesson 1.3 publishes this as Ilyas's own plan. **Ilyas still has to confirm it.** Modules 6 and 7 must match it, or say what changed.
+Lesson 1.3 shows this as an example plan. It is not Ilyas's own plan (Ilyas, December 2026), so never write “my plan”. If Modules 6 and 7 follow it, use the same days, or say what changed.
 
 | Day | Work |
 | :-- | :-- |

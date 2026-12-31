@@ -1,0 +1,118 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #gm-stage { background: #2f5bff; }
+    #gm-desk { inset: 0; background: #e9edf8; }
+    .gm-layer { position: absolute; inset: 0; }
+    .gm-move { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .gm-move video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #gm-arcana .gm-move video { left: 656px; width: 608px; }
+    #gm-said { left: 100px; bottom: 90px; width: 1130px; padding: 36px 60px 56px; border-radius: 60px 60px 60px 12px; }
+    #gm-said small { display: block; font-size: 42px; font-weight: 500; color: #535b7d; }
+    #gm-said p { margin-top: 18px; font-size: 86px; line-height: 1.06; }
+    #gm-week { left: 1290px; top: 60px; font-size: 130px; line-height: 0.98; color: #fff; }
+    #gm-week small { display: block; margin-top: 12px; font: 600 60px/1 var(--imc-font-body); letter-spacing: -0.02em; }
+    #gm-plus { left: 1290px; top: 566px; font-size: 80px; line-height: 1; color: #fff; }
+    .gm-day { position: absolute; top: 810px; width: 150px; height: 150px; border-radius: 36px; background: #fff; }
+    .gm-more { position: absolute; top: 810px; width: 150px; height: 150px; }
+    #gm-lines { left: 0; top: 0; width: 1920px; height: 1080px; }
+    .gm-name { position: absolute; top: 800px; width: 440px; text-align: center; font-size: 48px; white-space: nowrap; color: #131a35; }
+    .gm-state { position: absolute; top: 866px; width: 440px; text-align: center; font-size: 42px; font-weight: 600; letter-spacing: -0.02em; }
+    .gm-dot { position: absolute; top: 640px; width: 120px; height: 120px; border-radius: 50%; background: #f47a1f; border: 10px solid #fff; box-shadow: 0 14px 34px rgba(16, 23, 54, 0.32); }
+    #gm-date { left: 100px; bottom: 52px; font-size: 40px; font-weight: 500; color: #535b7d; }
+  </style>
+  <div id="root" data-composition-id="games" data-width="1920" data-height="1080">
+    <div class="stage" id="gm-stage">
+      <div id="gm-desk" class="abs"></div>
+      <div id="gm-maha" class="gm-layer"><div class="gm-move"><!-- clip gm-maha maha 9 --><video id="gm-maha-v1" class="clip" src="assets/footage/maha.mp4" muted playsinline data-start="0.000" data-duration="9.600" data-media-start="9" data-hf-media-start-basis="local" data-track-index="1"></video><video id="gm-maha-v2" class="clip" src="assets/footage/maha.mp4" muted playsinline data-start="9.600" data-duration="12.700" data-media-start="0" data-hf-media-start-basis="local" data-track-index="2"></video><!-- /clip --></div></div>
+      <div id="gm-arcana" class="gm-layer"><div class="gm-move"><!-- clip gm-arcana arcana 1 --><video id="gm-arcana-v1" class="clip" src="assets/footage/arcana.mp4" muted playsinline data-start="0.000" data-duration="14.000" data-media-start="1" data-hf-media-start-basis="local" data-track-index="1"></video><video id="gm-arcana-v2" class="clip" src="assets/footage/arcana.mp4" muted playsinline data-start="14.000" data-duration="8.300" data-media-start="0" data-hf-media-start-basis="local" data-track-index="2"></video><!-- /clip --></div></div>
+      <div id="gm-startup" class="gm-layer"><div class="gm-move"><!-- clip gm-startup startup 4.7 --><video id="gm-startup-v1" class="clip" src="assets/footage/startup.mp4" muted playsinline data-start="0.000" data-duration="13.600" data-media-start="4.7" data-hf-media-start-basis="local" data-track-index="1"></video><video id="gm-startup-v2" class="clip" src="assets/footage/startup.mp4" muted playsinline data-start="13.600" data-duration="8.700" data-media-start="0" data-hf-media-start-basis="local" data-track-index="2"></video><!-- /clip --></div></div>
+      <div id="gm-kut" class="gm-layer"><div class="gm-move"><!-- clip gm-kut kut 8.8 --><video id="gm-kut-v1" class="clip" src="assets/footage/kut.mp4" muted playsinline data-start="0.000" data-duration="9.500" data-media-start="8.8" data-hf-media-start-basis="local" data-track-index="1"></video><video id="gm-kut-v2" class="clip" src="assets/footage/kut.mp4" muted playsinline data-start="9.500" data-duration="12.800" data-media-start="0" data-hf-media-start-basis="local" data-track-index="2"></video><!-- /clip --></div></div>
+      <div id="gm-said" class="paper"><p class="big" id="gm-s1">My first 3D models</p><p class="big" id="gm-s2">AI wrote most of the code</p></div>
+      <p id="gm-week" class="abs big">About<br />a week<br />of work<small>with breaks</small></p>
+      <p id="gm-plus" class="abs big">+ getting into<br />the stores</p>
+      <div id="gm-days"></div>
+      <svg id="gm-lines" class="abs" viewBox="0 0 1920 1080" fill="none"></svg>
+      <div id="gm-labels"></div>
+      <div id="gm-dot0" class="gm-dot" style="left: 350px"></div>
+      <div id="gm-dot1" class="gm-dot" style="left: 790px"></div>
+      <p id="gm-date" class="abs">Checked 31 December 2026</p>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("games");
+      const E = film.ease;
+      const order = ["maha", "arcana", "kut", "startup"];
+      const names = ["Maha-Combat", "Arcana Alchemist", "Kut-Combat", "Startup Combat"];
+      document.querySelector("#gm-days").innerHTML =
+        Array.from({ length: 7 }, (_, i) => `<div class="gm-day" id="gm-day${i}" style="left:${[100, 264, 488, 652, 816, 1040, 1204][i]}px"></div>`).join("") +
+        Array.from({ length: 3 }, (_, i) => `<svg class="gm-more" id="gm-more${i}" style="left:${1428 + i * 164}px" viewBox="0 0 176 176" fill="none"><rect x="5" y="5" width="166" height="166" rx="38" stroke="#fff" stroke-width="9" stroke-dasharray="24 18" /></svg>`).join("");
+      document.querySelector("#gm-lines").innerHTML = order
+        .map((_, i) => `<rect id="gm-box${i}" x="${94 + i * 440}" y="104" width="412" height="652" rx="50" stroke="${i < 2 ? "#2f5bff" : "#e0359c"}" stroke-width="14" ${i < 2 ? "" : 'stroke-dasharray="34 24"'} />`)
+        .join("");
+      document.querySelector("#gm-labels").innerHTML = names
+        .map((n, i) => `<p class="gm-name big" id="gm-name${i}" style="left:${80 + i * 440}px">${n}</p><p class="gm-state" id="gm-state${i}" style="left:${80 + i * 440}px;color:${i < 2 ? "var(--imc-product-ink)" : "var(--imc-draft-ink)"}">${i < 2 ? "In both app stores" : "Not released yet"}</p>`)
+        .join("");
+
+      // Four strips of real footage fill the frame
+      const strip = (i) => ({ l: 24 + i * 474, r: 1920 - (24 + i * 474 + 450) });
+      const shape = (t, r, b, l, round) => `inset(${t}px ${r}px ${b}px ${l}px round ${round}px)`;
+      order.forEach((id, i) => {
+        const { l, r } = strip(i);
+        const down = i % 2;
+        tl.fromTo(`#gm-${id}`, { clipPath: shape(24, r, 24, l, 40), y: down ? 1100 : -1100 }, { y: 0, duration: 0.6, ease: E.enter }, 0.08 + i * 0.16);
+        tl.fromTo(`#gm-${id} .gm-move`, { x: l + 225 - 960, y: 0, scale: 1 }, { x: l + 225 - 960, y: 0, scale: 1, duration: 0.01 }, 0);
+      });
+      // One opens up: characters in three dimensions
+      const m = cue("model", -0.6);
+      tl.to("#gm-kut", { clipPath: shape(0, 0, 0, 0, 0), duration: 0.6, ease: E.move }, m);
+      tl.to("#gm-kut .gm-move", { x: 0, duration: 0.6, ease: E.move }, m);
+      tl.set("#gm-maha, #gm-arcana, #gm-startup", { opacity: 0 }, m + 0.65);
+      tl.fromTo("#gm-said", { x: -1250, rotation: -4 }, { x: 0, rotation: 0, duration: 0.5, ease: E.enter }, cue("model", 0));
+      tl.fromTo("#gm-s2", { clipPath: "inset(-10% 100% -25% 0)" }, { clipPath: "inset(-10% 0% -25% 0)", duration: 0.45, ease: E.move }, cue("ai", 0));
+
+      // A week of work, day by day. The stores come on top
+      const w = cue("week", -0.75);
+      tl.to("#gm-said", { x: -1250, duration: 0.35, ease: E.exit }, w - 0.05);
+      tl.to("#gm-kut", { clipPath: shape(80, 740, 340, 100, 44), duration: 0.6, ease: E.move }, w);
+      tl.to("#gm-kut .gm-move", { x: -260, y: -130, scale: 0.72, duration: 0.6, ease: E.move }, w);
+      tl.fromTo("#gm-week", { clipPath: "inset(-5% 100% -10% 0)" }, { clipPath: "inset(-5% 0% -10% 0)", duration: 0.5, ease: E.move }, w + 0.35);
+      for (let i = 0; i < 7; i++) tl.fromTo(`#gm-day${i}`, { scale: 0 }, { scale: 1, duration: 0.3, ease: E.land }, w + 0.45 + i * 0.12);
+      const st = cue("stores", -0.1);
+      tl.fromTo("#gm-plus", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: E.enter }, st);
+      for (let i = 0; i < 3; i++) tl.fromTo(`#gm-more${i}`, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.35, ease: E.enter }, st + i * 0.15);
+
+      // Out, and not out
+      const o = cue("out", -0.5);
+      tl.fromTo("#gm-desk", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: E.camera }, o);
+      tl.to("#gm-week, #gm-plus", { x: 800, duration: 0.35, ease: E.exit }, o - 0.05);
+      tl.to(".gm-day, .gm-more", { y: 320, duration: 0.35, stagger: 0.015, ease: E.exit }, o - 0.05);
+      order.forEach((id, i) => {
+        const left = 100 + i * 440;
+        const scale = id === "arcana" ? 0.67 : 0.62;
+        const to = { clipPath: shape(110, 1920 - left - 400, 330, left, 44), duration: 0.65, ease: E.move };
+        const move = { x: left + 200 - 960, y: 430 - 540, scale, duration: 0.65, ease: E.move };
+        if (id === "kut") {
+          tl.to("#gm-kut", to, o);
+          tl.to("#gm-kut .gm-move", move, o);
+        } else {
+          tl.set(`#gm-${id}`, { clipPath: to.clipPath, opacity: 1, y: 1100 }, o - 0.02);
+          tl.set(`#gm-${id} .gm-move`, { x: move.x, y: move.y, scale }, o - 0.02);
+          tl.to(`#gm-${id}`, { y: 0, duration: 0.6, ease: E.enter }, o + 0.1 + i * 0.07);
+        }
+        const at = i < 2 ? o + 0.75 + i * 0.12 : cue("still", -0.35) + (i - 2) * 0.12;
+        tl.fromTo(`#gm-box${i}`, { opacity: 0, scale: 1.12, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: E.enter }, at);
+        tl.fromTo(`#gm-name${i}`, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, o + 0.6);
+        tl.fromTo(`#gm-state${i}`, { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, ease: E.enter }, at + 0.1);
+      });
+      const today = cue("line3", 1.7);
+      ["#gm-dot0", "#gm-dot1"].forEach((d, i) => tl.fromTo(d, { x: 0, y: 620 }, { y: 0, duration: 0.6, ease: E.enter }, today + i * 0.18));
+      tl.fromTo("#gm-date", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, o + 0.8);
+      tl.to("#gm-kut, #gm-startup", { opacity: 0.5, duration: 0.3, ease: "none" }, cue("still", -0.35));
+      // Pushed out by the next scene
+      tl.fromTo("#gm-stage", { y: 0 }, { y: -1080, duration: 0.4, ease: "power2.in" }, end - 0.42);
+      window.__timelines["games"] = tl;
+    }
+  </script>
+</template>

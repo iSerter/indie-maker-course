@@ -28,7 +28,7 @@ const cut = (cx, cy, tilt, words, w) =>
   `<g transform="translate(${cx} ${cy}) rotate(${tilt})">${box(-w / 2, -32, w, 64, { r: 16, fill: "#fff", stroke: C.draft, dash: true })}${text(0, 8, words, { size: 24, weight: 600, fill: C.draftInk, anchor: "middle" })}</g>`;
 
 save("fourteen-days.svg", RIGHT + LEFT, 780, "Fourteen days with a fixed end. Extra features fall below the line", [
-  text(LEFT, 52, "My plan for the timer", { size: 28, weight: 600, fill: C.ink }),
+  text(LEFT, 52, "An example plan for the timer", { size: 28, weight: 600, fill: C.ink }),
   text(RIGHT, 52, "Day 14 doesn’t move", { size: 26, weight: 600, fill: C.productInk, anchor: "end" }),
   Array.from({ length: 14 }, (_, i) => {
     const day = i + 1;
@@ -39,9 +39,9 @@ save("fourteen-days.svg", RIGHT + LEFT, 780, "Fourteen days with a fixed end. Ex
     ];
   }),
   step(1, 3, "Counts down", "and pauses"),
-  step(4, 3, "Rings, and works", "offline"),
+  step(4, 3, "Rings, keeps time,", "works offline"),
   step(7, 1, "Goes", "online"),
-  step(8, 3, "One stranger tries it.", "I fix one thing"),
+  step(8, 3, "One stranger tries it.", "Fix one thing"),
   step(11, 2, "Looks", "cared for"),
   step(13, 1, "Empty", "day"),
   step(14, 1, "Tell", "people"),

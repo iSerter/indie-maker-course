@@ -1,6 +1,6 @@
 # Beginners curriculum
 
-The working plan for [Indie Maker Course for Beginners](../../courses/beginners/README.md). Titles, order and lengths come from the [original proposal](../ideas/indie-maker-course-for-beginners-curriculum-proposal-01.md). The proposal’s introduction says 43 lessons, but it lists 41 lessons and 149 minutes. With 6.5 added since, the course has **42 lessons, 153 minutes**.
+The working plan for [Indie Maker Course for Beginners](../../courses/beginners/README.md). Titles, order and lengths come from the [original proposal](../ideas/indie-maker-course-for-beginners-curriculum-proposal-01.md). The proposal’s introduction says 43 lessons, but it lists 41 lessons and 149 minutes. With 6.5 added since, the course has **42 lessons, 155 minutes** (1.1 grew from 3 minutes to 5).
 
 `course.yaml` holds the order, lengths and status. This page adds the idea each lesson has to land and a first suggestion for its picture. Both are starting points: improve them when you write the lesson.
 
@@ -11,6 +11,10 @@ The working plan for [Indie Maker Course for Beginners](../../courses/beginners/
 - **The first launch is free on purpose.** Students write down a price in 3.3, while they look at what others charge, and add a paid extra in Module 8.
 - **Ilyas tells the story, in the first person.** What is true about them and their products is in [project.md](../../courses/beginners/project.md). The focus timer stays the example that runs through every module.
 
+- **The course ends with a product factory.** Lesson 1.1 promises that by the end of the course, students build a system that can plan, build, revise and distribute software products mostly on its own, with a person approving only what matters. The road there is indie maker, then serial indie maker, then the factory.
+
+> **Open: no lesson teaches the factory yet.** Module 12 stops at reusable parts and managing several products. Ilyas has to decide where it goes, for example as a Module 13, before lesson 1.1 is published, because its text and film make the promise. The lesson is in the `core` track, so later courses that use it have to keep the promise too.
+
 ## 1. The Serial Indie Maker Mindset
 
 `core/01-maker-mindset` · Shift from building one big startup to shipping a portfolio of small bets.
@@ -19,7 +23,7 @@ The working plan for [Indie Maker Course for Beginners](../../courses/beginners/
 
 | # | Lesson | Length | The idea | Picture to try |
 | :-- | :-- | :-: | :-- | :-- |
-| 1.1 | **The Portfolio Strategy**<br>`01-portfolio-strategy` | 3 min | Five small products teach you more, and risk less, than two years on one dream app. | A wall of dashed app icons; a few turn solid over time while one giant icon is still being drawn |
+| 1.1 | **The Portfolio Strategy**<br>`01-portfolio-strategy` | 5 min | Five small products teach you more, and risk less, than a whole year on one dream app. | A wall of dashed app icons; a few turn solid over time while one giant icon is still being drawn |
 | 1.2 | **What You Can Actually Build Solo**<br>`02-what-you-can-build-solo` | 4 min | Web apps, mobile apps, offline games, browser extensions and small utilities all suit one person; some suit a first project better. | The same timer shown as a website, a phone app, an extension and a game |
 | 1.3 | **The 2-Week Shipping Rule**<br>`03-two-week-shipping-rule` | 3 min | A fixed date decides what gets cut, so perfectionism can’t. **Post:** your ship date. | Fourteen calendar squares; features fall off the edge as the date gets closer |
 

@@ -1,0 +1,139 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #dr-night { position: absolute; inset: 0; background: #141d4d; }
+    #dr-app { left: 0; top: 0; width: 1920px; height: 1080px; }
+    #dr-app > .frame { left: 160px; top: 80px; width: 1600px; height: 920px; overflow: visible; }
+    .dr-part { position: absolute; overflow: hidden; border-radius: 30px; background: #fff; }
+    .dr-part h3 { position: absolute; left: 36px; top: 26px; font: 600 46px/1.1 var(--imc-font-body); letter-spacing: -0.02em; color: var(--imc-draft-ink); }
+    .dr-part i { position: absolute; border-radius: 16px; background: #f6b9dc; transform-origin: 0 50%; }
+    #dr-p5 svg { position: absolute; left: 119px; top: 104px; width: 250px; height: 250px; overflow: visible; }
+    #dr-count { left: 1310px; top: 260px; width: 540px; color: #fff; }
+    #dr-num { font-size: 400px; font-variant-numeric: tabular-nums; }
+    #dr-unit { margin-bottom: 6px; font-size: 104px; }
+    #dr-dot { left: 0; top: 0; width: 120px; height: 120px; border-radius: 50%; background: #f47a1f; border: 10px solid #fff; box-shadow: 0 14px 34px rgba(16, 23, 54, 0.32); }
+    #dr-say { left: 1240px; top: 250px; width: 600px; padding: 46px 54px 58px; border-radius: 66px 66px 66px 12px; }
+    #dr-say small { display: block; font-size: 42px; font-weight: 500; color: var(--imc-audience-ink); }
+    #dr-say p { margin-top: 22px; font-size: 104px; line-height: 1.02; }
+    #dr-name { left: 160px; top: 440px; width: 1600px; text-align: center; font-size: 170px; color: var(--imc-draft-ink); }
+    #dr-name span { display: inline-block; }
+    #dr-note { right: 242px; bottom: 44px; font-size: 44px; font-weight: 500; color: #535b7d; }
+    #dr-tile { left: 120px; top: 350px; width: 280px; height: 280px; }
+    #dr-line { left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    #dr-years { left: 900px; top: 440px; font-size: 130px; color: var(--imc-draft-ink); }
+    #dr-ask { left: 120px; top: 690px; font-size: 92px; color: #131a35; white-space: nowrap; }
+    #dr-reply { right: 100px; top: 690px; font-size: 92px; color: var(--imc-audience-ink); text-align: right; }
+  </style>
+  <div id="root" data-composition-id="dream" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="dr-night"></div>
+      <div id="dr-app" class="abs">
+        <svg class="frame abs" viewBox="0 0 824 474"><rect x="4" y="4" width="816" height="466" rx="20" fill="#fdeef8" stroke="#e0359c" stroke-width="6" stroke-dasharray="18 14" /></svg>
+        <div id="dr-p1" class="dr-part" style="left: 204px; top: 124px; width: 1004px; height: 402px">
+          <h3>Plan your day</h3>
+          <i class="g" style="left: 36px; top: 120px; width: 420px; height: 70px"></i><i class="g" style="left: 480px; top: 120px; width: 250px; height: 70px; background: #fbd9ec"></i>
+          <i class="g" style="left: 210px; top: 210px; width: 560px; height: 70px"></i><i class="g" style="left: 36px; top: 300px; width: 300px; height: 70px; background: #fbd9ec"></i><i class="g" style="left: 360px; top: 300px; width: 520px; height: 70px"></i>
+        </div>
+        <div id="dr-p2" class="dr-part" style="left: 1230px; top: 124px; width: 488px; height: 402px"><h3>Habits</h3><div id="dr-habits"></div></div>
+        <div id="dr-p3" class="dr-part" style="left: 204px; top: 554px; width: 488px; height: 402px">
+          <h3>Team tasks</h3>
+          <i style="left: 36px; top: 126px; width: 56px; height: 56px; border-radius: 50%"></i><i class="g" style="left: 116px; top: 138px; width: 320px; height: 32px; background: #fbd9ec"></i>
+          <i style="left: 36px; top: 212px; width: 56px; height: 56px; border-radius: 50%"></i><i class="g" style="left: 116px; top: 224px; width: 240px; height: 32px; background: #fbd9ec"></i>
+          <i style="left: 36px; top: 298px; width: 56px; height: 56px; border-radius: 50%"></i><i class="g" style="left: 116px; top: 310px; width: 290px; height: 32px; background: #fbd9ec"></i>
+        </div>
+        <div id="dr-p4" class="dr-part" style="left: 717px; top: 554px; width: 488px; height: 402px">
+          <h3>Reports</h3>
+          <i class="b" style="left: 44px; top: 230px; width: 76px; height: 140px"></i><i class="b" style="left: 152px; top: 170px; width: 76px; height: 200px"></i><i class="b" style="left: 260px; top: 260px; width: 76px; height: 110px"></i><i class="b" style="left: 368px; top: 120px; width: 76px; height: 250px"></i>
+        </div>
+        <div id="dr-p5" class="dr-part" style="left: 1230px; top: 554px; width: 488px; height: 402px">
+          <h3>Timer</h3>
+          <svg viewBox="0 0 250 250" fill="none"><circle id="dr-ring" cx="125" cy="125" r="112" stroke="#e0359c" stroke-width="16" stroke-dasharray="24 19" stroke-linecap="round" /><text id="dr-25" x="125" y="145" text-anchor="middle" style="font: 700 62px var(--imc-font-display); letter-spacing: -0.02em" fill="#ad1c75">25:00</text></svg>
+          <svg id="dr-pick" viewBox="0 0 488 402" style="left: 0; top: 0; width: 488px; height: 402px"><rect x="7" y="7" width="474" height="388" rx="24" fill="none" stroke="#f47a1f" stroke-width="14" /></svg>
+        </div>
+      </div>
+      <p id="dr-name" class="abs big" data-layout-allow-overflow><span>The</span> <span>everything</span> <span>app</span></p>
+      <div id="dr-count" class="abs" data-layout-allow-overflow><p id="dr-unit" class="big">Month</p><p id="dr-num" class="big">1</p></div>
+      <p id="dr-note" class="abs">Made-up story</p>
+      <svg id="dr-line" class="abs" viewBox="0 0 1920 1080" fill="none">
+        <defs><clipPath id="dr-clip"><rect id="dr-reveal" x="440" y="440" width="1260" height="100" /></clipPath></defs>
+        <path clip-path="url(#dr-clip)" d="M458 490H1690" stroke="#e0359c" stroke-width="12" stroke-linecap="round" stroke-dasharray="4 26" />
+      </svg>
+      <div id="dr-tile" class="abs"><svg viewBox="0 0 220 220" fill="none"><rect x="5" y="5" width="210" height="210" rx="52" fill="#fdeef8" stroke="#e0359c" stroke-width="10" stroke-dasharray="24 18" /><g fill="#ad1c75"><rect x="48" y="58" width="76" height="48" rx="9" /><rect x="132" y="58" width="40" height="48" rx="9" /><rect x="48" y="114" width="36" height="48" rx="9" /><rect x="92" y="114" width="36" height="48" rx="9" /><rect x="136" y="114" width="36" height="48" rx="9" /></g></svg></div>
+      <p id="dr-years" class="abs big">1 year</p>
+      <p id="dr-ask" class="abs big">Does anyone want this?</p>
+      <p id="dr-reply" class="abs big">“Only the timer.”</p>
+      <div id="dr-say" class="paper"><small>The first stranger</small><p class="big">“Nice. I’d only use the timer.”</p></div>
+      <div id="dr-dot" class="abs"></div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("dream");
+      const E = film.ease;
+      document.querySelector("#dr-habits").innerHTML = Array.from({ length: 15 }, (_, i) => `<i class="h" style="left:${36 + (i % 5) * 86}px;top:${122 + Math.floor(i / 5) * 86}px;width:66px;height:66px;border-radius:20px"></i>`).join("");
+
+      tl.fromTo("#dr-app", { scale: 1, x: 0, y: 0, transformOrigin: "160px 540px" }, { scale: 0.9, x: 80, duration: 0.9, ease: E.camera }, 0.15);
+      tl.fromTo("#dr-name span", { opacity: 0, scale: 0.6, transformOrigin: "50% 80%" }, { opacity: 1, scale: 1, duration: 0.35, stagger: 0.13, ease: E.land }, 0.55);
+      tl.to("#dr-name", { y: -900, duration: 0.45, ease: E.exit }, cue("plan", -0.4));
+      tl.fromTo("#dr-note", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 0.75);
+      // The app fills up as it is described. Every part arrives in its own way
+      const part = (n, name, from) => tl.fromTo(`#dr-p${n}`, { x: 0, y: 0, scale: 1, opacity: 0, ...from }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.55, ease: E.enter }, cue(name, -0.12));
+      part(1, "plan", { x: -1500, opacity: 1 });
+      part(2, "habits", { y: -700, opacity: 1 });
+      part(3, "tasks", { x: -1500, opacity: 1 });
+      part(4, "reports", { y: 700, opacity: 1 });
+      part(5, "timer", { x: 900, opacity: 1 });
+      tl.fromTo("#dr-p1 .g", { scaleX: 0.05 }, { scaleX: 0.4, duration: 0.5, stagger: 0.07, ease: E.enter }, cue("plan", 0.2));
+      tl.fromTo("#dr-p2 .h", { scale: 0.2 }, { scale: (i) => (i < 5 ? 1 : 0.3), duration: 0.3, stagger: 0.04, transformOrigin: "50% 50%", ease: E.enter }, cue("habits", 0.2));
+      tl.fromTo("#dr-p3 .g", { scaleX: 0.05 }, { scaleX: 0.4, duration: 0.5, stagger: 0.1, ease: E.enter }, cue("tasks", 0.2));
+      tl.fromTo("#dr-p4 .b", { scaleY: 0.05, transformOrigin: "50% 100%" }, { scaleY: 0.35, duration: 0.5, stagger: 0.07, ease: E.enter }, cue("reports", 0.2));
+      tl.fromTo("#dr-ring", { rotation: -90, svgOrigin: "125 125" }, { rotation: 0, duration: 0.9, ease: E.enter }, cue("timer", 0.1));
+
+      // A year of evenings: the window backs off, the room goes dark and the months run
+      const eve = cue("evening", -0.35);
+      const done = cue("line3", -0.35);
+      tl.fromTo("#dr-night", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: E.camera }, eve);
+      tl.to("#dr-app", { scale: 0.7, x: -80, duration: 0.8, ease: E.move }, eve);
+      tl.fromTo("#dr-note", { color: "#535b7d" }, { color: "#c3cdf5", duration: 0.5, ease: "none" }, eve);
+      tl.fromTo("#dr-count", { x: 700 }, { x: 0, duration: 0.6, ease: E.enter }, eve + 0.45);
+      const run = Math.max(1.6, done - 0.45 - (eve + 0.7));
+      film.count(tl, "#dr-num", 1, 12, eve + 0.7, run);
+      tl.to("#dr-p1 .g, #dr-p3 .g", { scaleX: 1, duration: run, ease: "power1.inOut" }, eve + 0.7);
+      tl.to("#dr-p2 .h", { scale: 1, duration: 0.3, stagger: run / 18, ease: E.enter }, eve + 0.7);
+      tl.to("#dr-p4 .b", { scaleY: 1, duration: run, ease: "power1.inOut" }, eve + 0.7);
+
+      // Morning. A stranger looks at everything, and stops at the timer
+      const s = cue("line3", 0);
+      tl.to("#dr-night", { opacity: 0, duration: 0.5, ease: E.camera }, s);
+      tl.to("#dr-note", { color: "#535b7d", duration: 0.5, ease: "none" }, s);
+      tl.to("#dr-count", { x: 700, duration: 0.4, ease: E.exit }, s - 0.05);
+      const look = cue("stranger", -0.2);
+      const n = cue("nice");
+      const step = (n - 0.35 - look) / 5;
+      const spots = [[430, 300], [880, 290], [250, 640], [600, 700], [1112, 756]];
+      tl.fromTo("#dr-dot", { x: 1980, y: 420, scale: 1 }, { x: spots[0][0], y: spots[0][1], duration: step, ease: E.move }, look);
+      spots.slice(1).forEach(([x, y], i) => tl.to("#dr-dot", { x, y, duration: step * 0.7, ease: E.move }, look + step * (i + 1.2)));
+      tl.fromTo("#dr-say", { scale: 0, rotation: -5, transformOrigin: "0% 100%" }, { scale: 1, rotation: 0, duration: 0.5, ease: E.land }, n - 0.12);
+      const only = cue("only", -0.2);
+      tl.fromTo("#dr-pick rect", { strokeDasharray: 1700, strokeDashoffset: 1700 }, { strokeDashoffset: 0, duration: 0.45, ease: E.move }, only);
+      tl.to("#dr-p1, #dr-p2, #dr-p3, #dr-p4", { opacity: 0.25, duration: 0.35, ease: "none" }, only);
+
+      // What happened in it: one question, one year, one answer
+      const q = cue("look", -0.1);
+      tl.to("#dr-say", { scale: 0, duration: 0.35, ease: E.exit }, q - 0.1);
+      tl.to("#dr-dot", { x: 1990, y: 430, duration: 0.6, ease: E.exit }, q - 0.1);
+      tl.to("#dr-app", { scale: 0.17, x: -36, y: -50, duration: 0.6, ease: E.move }, q);
+      tl.to("#dr-app", { opacity: 0, duration: 0.12, ease: "none" }, q + 0.48);
+      tl.fromTo("#dr-tile", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: E.land }, q + 0.46);
+      tl.fromTo("#dr-ask", { clipPath: "inset(-10% 100% -20% 0)" }, { clipPath: "inset(-10% 0% -20% 0)", duration: 0.6, ease: E.move }, q + 0.75);
+      const a = cue("answer", 0);
+      const go = cue("question", 0.45);
+      tl.fromTo("#dr-reveal", { attr: { width: 0 } }, { attr: { width: 1260 }, duration: a - go, ease: "none" }, go);
+      tl.fromTo("#dr-years", { opacity: 0, y: 40 }, { opacity: 1, y: -120, duration: 0.5, ease: E.enter }, go + (a - go) * 0.45);
+      tl.to("#dr-dot", { x: 1700, y: 430, duration: 0.45, ease: E.enter }, a - 0.2);
+      tl.fromTo("#dr-reply", { opacity: 0, scale: 0.7, transformOrigin: "100% 0%" }, { opacity: 1, scale: 1, duration: 0.35, ease: E.land }, a + 0.1);
+      tl.to("#dr-note", { opacity: 0, duration: 0.3, ease: "none" }, end - 0.35);
+      window.__timelines["dream"] = tl;
+    }
+  </script>
+</template>

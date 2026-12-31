@@ -1,0 +1,74 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #nx-world { width: 2944px; height: 1470px; }
+    #nx-app { left: 240px; top: 135px; width: 1440px; height: 810px; }
+    #nx-app > svg { position: absolute; inset: 0; width: 1440px; height: 810px; overflow: visible; }
+    #nx-time { left: 0; top: 150px; width: 1440px; text-align: center; font-size: 380px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--imc-draft-ink); }
+    #nx-btn { left: 480px; top: 560px; width: 480px; height: 150px; border-radius: 75px; background: #e0359c; }
+    #nx-btn p { width: 480px; text-align: center; font-size: 84px; line-height: 150px; color: #fff; }
+    #nx-dot { left: 1530px; top: 740px; width: 200px; height: 200px; border-radius: 50%; background: #f47a1f; border: 14px solid #fff; box-shadow: 0 14px 34px rgba(16, 23, 54, 0.32); }
+  </style>
+  <div id="root" data-composition-id="next" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="nx-world" class="wall" data-layout-allow-overflow>
+        <!-- wall:start {"prefix":"nw","clips":[]} -->
+        <div id="nw-kut" class="tile is-clip" style="left: 0px; top: 0px; width: 824px; height: 474px"><img src="assets/stills/kut.jpg" alt="" /></div>
+        <div id="nw-maha" class="tile is-clip" style="left: 848px; top: 249px; width: 824px; height: 474px"><img src="assets/stills/maha.jpg" alt="" /></div>
+        <div id="nw-arcana" class="tile is-clip" style="left: 1696px; top: 0px; width: 400px; height: 723px"><img src="assets/stills/arcana.jpg" alt="" /></div>
+        <div id="nw-startup" class="tile is-clip" style="left: 1696px; top: 747px; width: 824px; height: 474px"><img src="assets/stills/startup.jpg" alt="" /></div>
+        <div id="nw-udeha" class="tile is-clip" style="left: 424px; top: 747px; width: 400px; height: 474px"><img src="assets/stills/udeha.jpg" alt="" /></div>
+        <div id="nw-mograph" class="tile is-still" style="left: 848px; top: 0px; width: 400px; height: 225px"><img src="assets/stills/mograph.jpg" alt="" /></div>
+        <div id="nw-social" class="tile is-still" style="left: 2120px; top: 0px; width: 400px; height: 225px"><img src="assets/stills/social.jpg" alt="" /></div>
+        <div id="nw-posts" class="tile is-still" style="left: 424px; top: 498px; width: 400px; height: 225px"><img src="assets/stills/posts.jpg" alt="" /></div>
+        <div id="nw-epic" class="tile is-icon" style="left: 0px; top: 747px; width: 400px; height: 225px"><img class="app" src="assets/stills/epic.png" alt="" /></div>
+        <div id="nw-lead" class="tile is-still" style="left: 2544px; top: 747px; width: 400px; height: 225px"><img src="assets/stills/lead.jpg" alt="" /></div>
+        <div id="nw-scout" class="tile is-still" style="left: 848px; top: 996px; width: 400px; height: 225px"><img src="assets/stills/scout.jpg" alt="" /></div>
+        <div id="nw-niche" class="tile is-still" style="left: 0px; top: 1245px; width: 400px; height: 225px"><img src="assets/stills/niche.jpg" alt="" /></div>
+        <div id="nw-repurpose" class="tile is-still" style="left: 848px; top: 1245px; width: 400px; height: 225px"><img src="assets/stills/repurpose.jpg" alt="" /></div>
+        <div id="nw-listing" class="tile is-icon" style="left: 1272px; top: 1245px; width: 400px; height: 225px"><img class="app" src="assets/stills/listing.png" alt="" /></div>
+        <div id="nw-meme" class="tile is-still" style="left: 2120px; top: 1245px; width: 400px; height: 225px"><img src="assets/stills/meme.jpg" alt="" /></div>
+        <div id="nw-wplead" class="tile is-still" style="left: 2544px; top: 1245px; width: 400px; height: 225px"><img src="assets/stills/wplead.jpg" alt="" /></div>
+        <div id="nw-d1" class="tile is-dropped" style="left: 1272px; top: 0px; width: 400px; height: 225px"><i class="blank"><b></b><b></b><b></b></i><svg class="off" viewBox="0 0 400 225"><rect x="4" y="4" width="392" height="217" rx="18" /><path d="M164 76l72 72m0-72l-72 72" /></svg></div>
+        <div id="nw-d2" class="tile is-dropped" style="left: 2544px; top: 0px; width: 400px; height: 225px"><i class="blank"><b></b><b></b><b></b></i><svg class="off" viewBox="0 0 400 225"><rect x="4" y="4" width="392" height="217" rx="18" /><path d="M164 76l72 72m0-72l-72 72" /></svg></div>
+        <div id="nw-d3" class="tile is-dropped" style="left: 0px; top: 498px; width: 400px; height: 225px"><i class="blank"><b></b><b></b><b></b></i><svg class="off" viewBox="0 0 400 225"><rect x="4" y="4" width="392" height="217" rx="18" /><path d="M164 76l72 72m0-72l-72 72" /></svg></div>
+        <div id="nw-d4" class="tile is-dropped" style="left: 848px; top: 747px; width: 400px; height: 225px"><i class="blank"><b></b><b></b><b></b></i><svg class="off" viewBox="0 0 400 225"><rect x="4" y="4" width="392" height="217" rx="18" /><path d="M164 76l72 72m0-72l-72 72" /></svg></div>
+        <div id="nw-d5" class="tile is-dropped" style="left: 0px; top: 996px; width: 400px; height: 225px"><i class="blank"><b></b><b></b><b></b></i><svg class="off" viewBox="0 0 400 225"><rect x="4" y="4" width="392" height="217" rx="18" /><path d="M164 76l72 72m0-72l-72 72" /></svg></div>
+        <div id="nw-d6" class="tile is-dropped" style="left: 1272px; top: 996px; width: 400px; height: 225px"><i class="blank"><b></b><b></b><b></b></i><svg class="off" viewBox="0 0 400 225"><rect x="4" y="4" width="392" height="217" rx="18" /><path d="M164 76l72 72m0-72l-72 72" /></svg></div>
+        <div id="nw-d7" class="tile is-dropped" style="left: 2544px; top: 996px; width: 400px; height: 225px"><i class="blank"><b></b><b></b><b></b></i><svg class="off" viewBox="0 0 400 225"><rect x="4" y="4" width="392" height="217" rx="18" /><path d="M164 76l72 72m0-72l-72 72" /></svg></div>
+        <div id="nw-d8" class="tile is-dropped" style="left: 424px; top: 1245px; width: 400px; height: 225px"><i class="blank"><b></b><b></b><b></b></i><svg class="off" viewBox="0 0 400 225"><rect x="4" y="4" width="392" height="217" rx="18" /><path d="M164 76l72 72m0-72l-72 72" /></svg></div>
+        <div id="nw-d9" class="tile is-dropped" style="left: 1696px; top: 1245px; width: 400px; height: 225px"><i class="blank"><b></b><b></b><b></b></i><svg class="off" viewBox="0 0 400 225"><rect x="4" y="4" width="392" height="217" rx="18" /><path d="M164 76l72 72m0-72l-72 72" /></svg></div>
+        <div id="nw-big" class="tile is-dropped" style="left: 2120px; top: 249px; width: 824px; height: 474px"><i class="blank"><b></b><b></b><b></b></i><svg class="off" viewBox="0 0 824 474"><rect x="4" y="4" width="816" height="466" rx="20" /><path d="M352 177l120 120m0-120l-120 120" /></svg></div>
+        <div id="nw-empty" class="tile is-empty" style="left: 1272px; top: 747px; width: 400px; height: 225px"></div>
+        <!-- wall:end -->
+      </div>
+      <div id="nx-app" class="abs">
+        <svg viewBox="0 0 1440 810"><rect id="nx-frame" x="8" y="8" width="1424" height="794" rx="70" fill="#fdeef8" stroke="#e0359c" stroke-width="14" stroke-dasharray="44 32" /></svg>
+        <p id="nx-time" class="abs big">25:00</p>
+        <div id="nx-btn" class="abs"><p class="big">Start</p></div>
+      </div>
+      <div id="nx-dot" class="abs"></div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("next");
+      const E = film.ease;
+      // Back to the wall. The dropped ones are still dropped, and one place is free
+      tl.set("#nx-world .off", { opacity: 1 }, 0);
+      tl.set("#nx-world .blank", { opacity: 0 }, 0);
+      const t = cue("timer", -0.1);
+      film.camera(tl, "#nx-world", end, [
+        { t: 0, x: 1472, y: 735, s: 0.615 },
+        { t: t, d: t - 1.1, x: 1472, y: 859.5, s: 3.6, ease: "power3.inOut" },
+      ]);
+      tl.fromTo("#nx-app", { opacity: 0, scale: 0.8, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.45, ease: E.land }, cue("screen", -0.25));
+      tl.fromTo("#nx-btn", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: E.land }, cue("button", -0.1));
+      tl.fromTo("#nx-time", { clipPath: "inset(-10% 100% -10% 0)" }, { clipPath: "inset(-10% 0% -10% 0)", duration: 0.45, ease: E.move }, cue("button", 0.55));
+      tl.fromTo("#nx-dot", { x: 520, y: 300 }, { x: 0, y: 0, duration: 0.6, ease: E.enter }, cue("line2", 0.5));
+      tl.to("#nx-dot", { x: -480, y: -20, duration: 0.5, ease: E.move }, cue("wanted", -0.45));
+      tl.to("#nx-btn", { scale: 0.92, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, cue("wanted", 0.05));
+      window.__timelines["next"] = tl;
+    }
+  </script>
+</template>

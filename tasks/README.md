@@ -4,7 +4,7 @@ What is left to build, in the order I suggest.
 
 | # | Task | Size | Depends on |
 | :-: | :-- | :-- | :-- |
-| 1 | [Pilot module](./01-pilot-module.md) | 3 lessons and 1 video | — |
+| 1 | [Pilot module](./01-pilot-module.md) | 3 lessons and 3 videos | — |
 | 2 | [Beginners lessons](./02-beginners-lessons.md) | 39 lessons, 11 modules | 1 |
 | 3 | [Focus timer app](./03-focus-timer-app.md) | 1 small app | Before Modules 5 and 6 |
 | 4 | [Videos](./04-videos.md) | 42 videos, about 2.5 hours | 1, then lesson by lesson |

@@ -1,0 +1,470 @@
+{
+  "music": {
+    "prompt": "Warm curious documentary underscore, 100 BPM, steady soft marimba pattern, muted plucked synth, round plucked bass, light finger snaps, continuous gentle groove from start to end, no breaks, optimistic but calm, instrumental, no vocals, clean mix",
+    "seconds": 300,
+    "seed": 7,
+    "under": 0.18,
+    "open": 0.4,
+    "gap": 1.1,
+    "fadeIn": 0.3,
+    "fadeOut": 2.8,
+    "moments": [
+      {
+        "from": "wall.dropped",
+        "to": "wall.end",
+        "v": 0.05
+      },
+      {
+        "from": "dream.line4",
+        "to": "dream.look",
+        "v": 0.04
+      },
+      {
+        "from": "early.no",
+        "to": "early.mindset-0.7",
+        "v": 0.05
+      }
+    ]
+  },
+  "effects": {
+    "pop": {
+      "prompt": "single soft rounded bubble pop, short, dry, playful",
+      "seconds": 2,
+      "seed": 11,
+      "keep": 0.4
+    },
+    "tap": {
+      "prompt": "single finger tap on a glass phone screen, short, crisp, dry",
+      "seconds": 2,
+      "seed": 23,
+      "keep": 0.35
+    },
+    "drop": {
+      "prompt": "single small wooden block knocked over onto a table, short, dry, soft",
+      "seconds": 2,
+      "seed": 17,
+      "keep": 0.5
+    },
+    "whoosh": {
+      "prompt": "quick bright air swish, bamboo stick swung through the air, high frequency, clean, dry, no rumble, no impact",
+      "seconds": 2,
+      "seed": 41,
+      "keep": 0.35,
+      "attack": 0.07
+    },
+    "thud": {
+      "prompt": "single wooden book dropped flat on a wooden table, warm knock, short, dry, close microphone",
+      "seconds": 2,
+      "seed": 41,
+      "keep": 0.45
+    },
+    "pencil": {
+      "prompt": "one quick pencil line drawn on paper, bright scratchy graphite, close microphone, dry, no rumble",
+      "seconds": 2,
+      "seed": 41,
+      "keep": 0.4
+    }
+  },
+  "hits": [
+    {
+      "at": "wall.two",
+      "effect": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "at": "wall.three",
+      "effect": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "at": "wall.line2",
+      "effect": "whoosh",
+      "volume": 0.28
+    },
+    {
+      "at": "wall.dropped+0.10",
+      "effect": "drop",
+      "volume": 0.26
+    },
+    {
+      "at": "wall.dropped+0.37",
+      "effect": "drop",
+      "volume": 0.26
+    },
+    {
+      "at": "wall.dropped+0.64",
+      "effect": "drop",
+      "volume": 0.26
+    },
+    {
+      "at": "wall.dropped+0.91",
+      "effect": "drop",
+      "volume": 0.26
+    },
+    {
+      "at": "wall.dropped+1.18",
+      "effect": "drop",
+      "volume": 0.26
+    },
+    {
+      "at": "wall.dropped+1.45",
+      "effect": "drop",
+      "volume": 0.26
+    },
+    {
+      "at": "wall.dropped+1.72",
+      "effect": "drop",
+      "volume": 0.26
+    },
+    {
+      "at": "wall.dropped+1.99",
+      "effect": "drop",
+      "volume": 0.26
+    },
+    {
+      "at": "wall.dropped+2.26",
+      "effect": "drop",
+      "volume": 0.26
+    },
+    {
+      "at": "wall.dropped+2.53",
+      "effect": "drop",
+      "volume": 0.4
+    },
+    {
+      "at": "dream.plan",
+      "effect": "pop",
+      "volume": 0.24
+    },
+    {
+      "at": "dream.habits",
+      "effect": "pop",
+      "volume": 0.24
+    },
+    {
+      "at": "dream.tasks",
+      "effect": "pop",
+      "volume": 0.24
+    },
+    {
+      "at": "dream.reports",
+      "effect": "pop",
+      "volume": 0.24
+    },
+    {
+      "at": "dream.timer",
+      "effect": "pop",
+      "volume": 0.24
+    },
+    {
+      "at": "dream.evening",
+      "effect": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "at": "dream.nice",
+      "effect": "tap",
+      "volume": 0.3
+    },
+    {
+      "at": "dream.answer",
+      "effect": "thud",
+      "volume": 0.32
+    },
+    {
+      "at": "bets.a1",
+      "effect": "pop",
+      "volume": 0.3
+    },
+    {
+      "at": "bets.a2",
+      "effect": "pop",
+      "volume": 0.3
+    },
+    {
+      "at": "bets.a3",
+      "effect": "pop",
+      "volume": 0.3
+    },
+    {
+      "at": "bets.a4",
+      "effect": "pop",
+      "volume": 0.3
+    },
+    {
+      "at": "bets.a5",
+      "effect": "pop",
+      "volume": 0.3
+    },
+    {
+      "at": "bets.small",
+      "effect": "tap",
+      "volume": 0.25
+    },
+    {
+      "at": "games.model-0.5",
+      "effect": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "at": "games.week-0.30",
+      "effect": "pop",
+      "volume": 0.14
+    },
+    {
+      "at": "games.week-0.18",
+      "effect": "pop",
+      "volume": 0.14
+    },
+    {
+      "at": "games.week-0.06",
+      "effect": "pop",
+      "volume": 0.14
+    },
+    {
+      "at": "games.week+0.06",
+      "effect": "pop",
+      "volume": 0.14
+    },
+    {
+      "at": "games.week+0.18",
+      "effect": "pop",
+      "volume": 0.14
+    },
+    {
+      "at": "games.week+0.30",
+      "effect": "pop",
+      "volume": 0.14
+    },
+    {
+      "at": "games.week+0.42",
+      "effect": "pop",
+      "volume": 0.14
+    },
+    {
+      "at": "games.out+0.3",
+      "effect": "tap",
+      "volume": 0.28
+    },
+    {
+      "at": "rule.years+0.2",
+      "effect": "pencil",
+      "volume": 0.3
+    },
+    {
+      "at": "rule.line5+1.25",
+      "effect": "pencil",
+      "volume": 0.34
+    },
+    {
+      "at": "rule.three",
+      "effect": "drop",
+      "volume": 0.26
+    },
+    {
+      "at": "rule.make",
+      "effect": "pop",
+      "volume": 0.26
+    },
+    {
+      "at": "rule.let",
+      "effect": "pop",
+      "volume": 0.26
+    },
+    {
+      "at": "rule.next",
+      "effect": "pop",
+      "volume": 0.26
+    },
+    {
+      "at": "next.timer-1.2",
+      "effect": "whoosh",
+      "volume": 0.24
+    },
+    {
+      "at": "next.button",
+      "effect": "pop",
+      "volume": 0.24
+    },
+    {
+      "at": "next.wanted",
+      "effect": "tap",
+      "volume": 0.36
+    },
+    {
+      "at": "turn.who",
+      "effect": "pencil",
+      "volume": 0.26
+    },
+    {
+      "at": "turn.thing",
+      "effect": "pencil",
+      "volume": 0.26
+    },
+    {
+      "at": "turn.pieces",
+      "effect": "drop",
+      "volume": 0.32
+    },
+    {
+      "at": "takeaway.big",
+      "effect": "thud",
+      "volume": 0.36
+    },
+    {
+      "at": "turn.swap-0.4",
+      "effect": "pop",
+      "volume": 0.3
+    },
+    {
+      "at": "turn.line5-0.6",
+      "effect": "pencil",
+      "volume": 0.3
+    },
+    {
+      "at": "rule.vibe-0.45",
+      "effect": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "at": "rule.aicode-0.45",
+      "effect": "pop",
+      "volume": 0.28
+    },
+    {
+      "at": "rule.good",
+      "effect": "tap",
+      "volume": 0.26
+    },
+    {
+      "at": "early.first-0.4",
+      "effect": "whoosh",
+      "volume": 0.24
+    },
+    {
+      "at": "early.line2",
+      "effect": "tap",
+      "volume": 0.28
+    },
+    {
+      "at": "early.sooner-0.6",
+      "effect": "pencil",
+      "volume": 0.28
+    },
+    {
+      "at": "early.line3+1.75",
+      "effect": "pop",
+      "volume": 0.24
+    },
+    {
+      "at": "early.public-0.5",
+      "effect": "pencil",
+      "volume": 0.26
+    },
+    {
+      "at": "early.no-0.1",
+      "effect": "thud",
+      "volume": 0.3
+    },
+    {
+      "at": "early.bet",
+      "effect": "thud",
+      "volume": 0.34
+    },
+    {
+      "at": "early.you",
+      "effect": "tap",
+      "volume": 0.26
+    },
+    {
+      "at": "journey.mind",
+      "effect": "pop",
+      "volume": 0.26
+    },
+    {
+      "at": "journey.feedback-0.4",
+      "effect": "pop",
+      "volume": 0.26
+    },
+    {
+      "at": "journey.public-0.55",
+      "effect": "pop",
+      "volume": 0.26
+    },
+    {
+      "at": "journey.mistakes",
+      "effect": "pencil",
+      "volume": 0.3
+    },
+    {
+      "at": "journey.indie+0.15",
+      "effect": "pop",
+      "volume": 0.26
+    },
+    {
+      "at": "journey.again+0.00",
+      "effect": "pop",
+      "volume": 0.2
+    },
+    {
+      "at": "journey.again+0.22",
+      "effect": "pop",
+      "volume": 0.2
+    },
+    {
+      "at": "journey.again+0.44",
+      "effect": "pop",
+      "volume": 0.2
+    },
+    {
+      "at": "journey.again+0.66",
+      "effect": "pop",
+      "volume": 0.2
+    },
+    {
+      "at": "journey.tools-0.25",
+      "effect": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "at": "journey.plan",
+      "effect": "drop",
+      "volume": 0.28
+    },
+    {
+      "at": "journey.build",
+      "effect": "drop",
+      "volume": 0.28
+    },
+    {
+      "at": "journey.revise",
+      "effect": "drop",
+      "volume": 0.28
+    },
+    {
+      "at": "journey.ship",
+      "effect": "drop",
+      "volume": 0.28
+    },
+    {
+      "at": "journey.approve+0.25",
+      "effect": "tap",
+      "volume": 0.4
+    },
+    {
+      "at": "journey.line6",
+      "effect": "whoosh",
+      "volume": 0.24
+    },
+    {
+      "at": "journey.bet-1.25",
+      "effect": "pop",
+      "volume": 0.28
+    },
+    {
+      "at": "journey.ideas-0.6",
+      "effect": "pop",
+      "volume": 0.26
+    }
+  ]
+}
