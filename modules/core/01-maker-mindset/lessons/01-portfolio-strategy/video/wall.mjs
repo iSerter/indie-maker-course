@@ -43,12 +43,12 @@ const TILES = {
   empty: [3, 3, 1, 1, "empty"],
 };
 
-function tile(prefix, id, [col, row, cols, rows, kind, length], duration, { clips = null, offset = 0 } = {}) {
+function tile(prefix, id, [col, row, cols, rows, kind, length], duration, { clips = null, offset = 0, offsets = {} } = {}) {
   const box = `left: ${col * 424}px; top: ${row * 249}px; width: ${cols * 424 - 24}px; height: ${rows * 249 - 24}px`;
   let inside = "";
   if (kind === "clip" && clips && !clips.includes(id)) inside = `<img src="assets/stills/${id}.jpg" alt="" />`;
   else if (kind === "clip") {
-    for (let at = 0, n = 1, from = offset; at < duration - 0.05; n++, from = 0) {
+    for (let at = 0, n = 1, from = offsets[id] ?? offset; at < duration - 0.05; n++, from = 0) {
       const lasts = Math.min(length - from, duration - at);
       inside += `\n          <video id="${prefix}-${id}-v${n}" class="clip" src="assets/footage/${id}.mp4" muted playsinline data-start="${at.toFixed(3)}" data-duration="${lasts.toFixed(3)}" data-media-start="${from}" data-hf-media-start-basis="local" data-track-index="${n}"></video>`;
       at += lasts;
@@ -62,9 +62,12 @@ function tile(prefix, id, [col, row, cols, rows, kind, length], duration, { clip
   return `        <div id="${prefix}-${id}" class="tile is-${kind}" style="${box}">${inside}</div>`;
 }
 
+/** Clips that only play outside the wall, with their lengths */
+const LENGTHS = { quiz: 14, web: 20 };
+
 /** Clips outside the wall: a block of <video> tags that together last as long as the scene. */
 const videos = (id, clip, duration, from) => {
-  const length = TILES[clip][5];
+  const length = TILES[clip]?.[5] ?? LENGTHS[clip];
   let tags = "";
   for (let at = 0, n = 1; at < duration - 0.05; n++, from = 0) {
     const lasts = Math.min(length - from, duration - at);

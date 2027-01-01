@@ -24,37 +24,106 @@
         },
         {
           "text": "And I [dropped]dropped about ten of them.",
-          "pause": 2.5
+          "pause": 2.2
         },
         {
-          "text": "Now imagine I had made only [one]one. And it was [that]this one.",
-          "pause": 0.5
+          "text": "The [biggest]biggest one I kept is [that]this one. It's called [udeha]Udeha.",
+          "pause": 0
         }
       ]
     },
     {
-      "id": "dream",
+      "id": "traps",
       "lead": 0.4,
-      "tail": 0.9,
+      "tail": 0.8,
       "lines": [
         {
-          "text": "It could go like this. You have an [idea]idea for an app that [plan]plans your day. It tracks your [habits]habits. It shares [tasks]tasks with your team. It writes [reports]reports. And it has a [timer]timer, to help you focus.",
+          "text": "It started with my own [habits]habits. While I was building, I fell into some common [traps]traps.",
+          "pause": 0.4
+        },
+        {
+          "text": "[creep]Scope creep. The product keeps [growing]growing, so it never feels [finished]finished.",
           "pause": 0.5
         },
         {
-          "text": "You work on it every [evening]evening, for a whole [years]year.",
-          "pause": 1.3
+          "text": "[yak]Yak shaving. You sit down to fix one [thing]thing, and end up fixing five [others]others.",
+          "pause": 0.5
         },
         {
-          "text": "Then you show it to the first [stranger]stranger. They look around for a minute, and they say:",
+          "text": "And context [switching]switching. You [jump]jump from task to task, and nothing gets [done]done.",
+          "pause": 0.8
+        },
+        {
+          "text": "What helped most was [notice]noticing them. Then I [study]studied how people change their habits.",
+          "pause": 0.5
+        },
+        {
+          "text": "And there's a simple [rule]rule for each trap.",
           "pause": 0.35
         },
         {
-          "text": "[nice]Nice. I'd only use the [only]timer.",
-          "pause": 1.4
+          "text": "Fix the [date]date, and cut the [features]features. Ask if a [customer]customer would even see the difference. And finish [one]one thing, before you start the [other]next.",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "udeha",
+      "lead": 0.4,
+      "tail": 0.7,
+      "lines": [
+        {
+          "text": "So I built Udeha, a mindset [program]program. You take a [quiz]quiz, and you get a short [lesson]lesson every day.",
+          "pause": 0.5
         },
         {
-          "text": "I made that story up. But [look]look at what happens in it. You ask one [question]question, and you wait a year for the [answer]answer.",
+          "text": "It has a [web]website, two [phones]phone apps, and more than two hundred [lessons]lessons, in two [languages]languages.",
+          "pause": 0.7
+        },
+        {
+          "text": "I wrote the courses with an [agent]AI agent that I built. And that work helped [me]me, too.",
+          "pause": 0.7
+        },
+        {
+          "text": "I knew how to [build]build all of that.",
+          "pause": 0.45
+        },
+        {
+          "text": "But getting it to [people]people was much [harder]harder than I expected.",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "missed",
+      "lead": 0.4,
+      "tail": 0.8,
+      "lines": [
+        {
+          "text": "I didn't build in [public]public consistently. So I missed the chance to hear from people [early]early.",
+          "pause": 0.6
+        },
+        {
+          "text": "I didn't know how products [grow]grow. How [quickly]quickly does a new person get something good out of it? When do they think: ah, this is for [aha]me?",
+          "pause": 0.6
+        },
+        {
+          "text": "And I didn't build good ways to help people get [started]started, come [back]back, or tell a [friend]friend.",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "course",
+      "lead": 0.5,
+      "tail": 0.8,
+      "lines": [
+        {
+          "text": "With the right [guide]guide, I could have learned all of this much [sooner]sooner.",
+          "pause": 0.6
+        },
+        {
+          "text": "That's why I'm making this [course]course. I want to help you [avoid]avoid the mistakes I made. And teaching it is good [practice]practice for me, too.",
           "pause": 0
         }
       ]
@@ -62,42 +131,65 @@
     {
       "id": "bets",
       "lead": 0.4,
-      "tail": 0.9,
+      "tail": 0.8,
       "lines": [
         {
-          "text": "A product can't tell you if people want it, until a stranger can [use]use it. Until then, it's a [guess]guess.",
+          "text": "So where do you [start]start? With something [small]small.",
           "pause": 0.5
         },
         {
-          "text": "So every product is a [bet]bet. You put in your time first, and you find out later.",
+          "text": "Every product is a [bet]bet. You put in your [time]time first, and you find out [later]later.",
+          "pause": 0.95
+        },
+        {
+          "text": "With a [big]big one, you put in a lot more, before you find [out]out.",
+          "pause": 0.4
+        },
+        {
+          "text": "So keep each bet [keep]small.",
+          "pause": 0.45
+        },
+        {
+          "text": "In the time that one big bet takes, you could try [tries]five small ones.",
+          "pause": 0.9
+        },
+        {
+          "text": "And let people [see]see it early. A product that nobody sees, can't [teach]teach you anything.",
+          "pause": 0
+        }
+      ]
+    },
+    {
+      "id": "five",
+      "lead": 0.4,
+      "tail": 0.8,
+      "lines": [
+        {
+          "text": "Once your product is out, ask [five]five questions.",
+          "pause": 0.4
+        },
+        {
+          "text": "Do people [find]find it?",
           "pause": 0.6
         },
         {
-          "text": "Now take the [same]same year, and make five small products instead.",
-          "pause": 0.5
+          "text": "Do they quickly get something [good]good from it?",
+          "pause": 0.6
         },
         {
-          "text": "[a1]Nobody came.",
-          "pause": 0.55
+          "text": "Do they come [back]back?",
+          "pause": 0.6
         },
         {
-          "text": "[a2]Wrong people.",
-          "pause": 0.55
+          "text": "Do they tell a [friend]friend?",
+          "pause": 0.6
         },
         {
-          "text": "[a3]Too slow.",
-          "pause": 0.55
-        },
-        {
-          "text": "They used it [a4]once.",
-          "pause": 0.55
-        },
-        {
-          "text": "And this time, they came [a5]back.",
+          "text": "And would they [pay]pay for it?",
           "pause": 0.8
         },
         {
-          "text": "Most of those answers are [bad]bad news. That's normal. It's the reason to keep each bet [small]small.",
+          "text": "I'm working on these for Udeha right [now]now, with a new [roadmap]roadmap. I plan to share it in later [share]lessons, including what [fails]doesn't work.",
           "pause": 0
         }
       ]
@@ -126,7 +218,7 @@
       ]
     },
     {
-      "id": "rule",
+      "id": "you",
       "lead": 0.4,
       "tail": 0.8,
       "lines": [
@@ -140,56 +232,17 @@
         },
         {
           "text": "And you don't need [many]twenty-five.",
-          "pause": 0.6
-        },
-        {
-          "text": "Any of these games could [fail]fail. If one does, I lose [weeks]weeks of work. Not a whole [years]year.",
-          "pause": 0.7
-        },
-        {
-          "text": "I also broke my own rule. I started [three]three games on the same day, and [two]two of them still aren't [late]out.",
-          "pause": 1.3
-        },
-        {
-          "text": "So [make]make one. Let people [let]use it. Then start the [next]next.",
           "pause": 0
         }
       ]
     },
     {
-      "id": "early",
-      "lines": [
-        {
-          "text": "Small bets work even better when people see them [soon]early. Go back to my made-up [planner]planner. What if the stranger had seen it in the [first]first month?",
-          "pause": 0.4
-        },
-        {
-          "text": "I'd only use the [only]timer. The same answer, eleven months [sooner]sooner.",
-          "pause": 0.9
-        },
-        {
-          "text": "That's early [feedback]feedback. To get it, show your work while you're still [making]making it. That's called building in [public]public.",
-          "pause": 0.7
-        },
-        {
-          "text": "Some people will say [no]no. Most will say [nothing]nothing. That can hurt, so you need the right [mindset]mindset. A no is about the [bet]bet. It's not about [you]you.",
-          "pause": 0
-        }
-      ],
-      "lead": 0.4,
-      "tail": 0.9
-    },
-    {
       "id": "next",
       "lead": 0.4,
-      "tail": 0.6,
+      "tail": 0.8,
       "lines": [
         {
           "text": "My next bet is smaller than any of them. A [timer]focus timer. One [screen]screen, one [button]button, twenty-five [minutes]minutes.",
-          "pause": 0.4
-        },
-        {
-          "text": "It's the one piece the stranger [wanted]wanted.",
           "pause": 0
         }
       ]
@@ -208,15 +261,11 @@
           "pause": 0.7
         },
         {
-          "text": "If you only have one [big]big idea, write down three [pieces]pieces of it.",
-          "pause": 0.5
+          "text": "Next to each one, write [where]where you'd find the first ten [ten]people who need it.",
+          "pause": 1.2
         },
         {
-          "text": "Then ask, for each one: would a [ask]stranger use this on its own?",
-          "pause": 1.5
-        },
-        {
-          "text": "If the answer is no, choose [swap]another piece.",
+          "text": "If you can't think of a [place]place, choose [swap]another idea.",
           "pause": 0
         }
       ]
@@ -235,14 +284,6 @@
     {
       "id": "journey",
       "lines": [
-        {
-          "text": "This lesson is only the [start]start. In the rest of the course, I'll dig into all of this: [mind]mindset, early [feedback]feedback, building in [public]public, and a lot more.",
-          "pause": 0.35
-        },
-        {
-          "text": "I'll share what I've learned, and the [mistakes]mistakes I made, so you don't have to make them.",
-          "pause": 0.6
-        },
         {
           "text": "First, you become an [indie]indie maker. That's someone who [makes]makes and [sells]sells their own small products. Then you do it [again]again and again, with a strong set of [tools]AI tools. That's a [serial]serial indie maker.",
           "pause": 0.7

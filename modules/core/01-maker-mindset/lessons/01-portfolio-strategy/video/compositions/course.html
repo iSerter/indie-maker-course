@@ -1,0 +1,78 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #co-title { left: 120px; top: 80px; font-size: 170px; color: #131a35; white-space: nowrap; }
+    #co-me { left: 60px; top: 610px; width: 150px; height: 150px; }
+    #co-ml { left: 60px; top: 790px; font-size: 76px; color: var(--imc-audience-ink); }
+    #co-you { left: 60px; top: 790px; font-size: 76px; color: var(--imc-audience-ink); }
+    .co-you { width: 130px; height: 130px; left: 70px; top: 620px; }
+  </style>
+  <div id="root" data-composition-id="course" data-width="1920" data-height="1080">
+    <div class="stage">
+      <svg class="ink" viewBox="0 0 1920 1080" fill="none">
+        <path id="co-g" d="M-40 690H2000" stroke="#131a35" stroke-width="22" stroke-linecap="round" />
+        <g id="co-holes"></g>
+        <path id="co-path" d="M210 590C300 590 330 400 510 400S720 590 800 590S900 400 1080 400S1290 590 1370 590S1470 400 1650 400S1850 590 2000 590" stroke="#2f5bff" stroke-width="26" stroke-linecap="round" pathLength="1000" stroke-dasharray="1000" />
+      </svg>
+      <p id="co-title" class="abs big">Indie Maker Course</p>
+      <p id="co-ml" class="abs big">Me</p>
+      <p id="co-you" class="abs big">You</p>
+      <div id="co-y2" class="dot co-you"></div>
+      <div id="co-y1" class="dot co-you"></div>
+      <div id="co-y0" class="dot co-you"></div>
+      <div id="co-me" class="dot"></div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("course");
+      const E = film.ease;
+      const { show, hide, pop, wipe, draw } = film.moves(tl);
+      const HOLES = [510, 1080, 1650];
+      document.querySelector("#co-holes").innerHTML = HOLES.map((x, i) => `<g id="co-h${i}"><path d="M${x - 130} 672V930A60 60 0 0 0 ${x - 70} 990H${x + 70}A60 60 0 0 0 ${x + 130} 930V672" fill="#fff1f0" stroke="#e23b3b" stroke-width="18" stroke-linecap="round" /><path d="M${x - 118} 690H${x + 118}" stroke="#fff1f0" stroke-width="30" /></g>`).join("");
+
+      // I walked straight on, and into every hole
+      const gu = cue("guide", -0.4), so = cue("sooner", -0.35), co = cue("course", -0.45), av = cue("avoid", -0.35), pr = cue("practice", -0.5);
+      show("#co-ml", 0.1);
+      const fall = (x, at, d) => {
+        tl.to("#co-me", { x: x - 135, duration: d, ease: "power1.in" }, at);
+        tl.to("#co-me", { y: 190, duration: 0.2, ease: E.exit }, at + d);
+        tl.to("#co-me", { y: 0, duration: 0.2, ease: "power2.out" }, at + d + 0.28);
+      };
+      tl.fromTo("#co-me", { x: 0, y: 0 }, { x: 0, y: 0, duration: 0.01 }, 0);
+      hide("#co-ml", 0.45, 0.15);
+      // A guide goes over them
+      draw("#co-path", gu, Math.max(0.6, so - gu + 0.3));
+      fall(HOLES[0], 0.35, 0.35);
+      const second = Math.max(1.25, so);
+      fall(HOLES[1], second, 0.3);
+      fall(HOLES[2], second + 0.85, 0.3);
+      tl.to("#co-me", { x: 2000, duration: 0.35, ease: E.exit }, second + 1.7);
+
+      wipe("#co-title", Math.max(co, second + 1.75), 0.6);
+      // The same road, over the holes, together
+      const along = (id, at, dur, scale = 1) => {
+        const pts = [[210, 590], [320, 480], [510, 400], [690, 480], [800, 590], [900, 480], [1080, 400], [1260, 480], [1370, 590], [1470, 480], [1650, 400]];
+        const el = document.querySelector(id);
+        const cx = el.id === "co-me" ? 135 : 135, cy = 685;
+        pts.forEach(([x, y], i) => tl.to(id, { x: x - cx, y: y - cy - 40, duration: (dur / pts.length) * scale, ease: "none" }, at + (i * dur) / pts.length));
+      };
+      const start = av - 0.1;
+      [0, 1, 2].forEach((i) => {
+        tl.fromTo(`#co-y${i}`, { scale: 0, x: 0, y: 0 }, { scale: 1, duration: 0.3, ease: E.land }, start - 0.35 + i * 0.1);
+      });
+      show("#co-you", start - 0.2);
+      const len = Math.max(2.4, end - 0.75 - start - 0.8);
+      [0, 1, 2].forEach((i) => along(`#co-y${i}`, start + 0.35 + i * 0.5, len - 0.6));
+      hide("#co-you", start + 0.9, 0.15);
+      // And I go along: teaching it is practice
+      tl.set("#co-me", { x: 0, y: 0, scale: 0, opacity: 1 }, pr - 0.05);
+      tl.to("#co-me", { scale: 1, duration: 0.3, ease: E.land }, pr);
+      tl.set("#co-ml", { opacity: 1 }, pr + 0.1);
+      along("#co-me", pr + 0.45, Math.max(1.2, end - pr - 0.5), 1);
+      hide("#co-ml", pr + 0.95, 0.15);
+      tl.to({}, { duration: 0.01 }, end - 0.01);
+      window.__timelines["course"] = tl;
+    }
+  </script>
+</template>

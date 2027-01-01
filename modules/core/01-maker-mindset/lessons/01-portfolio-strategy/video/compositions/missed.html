@@ -1,0 +1,115 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .mi-icon { position: absolute; border: 14px solid #2f5bff; padding: 16px; background: #e9edf8; }
+    .mi-icon img { display: block; width: 100%; height: 100%; border-radius: 22%; }
+    #mi-icon { left: 150px; top: 310px; width: 440px; height: 440px; border-radius: 104px; }
+    #mi-t1 { left: 120px; top: 70px; font-size: 150px; color: #131a35; }
+    .mi-post { position: absolute; top: 850px; width: 150px; height: 150px; }
+    .mi-post img { width: 150px; height: 150px; display: block; }
+    .mi-ask { position: absolute; width: 170px; height: 130px; border-radius: 50px 50px 50px 10px; background: #fff; box-shadow: 0 12px 28px rgba(16, 23, 54, 0.18); }
+    .mi-ask i { position: absolute; top: 54px; width: 22px; height: 22px; border-radius: 50%; background: #c3cdf0; }
+    #mi-new { left: 90px; top: 470px; width: 170px; height: 170px; }
+    #mi-nl { left: 60px; top: 670px; font-size: 76px; color: var(--imc-audience-ink); }
+    #mi-ah { left: 1350px; top: 330px; width: 400px; height: 400px; }
+    #mi-ahs { left: 1080px; top: 100px; padding: 34px 54px 46px; border-radius: 60px 60px 12px 60px; font-size: 92px; white-space: nowrap; color: #131a35; }
+    #mi-long { left: 480px; top: 640px; font-size: 130px; color: #131a35; }
+    #mi-c .mi-icon { left: 770px; top: 350px; width: 380px; height: 380px; border-radius: 90px; }
+    .mi-w { position: absolute; font-size: 92px; white-space: nowrap; color: #131a35; }
+  </style>
+  <div id="root" data-composition-id="missed" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="mi-a" class="layer">
+        <p id="mi-t1" class="abs big">Building in public</p>
+        <svg class="ink" viewBox="0 0 1920 1080" fill="none"><path id="mi-road" d="M630 530H1010" stroke="#2f5bff" stroke-width="26" stroke-linecap="round" pathLength="1000" stroke-dasharray="1000" /></svg>
+        <div id="mi-icon" class="mi-icon"><img src="assets/icons/udeha.webp" alt="" /></div>
+        <div id="mi-crowd"></div>
+        <div id="mi-asks"></div>
+        <div id="mi-posts"></div>
+      </div>
+      <div id="mi-b" class="layer">
+        <svg class="ink" viewBox="0 0 1920 1080" fill="none"><path id="mi-way" d="M290 555H470C560 555 560 330 650 330S740 780 830 780S920 330 1010 330S1100 555 1190 555H1320" stroke="#e0359c" stroke-width="16" stroke-linecap="round" stroke-dasharray="3 36" /></svg>
+        <img id="mi-ah" class="abs" src="assets/mindset.svg" alt="" />
+        <p id="mi-nl" class="abs big">New here</p>
+        <div id="mi-new" class="dot"></div>
+        <p id="mi-ahs" class="paper abs big">“Ah, this is for me!”</p>
+      </div>
+      <div id="mi-c" class="layer">
+        <svg class="ink" viewBox="0 0 1920 1080" fill="none" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+          <g stroke="#e0359c" stroke-dasharray="3 38">
+            <path id="mi-s" d="M330 540H700" /><path id="mi-k" d="M840 310C780 60 1140 60 1080 310" /><path id="mi-f" d="M1210 540H1580" />
+          </g>
+          <g stroke="#ad1c75"><path id="mi-sh" d="M660 496L704 540L660 584" /><path id="mi-kh" d="M1040 278L1080 318L1124 284" /><path id="mi-fh" d="M1540 496L1584 540L1540 584" /></g>
+        </svg>
+        <div class="mi-icon"><img src="assets/icons/udeha.webp" alt="" /></div>
+        <div id="mi-p1" class="dot" style="left: 110px; top: 445px; width: 190px; height: 190px"></div>
+        <div id="mi-p2" class="dot" style="left: 1620px; top: 445px; width: 190px; height: 190px"></div>
+        <p class="mi-w big" id="mi-w1" style="left: 110px; top: 690px">Get started</p>
+        <p class="mi-w big" id="mi-w2" style="left: 1130px; top: 130px">Come back</p>
+        <p class="mi-w big" id="mi-w3" style="left: 1260px; top: 690px">Tell a friend</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("missed");
+      const E = film.ease;
+      const { show, hide, pop, wipe, enter, leave } = film.moves(tl);
+
+      // The same gap. A few posts went out, with long silences between them
+      const crowd = film.crowd("mi-d");
+      document.querySelector("#mi-crowd").innerHTML = crowd.html;
+      tl.set("#mi-road", { strokeDashoffset: 0 }, 0);
+      const pb = cue("public", -0.7), er = cue("early", -0.9);
+      const posted = [0, 1, 5];
+      document.querySelector("#mi-posts").innerHTML = Array.from({ length: 10 }, (_, i) => `<div class="mi-post" id="mi-o${i}" style="left:${120 + i * 170}px">${posted.includes(i) ? '<img src="assets/icons/megaphone.svg" alt="" />' : `<svg viewBox="0 0 150 150" fill="none"><rect x="5" y="5" width="140" height="140" rx="34" stroke="#8a92b3" stroke-width="7" stroke-dasharray="16 14" /></svg>`}</div>`).join("");
+      wipe("#mi-t1", pb, 0.6);
+      for (let i = 0; i < 10; i++) pop(`#mi-o${i}`, pb + 0.35 + i * 0.13, 0.3);
+      // They had things to say. Nobody asked in time
+      const asks = [[1450, 250], [1240, 250], [1700, 200], [1240, 740]];
+      document.querySelector("#mi-asks").innerHTML = asks.map(([x, y], i) => `<div class="mi-ask" id="mi-q${i}" style="left:${x}px;top:${y}px"><i style="left:38px"></i><i style="left:74px"></i><i style="left:110px"></i></div>`).join("");
+      asks.forEach((_, i) => {
+        pop(`#mi-q${i}`, er - 1.1 + i * 0.16, 0.35);
+        tl.to(`#mi-q${i}`, { x: 700, duration: 0.6, ease: E.exit }, er + 0.75 + i * 0.05);
+        hide(`#mi-q${i}`, er + 1.36 + i * 0.05, 0.01);
+      });
+      for (let i = 0; i < crowd.count; i++) {
+        tl.to(`#mi-d${i}`, { x: 720, duration: 0.7, ease: E.exit }, er + 0.75 + i * 0.05);
+        hide(`#mi-d${i}`, er + 1.46 + i * 0.05, 0.01);
+      }
+
+      // Someone new, and a long way round to the good part
+      const gr = cue("grow", -0.5), qk = cue("quickly", -0.2), ah = cue("aha", -0.55);
+      leave("#mi-a", gr);
+      enter("#mi-b", gr);
+      pop("#mi-new", gr + 0.45);
+      show("#mi-nl", gr + 0.6);
+      tl.fromTo("#mi-way", { clipPath: "inset(-5% 100% -5% 0%)" }, { clipPath: "inset(-5% 0% -5% 0%)", duration: 0.9, ease: "power1.inOut" }, qk - 0.35);
+      pop("#mi-ah", qk + 0.55);
+      hide("#mi-nl", qk + 0.75, 0.2);
+      const path = [[470, 555], [560, 440], [650, 330], [740, 555], [830, 780], [920, 555], [1010, 330], [1100, 440], [1190, 555]];
+      const from = qk + 0.85, step = Math.max(0.12, (ah - from - 0.15) / path.length);
+      path.forEach(([x, y], i) => tl.to("#mi-new", { x: x - 175, y: y - 555, duration: step, ease: "none" }, from + i * step));
+      tl.to("#mi-ah", { scale: 1.14, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" }, ah);
+      tl.fromTo("#mi-ahs", { scale: 0, transformOrigin: "70% 100%" }, { scale: 1, duration: 0.4, ease: E.land }, ah);
+
+      // Three ways in, back and onwards. All of them only dashed
+      const st = cue("started", -0.35), bk = cue("back", -0.45), fr = cue("friend", -0.5), l3 = cue("line3", 0);
+      leave("#mi-b", l3);
+      enter("#mi-c", l3);
+      pop("#mi-p1", l3 + 0.5);
+      const arrow = (id, head, word, at, from = "inset(-20% 100% -20% 0%)") => {
+        tl.fromTo(id, { clipPath: from }, { clipPath: "inset(-20% 0% -20% 0%)", duration: 0.4, ease: E.move }, at);
+        show(head, at + 0.35, 0.1);
+        show(word, at + 0.1);
+      };
+      arrow("#mi-s", "#mi-sh", "#mi-w1", st);
+      arrow("#mi-k", "#mi-kh", "#mi-w2", bk);
+      arrow("#mi-f", "#mi-fh", "#mi-w3", fr);
+      pop("#mi-p2", fr + 0.35);
+      tl.to("#mi-c", { y: -1100, duration: 0.4, ease: E.exit }, end - 0.42);
+      tl.to({}, { duration: 0.01 }, end - 0.01);
+      window.__timelines["missed"] = tl;
+    }
+  </script>
+</template>

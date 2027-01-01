@@ -16,6 +16,10 @@ Ilyas Serter, who made this course. “I” in a lesson, slide or video always m
 - I had never used Godot (a free tool for making games) or made 3D models before my games. AI wrote most of the code of the games and the desktop apps.
 - I did give the AI some high-level instructions, such as “build the fighting engine as a part other games can reuse” and “keep the data in SQLite”. A small first product rarely needs this, but knowing the big ideas helps. That is what Module 2 is for.
 - I vibe coded half of my products: I described what I wanted, and AI wrote the code. Being a programmer gave me a small advantage. Someone without a technical background may need a little longer for the first product, but it is still very doable (Ilyas, December 2026).
+- With Udeha, I didn’t build in public consistently, and I underrated how hard distribution is. I didn’t know ideas from product-led growth, such as time to value, the aha moment, the minimum lovable product and AARRR. I didn’t build good activation, retention and referral features. I’m improving Udeha with what I’ve learned, and writing a new roadmap that later lessons may show (Ilyas, January 2027).
+- I fell into common founder traps: scope creep, yak shaving and chronic context switching. I got out of them mostly by becoming aware of my habits and by studying frameworks and mindsets for them. When I saw how much mindset and habits matter, I built Udeha. I wrote its courses with an AI agent that I made for the job, and that work helped me too (Ilyas, January 2027). The three rules in lesson 1.1 come from Udeha’s own articles.
+- I could have learned all of that sooner by following the right guides. I’m making this course to help people avoid the mistakes I made, and teaching it is good practice for me (Ilyas, January 2027).
+- Don’t say that Udeha’s courses work, treat anything or are therapy, and don’t name therapy methods. Udeha’s own rules forbid it in public text. Leave its statistics out.
 - In the past year I made more than twenty-five products and dropped about ten of them. The sixteen I kept are on [sagegrids.com](https://sagegrids.com): eleven tools, four games and Udeha (December 2026).
 - I started Arcana Alchemist, Kut-Combat and Startup Combat on the same day, 14 November 2026, against my own advice.
 - I choose new tools, languages and frameworks on purpose, to learn them. Small products are good practice for programmers too, not only for people who don’t code.
@@ -33,7 +37,7 @@ Ilyas Serter, who made this course. “I” in a lesson, slide or video always m
 | [SAGE GRIDS products](https://sagegrids.com/products) | Six desktop apps and five WordPress plugins | On sale. Open the product’s page before naming it |
 | [Udeha](https://sagegrids.com/work/udeha) | Mindset program: website, server, iPhone and Android apps | Live |
 
-**Udeha is the large example.** Lesson 1.1 shows it in its opening; explain it only in later lessons. It has the parts a small product can skip, and I made many more technical decisions for it. It shows how far one person with AI can go, not where to start.
+**Udeha is the large example.** Lesson 1.1 tells what I got wrong with it. It has 232 published lessons, in English and Turkish. It has the parts a small product can skip, and I made many more technical decisions for it. It shows how far one person with AI can go, not where to start.
 
 Status changes, so open the page again on the day you write. Never state or suggest what any of these earn.
 

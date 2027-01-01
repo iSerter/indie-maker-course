@@ -2,10 +2,10 @@ id: core/01-maker-mindset/01-portfolio-strategy
 title: The Portfolio Strategy
 track: core
 kind: concept
-duration_target_sec: 280
+duration_target_sec: 285
 status: in_review
 summary: "Why several small products, made one after another, teach you more and
-  risk less than a whole year spent on one dream app."
+  risk less than one big one, and what I got wrong with my biggest one."
 deliverables:
   tutorial: true
   slides: true

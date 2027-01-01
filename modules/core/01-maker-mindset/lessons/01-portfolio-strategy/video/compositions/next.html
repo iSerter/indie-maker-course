@@ -57,6 +57,9 @@
       // Back to the wall. The dropped ones are still dropped, and one place is free
       tl.set("#nx-world .off", { opacity: 1 }, 0);
       tl.set("#nx-world .blank", { opacity: 0 }, 0);
+      // The last scene left one blue tile on a dimmed wall. The light comes back on
+      tl.fromTo("#nx-world .tile:not(#nw-empty)", { opacity: 0.16 }, { opacity: 1, duration: 0.5, ease: "none" }, 0.1);
+      tl.fromTo("#nw-empty", { backgroundColor: "#2f5bff", scale: 1.25 }, { backgroundColor: "#dfe5f6", scale: 1, duration: 0.5, ease: "power2.inOut" }, 0.1);
       const t = cue("timer", -0.1);
       film.camera(tl, "#nx-world", end, [
         { t: 0, x: 1472, y: 735, s: 0.615 },
@@ -65,9 +68,9 @@
       tl.fromTo("#nx-app", { opacity: 0, scale: 0.8, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.45, ease: E.land }, cue("screen", -0.25));
       tl.fromTo("#nx-btn", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: E.land }, cue("button", -0.1));
       tl.fromTo("#nx-time", { clipPath: "inset(-10% 100% -10% 0)" }, { clipPath: "inset(-10% 0% -10% 0)", duration: 0.45, ease: E.move }, cue("button", 0.55));
-      tl.fromTo("#nx-dot", { x: 520, y: 300 }, { x: 0, y: 0, duration: 0.6, ease: E.enter }, cue("line2", 0.5));
-      tl.to("#nx-dot", { x: -480, y: -20, duration: 0.5, ease: E.move }, cue("wanted", -0.45));
-      tl.to("#nx-btn", { scale: 0.92, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, cue("wanted", 0.05));
+      tl.fromTo("#nx-dot", { x: 520, y: 300 }, { x: 0, y: 0, duration: 0.6, ease: E.enter }, cue("minutes", -0.1));
+      tl.to("#nx-dot", { x: -480, y: -20, duration: 0.5, ease: E.move }, cue("minutes", 0.6));
+      tl.to("#nx-btn", { scale: 0.92, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, cue("minutes", 1.1));
       window.__timelines["next"] = tl;
     }
   </script>

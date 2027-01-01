@@ -1,0 +1,123 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .ud-phone { position: absolute; left: 0; top: 0; width: 840px; height: 1820px; transform-origin: 0 0; }
+    .ud-phone video { position: absolute; inset: 0; width: 840px; height: 1820px; object-fit: cover; }
+    .ud-case { position: absolute; left: 0; top: 0; width: 474px; height: 995px; border-radius: 70px; background: #131a35; box-shadow: 0 30px 70px rgba(16, 23, 54, 0.28); }
+    #ud-name { left: 700px; top: 150px; font-size: 230px; color: #131a35; }
+    #ud-what { left: 710px; top: 415px; font-size: 76px; color: var(--imc-product-ink); }
+    #ud-do { left: 710px; top: 560px; width: 640px; font-size: 92px; line-height: 1.06; color: #131a35; }
+    #ud-web { left: 90px; top: 150px; width: 1190px; height: 760px; border-radius: 34px; overflow: hidden; background: #0a0a0a; box-shadow: 0 30px 70px rgba(16, 23, 54, 0.3); }
+    #ud-web b { position: absolute; left: 0; top: 0; width: 100%; height: 91px; background: #dfe5f6; }
+    #ud-web b i { position: absolute; top: 33px; width: 26px; height: 26px; border-radius: 50%; background: #a9b6de; }
+    #ud-web .v { position: absolute; left: 0; top: 91px; width: 1190px; height: 669px; }
+    #ud-web video { position: absolute; inset: 0; width: 1190px; height: 669px; object-fit: cover; }
+    .ud-field { position: absolute; left: 61px; width: 1798px; height: 312px; }
+    .ud-field i { position: absolute; width: 50px; height: 30px; border-radius: 7px; background: #2f5bff; }
+    .ud-lang { position: absolute; left: 61px; font-size: 86px; color: #131a35; }
+    #ud-count { left: 0; top: 300px; width: 1920px; text-align: center; font-size: 300px; color: #131a35; font-variant-numeric: tabular-nums; }
+    #ud-cl { left: 0; top: 600px; width: 1920px; text-align: center; font-size: 110px; color: var(--imc-product-ink); }
+    #ud-ai { left: 150px; top: 250px; width: 440px; height: 440px; }
+    #ud-al { left: 100px; top: 730px; width: 540px; text-align: center; font-size: 92px; color: #131a35; }
+    #ud-me { left: 640px; top: 780px; width: 170px; height: 170px; }
+    #ud-ml { left: 840px; top: 812px; font-size: 92px; color: var(--imc-audience-ink); }
+    #ud-icon { left: 150px; top: 310px; width: 440px; height: 440px; border-radius: 104px; border: 14px solid #2f5bff; padding: 16px; background: #e9edf8; }
+    #ud-icon img { display: block; width: 100%; height: 100%; border-radius: 76px; }
+  </style>
+  <div id="root" data-composition-id="udeha" data-width="1920" data-height="1080">
+    <div class="stage">
+      <p id="ud-name" class="abs big">Udeha</p>
+      <p id="ud-what" class="abs big">a mindset program</p>
+      <p id="ud-do" class="abs big">A quiz, then a short lesson every day</p>
+      <div id="ud-web" class="abs"><b><i style="left:32px"></i><i style="left:74px"></i><i style="left:116px"></i></b><div class="v"><!-- clip ud-web web 0 --><video id="ud-web-v1" class="clip" src="assets/footage/web.mp4" muted playsinline data-start="0.000" data-duration="20.000" data-media-start="0" data-hf-media-start-basis="local" data-track-index="1"></video><video id="ud-web-v2" class="clip" src="assets/footage/web.mp4" muted playsinline data-start="20.000" data-duration="5.800" data-media-start="0" data-hf-media-start-basis="local" data-track-index="2"></video><!-- /clip --></div></div>
+      <div id="ud-c1" class="ud-case"></div>
+      <div id="ud-c2" class="ud-case"></div>
+      <div id="ud-p2" class="ud-phone"><!-- clip ud-quiz quiz 0.6 --><video id="ud-quiz-v1" class="clip" src="assets/footage/quiz.mp4" muted playsinline data-start="0.000" data-duration="13.400" data-media-start="0.6" data-hf-media-start-basis="local" data-track-index="1"></video><video id="ud-quiz-v2" class="clip" src="assets/footage/quiz.mp4" muted playsinline data-start="13.400" data-duration="12.400" data-media-start="0" data-hf-media-start-basis="local" data-track-index="2"></video><!-- /clip --></div>
+      <div id="ud-p1" class="ud-phone"><!-- clip ud-lesson udeha 0.9 --><video id="ud-lesson-v1" class="clip" src="assets/footage/udeha.mp4" muted playsinline data-start="0.000" data-duration="18.000" data-media-start="0.9" data-hf-media-start-basis="local" data-track-index="1"></video><video id="ud-lesson-v2" class="clip" src="assets/footage/udeha.mp4" muted playsinline data-start="18.000" data-duration="7.800" data-media-start="0" data-hf-media-start-basis="local" data-track-index="2"></video><!-- /clip --></div>
+      <div id="ud-f1" class="ud-field"></div>
+      <div id="ud-f2" class="ud-field"></div>
+      <p id="ud-l1" class="ud-lang big" style="top: 60px">English</p>
+      <p id="ud-l2" class="ud-lang big" style="top: 560px">Türkçe</p>
+      <p id="ud-count" class="abs big">232</p>
+      <p id="ud-cl" class="abs big">lessons</p>
+      <img id="ud-ai" class="abs" src="assets/icons/magic-wand.svg" alt="" />
+      <p id="ud-al" class="abs big">My AI agent</p>
+      <div id="ud-me" class="dot"></div>
+      <p id="ud-ml" class="abs big">Me</p>
+      <svg class="ink" viewBox="0 0 1920 1080" fill="none"><path id="ud-write" d="M640 470H800" stroke="#2f5bff" stroke-width="26" stroke-linecap="round" pathLength="1000" stroke-dasharray="1000" /><path id="ud-road" d="M630 530H1010" stroke="#2f5bff" stroke-width="26" stroke-linecap="round" pathLength="1000" stroke-dasharray="1000" /></svg>
+      <div id="ud-icon" class="abs"><img src="assets/icons/udeha.webp" alt="" /></div>
+      <div id="ud-crowd"></div>
+    </div>
+  </div>
+  <script>
+    {
+      const { tl, cue, end } = film.scene("udeha");
+      const E = film.ease;
+      const { show, hide, pop, wipe, draw } = film.moves(tl);
+      const shape = (b, r) => `inset(0px 0px ${b}px 0px round ${r}px)`;
+      const S = 0.53;
+
+      const pr = cue("program", -0.75), qz = cue("quiz", -0.5), ls = cue("lesson", -0.55);
+      tl.fromTo("#ud-p1", { x: 120, y: 1160, scale: S, clipPath: shape(0, 110) }, { y: 57.5, duration: 0.6, ease: E.enter }, 0.05);
+      tl.fromTo("#ud-c1", { x: 105.5, y: 1145 }, { y: 42.5, duration: 0.6, ease: E.enter }, 0.05);
+      wipe("#ud-name", 0.35, 0.55);
+      wipe("#ud-what", pr + 0.35, 0.5);
+      // The quiz comes in over it: a real question from it
+      tl.fromTo("#ud-p2", { x: 2000, y: 57.5, scale: S, clipPath: shape(0, 110) }, { x: 1390, duration: 0.55, ease: E.enter }, qz);
+      tl.fromTo("#ud-c2", { x: 1985.5, y: 42.5 }, { x: 1375.5, duration: 0.55, ease: E.enter }, qz);
+      wipe("#ud-do", qz + 0.1, 0.9);
+      tl.to("#ud-p1, #ud-c1", { y: "-=26", duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" }, ls + 0.2);
+
+      // A website and two phone apps
+      const wb = cue("web", -0.55), ph = cue("phones", -0.5);
+      tl.to("#ud-name, #ud-what, #ud-do", { opacity: 0, duration: 0.2, ease: "none" }, wb - 0.1);
+      tl.to("#ud-p1", { x: 2060, duration: 0.45, ease: E.move }, wb - 0.1);
+      tl.to("#ud-c1", { x: 2045.5, duration: 0.45, ease: E.move }, wb - 0.1);
+      tl.to("#ud-p2", { x: 2620, duration: 0.45, ease: E.move }, wb - 0.1);
+      tl.to("#ud-c2", { x: 2605.5, duration: 0.45, ease: E.move }, wb - 0.1);
+      tl.fromTo("#ud-web", { x: -1400 }, { x: 0, duration: 0.6, ease: E.enter }, wb);
+      [["1", 1010, 0], ["2", 1400, 0.16]].forEach(([n, x, d]) => {
+        tl.to(`#ud-p${n}`, { x: x, y: 130, scale: 0.46, duration: 0.55, ease: E.enter }, ph + d);
+        tl.to(`#ud-c${n}`, { x: x - 13, y: 117, scale: 0.868, transformOrigin: "0 0", duration: 0.55, ease: E.enter }, ph + d);
+      });
+
+      // Every lesson, then every lesson again in the second language
+      const le = cue("lessons", -0.9), la = cue("languages", -0.45);
+      tl.to("#ud-web, #ud-p1, #ud-c1, #ud-p2, #ud-c2", { y: "-=1250", duration: 0.45, ease: E.exit }, le - 0.35);
+      const tiles = (id) => (document.querySelector(id).innerHTML = Array.from({ length: 232 }, (_, i) => `<i style="left:${(i % 29) * 62}px;top:${Math.floor(i / 29) * 40}px"></i>`).join(""));
+      tiles("#ud-f1");
+      tiles("#ud-f2");
+      show("#ud-count, #ud-cl", le, 0.12);
+      film.count(tl, "#ud-count", 0, 232, le, Math.max(0.6, la - le - 0.35));
+      tl.fromTo("#ud-f1 i", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.2, stagger: { amount: 0.6, from: "random", ease: "none" } }, la);
+      hide("#ud-count, #ud-cl", la - 0.1, 0.12);
+      tl.set("#ud-f1", { y: 190 }, 0);
+      tl.fromTo("#ud-f2", { y: 190, opacity: 0, transformOrigin: "0 0" }, { y: 690, opacity: 1, duration: 0.5, ease: E.move }, la + 0.55);
+      show("#ud-l1", la + 0.1);
+      show("#ud-l2", la + 0.85);
+
+      // All of it is one product, and it stands at the end of a road that stops
+      const bd = cue("build", -0.5), pe = cue("people", -0.3), hd = cue("harder", -0.3);
+      // My AI agent wrote them with me, and the work helped me as well
+      const ag = cue("agent", -0.75), me = cue("me", -0.35);
+      hide("#ud-l1, #ud-l2", ag - 0.1, 0.15);
+      tl.to("#ud-f1", { x: 800, y: 260, scale: 0.55, transformOrigin: "0 0", duration: 0.55, ease: E.move }, ag);
+      tl.to("#ud-f2", { x: 800, y: 480, scale: 0.55, transformOrigin: "0 0", duration: 0.55, ease: E.move }, ag);
+      pop("#ud-ai", ag + 0.15, 0.45);
+      show("#ud-al", ag + 0.35);
+      draw("#ud-write", ag + 0.5, 0.35);
+      tl.fromTo("#ud-f2 i", { backgroundColor: "#2f5bff" }, { backgroundColor: "#9db3ff", duration: 0.12, yoyo: true, repeat: 1, stagger: { amount: Math.max(0.6, me - ag - 1.1) }, ease: "none" }, ag + 0.7);
+      pop("#ud-me", me);
+      show("#ud-ml", me + 0.1);
+      tl.to("#ud-ai, #ud-al, #ud-me, #ud-ml, #ud-write", { opacity: 0, duration: 0.2, ease: "none" }, bd - 0.25);
+      tl.to("#ud-f1, #ud-f2", { x: 330, y: 500, scale: 0.04, opacity: 0, duration: 0.4, ease: E.exit }, bd - 0.3);
+      pop("#ud-icon", bd + 0.12, 0.45);
+      const crowd = film.crowd("ud-d");
+      document.querySelector("#ud-crowd").innerHTML = crowd.html;
+      for (let i = 0; i < crowd.count; i++) tl.fromTo(`#ud-d${i}`, { x: 700 }, { x: 0, duration: 0.5, ease: E.enter }, pe - 0.35 + i * 0.05);
+      draw("#ud-road", hd - 0.1, 0.55);
+      tl.to({}, { duration: 0.01 }, end - 0.01);
+      window.__timelines["udeha"] = tl;
+    }
+  </script>
+</template>

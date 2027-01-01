@@ -162,3 +162,35 @@ body {
 }
 
 .tile > video[id*="udeha"] { object-position: 50% 0; }
+
+/* A person */
+.dot {
+  position: absolute;
+  border-radius: 50%;
+  background: #f47a1f;
+  border: 10px solid #fff;
+  box-shadow: 0 14px 34px rgba(16, 23, 54, 0.32);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+.ink {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: visible;
+}
+
+.note {
+  position: absolute;
+  left: 120px;
+  bottom: 44px;
+  font-size: 44px;
+  font-weight: 500;
+  color: #535b7d;
+}

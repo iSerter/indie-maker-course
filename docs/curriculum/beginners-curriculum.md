@@ -13,6 +13,8 @@ The working plan for [Indie Maker Course for Beginners](../../courses/beginners/
 
 - **The course ends with a product factory.** Lesson 1.1 promises that by the end of the course, students build a system that can plan, build, revise and distribute software products mostly on its own, with a person approving only what matters. The road there is indie maker, then serial indie maker, then the factory.
 
+> **Open: the five questions have no lesson of their own.** Lesson 1.1 introduces them (AARRR: do people find it, get something good from it, come back, tell a friend, pay?) with time to value, the aha moment, the minimum lovable product and product-led growth. Only 4.2 and 12.1 touch on them. Suggested: one lesson before Module 10, told through Udeha’s new roadmap.
+
 > **Open: no lesson teaches the factory yet.** Module 12 stops at reusable parts and managing several products. Ilyas has to decide where it goes, for example as a Module 13, before lesson 1.1 is published, because its text and film make the promise. The lesson is in the `core` track, so later courses that use it have to keep the promise too.
 
 ## 1. The Serial Indie Maker Mindset
@@ -23,7 +25,7 @@ The working plan for [Indie Maker Course for Beginners](../../courses/beginners/
 
 | # | Lesson | Length | The idea | Picture to try |
 | :-- | :-- | :-: | :-- | :-- |
-| 1.1 | **The Portfolio Strategy**<br>`01-portfolio-strategy` | 5 min | Five small products teach you more, and risk less, than a whole year on one dream app. | A wall of dashed app icons; a few turn solid over time while one giant icon is still being drawn |
+| 1.1 | **The Portfolio Strategy**<br>`01-portfolio-strategy` | 5 min | Five small bets teach you more, and risk less, than one big one, as long as people see them. Told through what I got wrong with Udeha. **Udeha’s new roadmap** can return in later lessons. | A wall of real products, and a gap between the biggest one and the people it is for |
 | 1.2 | **What You Can Actually Build Solo**<br>`02-what-you-can-build-solo` | 4 min | Web apps, mobile apps, offline games, browser extensions and small utilities all suit one person; some suit a first project better. | The same timer shown as a website, a phone app, an extension and a game |
 | 1.3 | **The 2-Week Shipping Rule**<br>`03-two-week-shipping-rule` | 3 min | A fixed date decides what gets cut, so perfectionism can’t. **Post:** your ship date. | Fourteen calendar squares; features fall off the edge as the date gets closer |
 

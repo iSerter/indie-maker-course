@@ -139,7 +139,7 @@ When a lesson's tutorial and slides are approved, scaffold its `video/` project 
 pnpm new:video core/01-maker-mindset/01-portfolio-strategy
 ```
 
-This copies a small working film from `templates/lesson/video/`, puts in the lesson title and takeaway, and sets `deliverables.video: true` in `lesson.yaml`. Until this repo has a finished film, learn from the [pilot film](https://github.com/iSerter/ai-native-engineer-course/tree/main/modules/core/01-ai-native-mindset/lessons/01-probabilistic-vs-deterministic/video) of ai-native-engineer-course. Then:
+This copies a small working film from `templates/lesson/video/`, puts in the lesson title and takeaway, and sets `deliverables.video: true` in `lesson.yaml`. Learn from the first film, [The wall](../../modules/core/01-maker-mindset/lessons/01-portfolio-strategy/video/SPEC.md). Then:
 
 1. **Write three storylines first, in words only.** They should be three different films. Pick one and keep the others in `STORYLINES.md`. Then write the script in `narration.json` and the look, motion and shots in `SPEC.md`.
 2. **Build the scenes under `video/compositions/`:**

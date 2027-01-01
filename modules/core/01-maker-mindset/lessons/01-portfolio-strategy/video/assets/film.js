@@ -44,6 +44,32 @@ window.film = {
     place(0);
   },
 
+  /** Something not proven yet: a dashed square, as an SVG that fills its box. */
+  guess(size, attrs = "") {
+    const w = size * 0.045;
+    return `<svg ${attrs} viewBox="0 0 ${size} ${size}" fill="none"><rect x="${w / 2}" y="${w / 2}" width="${size - w}" height="${size - w}" rx="${size * 0.235}" fill="#fdeef8" stroke="#e0359c" stroke-width="${w}" stroke-dasharray="${size * 0.11} ${size * 0.08}" /></svg>`;
+  },
+
+  /** The people on the far side of the gap. Two scenes share them, so nobody jumps at the cut. */
+  crowd(prefix) {
+    const people = [[1530, 440, 180], [1370, 330, 120], [1700, 320, 130], [1360, 610, 130], [1730, 610, 120], [1550, 240, 110], [1550, 680, 130]];
+    return { count: people.length, people, html: people.map(([x, y, d], i) => `<div class="dot" id="${prefix}${i}" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px"></div>`).join("") };
+  },
+
+  /** Entrances used in many scenes. */
+  moves(tl) {
+    const E = this.ease;
+    return {
+      show: (id, at, d = 0.2) => tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: d, ease: "none" }, at),
+      hide: (id, at, d = 0.2) => tl.to(id, { opacity: 0, duration: d, ease: "none" }, at),
+      pop: (id, at, d = 0.4) => tl.fromTo(id, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: d, ease: E.land }, at),
+      wipe: (id, at, d = 0.45) => tl.fromTo(id, { clipPath: "inset(-10% 100% -25% -2%)" }, { clipPath: "inset(-10% -2% -25% -2%)", duration: d, ease: E.move }, at),
+      draw: (id, at, d = 0.4) => tl.fromTo(id, { strokeDashoffset: 1000, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: d, ease: E.move }, at),
+      enter: (id, at, d = 0.5) => tl.fromTo(id, { x: 1950 }, { x: 0, duration: d, ease: E.move }, at),
+      leave: (id, at, d = 0.5) => tl.to(id, { x: -1950, duration: d, ease: E.move }, at),
+    };
+  },
+
   /** Repeatable noise in [0, 1) for scatter that must look the same on every render. */
   noise(n) {
     const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;

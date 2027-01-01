@@ -5,22 +5,22 @@
   <div id="root" data-composition-id="wall" data-width="1920" data-height="1080">
     <div class="stage">
       <div id="wa-world" class="wall" data-layout-allow-overflow>
-        <!-- wall:start {"prefix":"wa","offset":0.4} -->
+        <!-- wall:start {"prefix":"wa","offset":0.4,"offsets":{"udeha":4.3}} -->
         <div id="wa-kut" class="tile is-clip" style="left: 0px; top: 0px; width: 824px; height: 474px">
           <video id="wa-kut-v1" class="clip" src="assets/footage/kut.mp4" muted playsinline data-start="0.000" data-duration="17.900" data-media-start="0.4" data-hf-media-start-basis="local" data-track-index="1"></video>
-          <video id="wa-kut-v2" class="clip" src="assets/footage/kut.mp4" muted playsinline data-start="17.900" data-duration="5.400" data-media-start="0" data-hf-media-start-basis="local" data-track-index="2"></video></div>
+          <video id="wa-kut-v2" class="clip" src="assets/footage/kut.mp4" muted playsinline data-start="17.900" data-duration="3.800" data-media-start="0" data-hf-media-start-basis="local" data-track-index="2"></video></div>
         <div id="wa-maha" class="tile is-clip" style="left: 848px; top: 249px; width: 824px; height: 474px">
           <video id="wa-maha-v1" class="clip" src="assets/footage/maha.mp4" muted playsinline data-start="0.000" data-duration="18.200" data-media-start="0.4" data-hf-media-start-basis="local" data-track-index="1"></video>
-          <video id="wa-maha-v2" class="clip" src="assets/footage/maha.mp4" muted playsinline data-start="18.200" data-duration="5.100" data-media-start="0" data-hf-media-start-basis="local" data-track-index="2"></video></div>
+          <video id="wa-maha-v2" class="clip" src="assets/footage/maha.mp4" muted playsinline data-start="18.200" data-duration="3.500" data-media-start="0" data-hf-media-start-basis="local" data-track-index="2"></video></div>
         <div id="wa-arcana" class="tile is-clip" style="left: 1696px; top: 0px; width: 400px; height: 723px">
           <video id="wa-arcana-v1" class="clip" src="assets/footage/arcana.mp4" muted playsinline data-start="0.000" data-duration="14.600" data-media-start="0.4" data-hf-media-start-basis="local" data-track-index="1"></video>
-          <video id="wa-arcana-v2" class="clip" src="assets/footage/arcana.mp4" muted playsinline data-start="14.600" data-duration="8.700" data-media-start="0" data-hf-media-start-basis="local" data-track-index="2"></video></div>
+          <video id="wa-arcana-v2" class="clip" src="assets/footage/arcana.mp4" muted playsinline data-start="14.600" data-duration="7.100" data-media-start="0" data-hf-media-start-basis="local" data-track-index="2"></video></div>
         <div id="wa-startup" class="tile is-clip" style="left: 1696px; top: 747px; width: 824px; height: 474px">
           <video id="wa-startup-v1" class="clip" src="assets/footage/startup.mp4" muted playsinline data-start="0.000" data-duration="17.900" data-media-start="0.4" data-hf-media-start-basis="local" data-track-index="1"></video>
-          <video id="wa-startup-v2" class="clip" src="assets/footage/startup.mp4" muted playsinline data-start="17.900" data-duration="5.400" data-media-start="0" data-hf-media-start-basis="local" data-track-index="2"></video></div>
+          <video id="wa-startup-v2" class="clip" src="assets/footage/startup.mp4" muted playsinline data-start="17.900" data-duration="3.800" data-media-start="0" data-hf-media-start-basis="local" data-track-index="2"></video></div>
         <div id="wa-udeha" class="tile is-clip" style="left: 424px; top: 747px; width: 400px; height: 474px">
-          <video id="wa-udeha-v1" class="clip" src="assets/footage/udeha.mp4" muted playsinline data-start="0.000" data-duration="18.500" data-media-start="0.4" data-hf-media-start-basis="local" data-track-index="1"></video>
-          <video id="wa-udeha-v2" class="clip" src="assets/footage/udeha.mp4" muted playsinline data-start="18.500" data-duration="4.800" data-media-start="0" data-hf-media-start-basis="local" data-track-index="2"></video></div>
+          <video id="wa-udeha-v1" class="clip" src="assets/footage/udeha.mp4" muted playsinline data-start="0.000" data-duration="14.600" data-media-start="4.3" data-hf-media-start-basis="local" data-track-index="1"></video>
+          <video id="wa-udeha-v2" class="clip" src="assets/footage/udeha.mp4" muted playsinline data-start="14.600" data-duration="7.100" data-media-start="0" data-hf-media-start-basis="local" data-track-index="2"></video></div>
         <div id="wa-mograph" class="tile is-still" style="left: 848px; top: 0px; width: 400px; height: 225px"><img src="assets/stills/mograph.jpg" alt="" /></div>
         <div id="wa-social" class="tile is-still" style="left: 2120px; top: 0px; width: 400px; height: 225px"><img src="assets/stills/social.jpg" alt="" /></div>
         <div id="wa-posts" class="tile is-still" style="left: 424px; top: 498px; width: 400px; height: 225px"><img src="assets/stills/posts.jpg" alt="" /></div>
@@ -52,14 +52,14 @@
       const { tl, cue, end } = film.scene("wall");
       const E = film.ease;
       const two = cue("two"), three = cue("three"), year = cue("line2");
-      const push = cue("one", 0.1);
+      const push = cue("biggest", -0.2);
       // Three real products, full frame. Then the camera backs away until it has seen them all
       film.camera(tl, "#wa-world", end, [
         { t: 0, x: 1260, y: 486, s: 2.34 },
         { t: two + 0.12, d: 0.55, x: 1896, y: 361, s: 1.52, ease: "power3.inOut" },
         { t: three + 0.15, d: 0.6, x: 624, y: 940, s: 2.42, ease: "power3.inOut" },
         { t: year + 2.3, d: 2.3, x: 1472, y: 735, s: 0.615, ease: "power3.inOut" },
-        { t: cue("that", 0.7), d: cue("that", 0.7) - push, x: 2532, y: 486, s: 1.942, ease: "power2.inOut" },
+        { t: cue("that", 0.5), d: cue("that", 0.5) - push, x: 624, y: 984, s: 2.1, ease: "power2.inOut" },
       ]);
 
       // Each kind steps forward as it is named
@@ -92,12 +92,9 @@
         tl.fromTo(`#wa-${n} .off path`, { scale: 0.2, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: E.land }, at);
       });
 
-      // Only one is left, and it is one of those
-      tl.to(ids(all.filter((n) => n !== "big")), { opacity: 0.1, duration: 0.5, ease: "none" }, push - 0.1);
-      const fade = cue("that", 0.1);
-      tl.to(ids(all.filter((n) => n !== "big")), { opacity: 0, duration: 0.4, ease: "none" }, fade);
-      tl.to("#wa-big .off path", { opacity: 0, duration: 0.35, ease: "none" }, fade + 0.25);
-      tl.to("#wa-big .off rect", { fill: "#fdeef8", stroke: "#e0359c", duration: 0.45, ease: "none" }, fade + 0.25);
+      // One of them is much bigger than the rest
+      tl.to(ids(all.filter((n) => n !== "udeha")), { opacity: 0.1, duration: 0.5, ease: "none" }, push - 0.1);
+      tl.to(ids(all.filter((n) => n !== "udeha")), { opacity: 0, duration: 0.4, ease: "none" }, cue("that", 0));
       window.__timelines["wall"] = tl;
     }
   </script>

@@ -11,17 +11,17 @@
     "moments": [
       {
         "from": "wall.dropped",
-        "to": "wall.end",
+        "to": "wall.biggest-0.4",
         "v": 0.05
       },
       {
-        "from": "dream.line4",
-        "to": "dream.look",
-        "v": 0.04
+        "from": "missed.early",
+        "to": "missed.grow-0.5",
+        "v": 0.06
       },
       {
-        "from": "early.no",
-        "to": "early.mindset-0.7",
+        "from": "bets.line6+1.7",
+        "to": "bets.end",
         "v": 0.05
       }
     ]
@@ -132,76 +132,6 @@
       "volume": 0.4
     },
     {
-      "at": "dream.plan",
-      "effect": "pop",
-      "volume": 0.24
-    },
-    {
-      "at": "dream.habits",
-      "effect": "pop",
-      "volume": 0.24
-    },
-    {
-      "at": "dream.tasks",
-      "effect": "pop",
-      "volume": 0.24
-    },
-    {
-      "at": "dream.reports",
-      "effect": "pop",
-      "volume": 0.24
-    },
-    {
-      "at": "dream.timer",
-      "effect": "pop",
-      "volume": 0.24
-    },
-    {
-      "at": "dream.evening",
-      "effect": "whoosh",
-      "volume": 0.22
-    },
-    {
-      "at": "dream.nice",
-      "effect": "tap",
-      "volume": 0.3
-    },
-    {
-      "at": "dream.answer",
-      "effect": "thud",
-      "volume": 0.32
-    },
-    {
-      "at": "bets.a1",
-      "effect": "pop",
-      "volume": 0.3
-    },
-    {
-      "at": "bets.a2",
-      "effect": "pop",
-      "volume": 0.3
-    },
-    {
-      "at": "bets.a3",
-      "effect": "pop",
-      "volume": 0.3
-    },
-    {
-      "at": "bets.a4",
-      "effect": "pop",
-      "volume": 0.3
-    },
-    {
-      "at": "bets.a5",
-      "effect": "pop",
-      "volume": 0.3
-    },
-    {
-      "at": "bets.small",
-      "effect": "tap",
-      "volume": 0.25
-    },
-    {
       "at": "games.model-0.5",
       "effect": "whoosh",
       "volume": 0.22
@@ -247,34 +177,9 @@
       "volume": 0.28
     },
     {
-      "at": "rule.years+0.2",
-      "effect": "pencil",
-      "volume": 0.3
-    },
-    {
-      "at": "rule.line5+1.25",
-      "effect": "pencil",
-      "volume": 0.34
-    },
-    {
-      "at": "rule.three",
-      "effect": "drop",
-      "volume": 0.26
-    },
-    {
-      "at": "rule.make",
-      "effect": "pop",
-      "volume": 0.26
-    },
-    {
-      "at": "rule.let",
-      "effect": "pop",
-      "volume": 0.26
-    },
-    {
-      "at": "rule.next",
-      "effect": "pop",
-      "volume": 0.26
+      "at": "takeaway.big",
+      "effect": "thud",
+      "volume": 0.36
     },
     {
       "at": "next.timer-1.2",
@@ -287,11 +192,6 @@
       "volume": 0.24
     },
     {
-      "at": "next.wanted",
-      "effect": "tap",
-      "volume": 0.36
-    },
-    {
       "at": "turn.who",
       "effect": "pencil",
       "volume": 0.26
@@ -302,99 +202,19 @@
       "volume": 0.26
     },
     {
-      "at": "turn.pieces",
-      "effect": "drop",
-      "volume": 0.32
-    },
-    {
-      "at": "takeaway.big",
-      "effect": "thud",
-      "volume": 0.36
-    },
-    {
-      "at": "turn.swap-0.4",
-      "effect": "pop",
-      "volume": 0.3
-    },
-    {
-      "at": "turn.line5-0.6",
-      "effect": "pencil",
-      "volume": 0.3
-    },
-    {
-      "at": "rule.vibe-0.45",
+      "at": "you.vibe-0.45",
       "effect": "whoosh",
       "volume": 0.22
     },
     {
-      "at": "rule.aicode-0.45",
+      "at": "you.aicode-0.45",
       "effect": "pop",
       "volume": 0.28
     },
     {
-      "at": "rule.good",
+      "at": "you.good",
       "effect": "tap",
       "volume": 0.26
-    },
-    {
-      "at": "early.first-0.4",
-      "effect": "whoosh",
-      "volume": 0.24
-    },
-    {
-      "at": "early.line2",
-      "effect": "tap",
-      "volume": 0.28
-    },
-    {
-      "at": "early.sooner-0.6",
-      "effect": "pencil",
-      "volume": 0.28
-    },
-    {
-      "at": "early.line3+1.75",
-      "effect": "pop",
-      "volume": 0.24
-    },
-    {
-      "at": "early.public-0.5",
-      "effect": "pencil",
-      "volume": 0.26
-    },
-    {
-      "at": "early.no-0.1",
-      "effect": "thud",
-      "volume": 0.3
-    },
-    {
-      "at": "early.bet",
-      "effect": "thud",
-      "volume": 0.34
-    },
-    {
-      "at": "early.you",
-      "effect": "tap",
-      "volume": 0.26
-    },
-    {
-      "at": "journey.mind",
-      "effect": "pop",
-      "volume": 0.26
-    },
-    {
-      "at": "journey.feedback-0.4",
-      "effect": "pop",
-      "volume": 0.26
-    },
-    {
-      "at": "journey.public-0.55",
-      "effect": "pop",
-      "volume": 0.26
-    },
-    {
-      "at": "journey.mistakes",
-      "effect": "pencil",
-      "volume": 0.3
     },
     {
       "at": "journey.indie+0.15",
@@ -452,7 +272,7 @@
       "volume": 0.4
     },
     {
-      "at": "journey.line6",
+      "at": "journey.line4",
       "effect": "whoosh",
       "volume": 0.24
     },
@@ -465,6 +285,381 @@
       "at": "journey.ideas-0.6",
       "effect": "pop",
       "volume": 0.26
+    },
+    {
+      "at": "traps.traps-0.1",
+      "effect": "thud",
+      "volume": 0.34
+    },
+    {
+      "at": "traps.traps-0.55",
+      "effect": "whoosh",
+      "volume": 0.2
+    },
+    {
+      "at": "traps.growing-0.25",
+      "effect": "drop",
+      "volume": 0.2
+    },
+    {
+      "at": "traps.growing+0.05",
+      "effect": "drop",
+      "volume": 0.2
+    },
+    {
+      "at": "traps.growing+0.35",
+      "effect": "drop",
+      "volume": 0.2
+    },
+    {
+      "at": "traps.growing+0.65",
+      "effect": "drop",
+      "volume": 0.2
+    },
+    {
+      "at": "traps.growing+0.95",
+      "effect": "drop",
+      "volume": 0.2
+    },
+    {
+      "at": "traps.growing+1.25",
+      "effect": "drop",
+      "volume": 0.2
+    },
+    {
+      "at": "traps.yak-0.35",
+      "effect": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "at": "traps.thing-0.05",
+      "effect": "pop",
+      "volume": 0.26
+    },
+    {
+      "at": "traps.thing+0.80",
+      "effect": "drop",
+      "volume": 0.22
+    },
+    {
+      "at": "traps.thing+1.15",
+      "effect": "drop",
+      "volume": 0.22
+    },
+    {
+      "at": "traps.thing+1.50",
+      "effect": "drop",
+      "volume": 0.22
+    },
+    {
+      "at": "traps.thing+1.85",
+      "effect": "drop",
+      "volume": 0.22
+    },
+    {
+      "at": "traps.thing+2.20",
+      "effect": "drop",
+      "volume": 0.22
+    },
+    {
+      "at": "traps.switching-0.75",
+      "effect": "whoosh",
+      "volume": 0.2
+    },
+    {
+      "at": "traps.jump-0.15",
+      "effect": "tap",
+      "volume": 0.2
+    },
+    {
+      "at": "traps.jump+0.30",
+      "effect": "tap",
+      "volume": 0.2
+    },
+    {
+      "at": "traps.jump+0.75",
+      "effect": "tap",
+      "volume": 0.2
+    },
+    {
+      "at": "traps.jump+1.20",
+      "effect": "tap",
+      "volume": 0.2
+    },
+    {
+      "at": "traps.notice",
+      "effect": "pencil",
+      "volume": 0.3
+    },
+    {
+      "at": "traps.notice-0.1",
+      "effect": "pop",
+      "volume": 0.24
+    },
+    {
+      "at": "traps.study",
+      "effect": "pop",
+      "volume": 0.24
+    },
+    {
+      "at": "traps.date-0.05",
+      "effect": "thud",
+      "volume": 0.34
+    },
+    {
+      "at": "traps.features-0.1",
+      "effect": "drop",
+      "volume": 0.3
+    },
+    {
+      "at": "traps.customer+0.05",
+      "effect": "whoosh",
+      "volume": 0.24
+    },
+    {
+      "at": "traps.customer+0.9",
+      "effect": "pencil",
+      "volume": 0.3
+    },
+    {
+      "at": "traps.other",
+      "effect": "tap",
+      "volume": 0.26
+    },
+    {
+      "at": "udeha.quiz-0.45",
+      "effect": "whoosh",
+      "volume": 0.2
+    },
+    {
+      "at": "udeha.web-0.55",
+      "effect": "whoosh",
+      "volume": 0.24
+    },
+    {
+      "at": "udeha.phones-0.3",
+      "effect": "tap",
+      "volume": 0.24
+    },
+    {
+      "at": "udeha.phones-0.1",
+      "effect": "tap",
+      "volume": 0.22
+    },
+    {
+      "at": "udeha.languages-0.2",
+      "effect": "drop",
+      "volume": 0.24
+    },
+    {
+      "at": "udeha.agent-0.5",
+      "effect": "pop",
+      "volume": 0.26
+    },
+    {
+      "at": "udeha.me-0.3",
+      "effect": "pop",
+      "volume": 0.26
+    },
+    {
+      "at": "udeha.build-0.3",
+      "effect": "thud",
+      "volume": 0.32
+    },
+    {
+      "at": "udeha.harder",
+      "effect": "pencil",
+      "volume": 0.26
+    },
+    {
+      "at": "missed.public-0.3",
+      "effect": "pop",
+      "volume": 0.22
+    },
+    {
+      "at": "missed.public+0.35",
+      "effect": "pop",
+      "volume": 0.22
+    },
+    {
+      "at": "missed.early+0.8",
+      "effect": "whoosh",
+      "volume": 0.26
+    },
+    {
+      "at": "missed.quickly+0.4",
+      "effect": "pop",
+      "volume": 0.24
+    },
+    {
+      "at": "missed.aha-0.45",
+      "effect": "tap",
+      "volume": 0.34
+    },
+    {
+      "at": "missed.started-0.3",
+      "effect": "pencil",
+      "volume": 0.26
+    },
+    {
+      "at": "missed.back-0.4",
+      "effect": "pencil",
+      "volume": 0.26
+    },
+    {
+      "at": "missed.friend-0.45",
+      "effect": "pencil",
+      "volume": 0.26
+    },
+    {
+      "at": "course.guide-0.35",
+      "effect": "pencil",
+      "volume": 0.28
+    },
+    {
+      "at": "course.sooner+0.05",
+      "effect": "drop",
+      "volume": 0.26
+    },
+    {
+      "at": "course.course",
+      "effect": "whoosh",
+      "volume": 0.18
+    },
+    {
+      "at": "course.avoid-0.4",
+      "effect": "pop",
+      "volume": 0.24
+    },
+    {
+      "at": "course.practice-0.4",
+      "effect": "pop",
+      "volume": 0.24
+    },
+    {
+      "at": "bets.small-0.2",
+      "effect": "pop",
+      "volume": 0.28
+    },
+    {
+      "at": "bets.later-0.25",
+      "effect": "tap",
+      "volume": 0.3
+    },
+    {
+      "at": "bets.out-0.2",
+      "effect": "tap",
+      "volume": 0.32
+    },
+    {
+      "at": "bets.line5+0.92",
+      "effect": "pop",
+      "volume": 0.26
+    },
+    {
+      "at": "bets.line5+1.66",
+      "effect": "pop",
+      "volume": 0.26
+    },
+    {
+      "at": "bets.line5+2.40",
+      "effect": "pop",
+      "volume": 0.26
+    },
+    {
+      "at": "bets.line5+3.14",
+      "effect": "pop",
+      "volume": 0.26
+    },
+    {
+      "at": "bets.line5+3.88",
+      "effect": "pop",
+      "volume": 0.26
+    },
+    {
+      "at": "bets.see-0.3",
+      "effect": "whoosh",
+      "volume": 0.2
+    },
+    {
+      "at": "bets.line6+1.95",
+      "effect": "whoosh",
+      "volume": 0.24
+    },
+    {
+      "at": "five.five-0.1",
+      "effect": "thud",
+      "volume": 0.3
+    },
+    {
+      "at": "five.good-0.65",
+      "effect": "whoosh",
+      "volume": 0.18
+    },
+    {
+      "at": "five.back-0.65",
+      "effect": "whoosh",
+      "volume": 0.18
+    },
+    {
+      "at": "five.friend-0.65",
+      "effect": "whoosh",
+      "volume": 0.18
+    },
+    {
+      "at": "five.pay-0.65",
+      "effect": "whoosh",
+      "volume": 0.18
+    },
+    {
+      "at": "five.good-0.1",
+      "effect": "tap",
+      "volume": 0.28
+    },
+    {
+      "at": "five.pay-0.25",
+      "effect": "pop",
+      "volume": 0.26
+    },
+    {
+      "at": "five.roadmap-0.35",
+      "effect": "pop",
+      "volume": 0.24
+    },
+    {
+      "at": "five.share-0.3",
+      "effect": "pop",
+      "volume": 0.24
+    },
+    {
+      "at": "five.fails-0.2",
+      "effect": "pop",
+      "volume": 0.24
+    },
+    {
+      "at": "next.minutes+0.6",
+      "effect": "tap",
+      "volume": 0.36
+    },
+    {
+      "at": "turn.ten-0.7",
+      "effect": "pop",
+      "volume": 0.22
+    },
+    {
+      "at": "turn.ten-0.4",
+      "effect": "pop",
+      "volume": 0.22
+    },
+    {
+      "at": "turn.place-0.5",
+      "effect": "pencil",
+      "volume": 0.28
+    },
+    {
+      "at": "turn.swap-0.4",
+      "effect": "pop",
+      "volume": 0.3
     }
   ]
 }

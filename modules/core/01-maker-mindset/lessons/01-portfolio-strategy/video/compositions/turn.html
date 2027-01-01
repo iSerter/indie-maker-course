@@ -5,26 +5,21 @@
     .tn-row { position: absolute; left: 0; width: 1110px; height: 290px; }
     .tn-row b { position: absolute; left: 56px; top: 62px; font: 700 110px/1 var(--imc-font-display); color: #6c78a8; }
     .tn-row p { position: absolute; left: 172px; white-space: nowrap; font-size: 62px; line-height: 1; color: #131a35; }
-    .tn-row .l1 { top: 60px; } .tn-row .l2 { top: 152px; }
+    .tn-row .l1 { top: 34px; } .tn-row .l2 { top: 114px; } .tn-row .l3 { top: 198px; font-size: 56px; color: var(--imc-audience-ink); }
     .tn-row p span { color: var(--imc-product-ink); }
     .tn-row i { position: absolute; height: 8px; border-radius: 4px; background: #c3cdf0; }
     .tn-row hr { position: absolute; left: 56px; right: 56px; bottom: 0; height: 4px; margin: 0; border: 0; background: #e3e8f6; }
     #tn-ex { left: 190px; top: 890px; font-size: 42px; font-weight: 500; color: #535b7d; }
     #tn-title { left: 0; top: 380px; width: 1920px; text-align: center; font-size: 300px; color: #131a35; }
-    #tn-big { left: 110px; top: 230px; width: 440px; height: 440px; }
-    .tn-pc { position: absolute; left: 230px; width: 200px; height: 200px; }
-    #tn-ask { left: 100px; top: 290px; width: 520px; font-size: 100px; line-height: 1; color: var(--imc-audience-ink); }
+    #tn-ask { left: 80px; top: 800px; width: 580px; font-size: 100px; line-height: 1; color: var(--imc-audience-ink); }
     #tn-same { left: 1050px; top: 720px; width: 200px; height: 200px; border-radius: 50%; background: #f47a1f; border: 14px solid #fff; box-shadow: 0 14px 34px rgba(16, 23, 54, 0.32); }
-    #tn-dot { left: 0; top: 0; width: 120px; height: 120px; border-radius: 50%; background: #f47a1f; border: 10px solid #fff; box-shadow: 0 14px 34px rgba(16, 23, 54, 0.32); }
   </style>
   <div id="root" data-composition-id="turn" data-width="1920" data-height="1080">
     <div class="stage">
       <p id="tn-title" class="abs big">Your turn</p>
-      <svg id="tn-big" class="abs" viewBox="0 0 220 220" fill="none"><rect x="5" y="5" width="210" height="210" rx="52" fill="#fdeef8" stroke="#e0359c" stroke-width="8" stroke-dasharray="22 16" /><g fill="#ad1c75"><rect x="48" y="58" width="76" height="48" rx="9" /><rect x="132" y="58" width="40" height="48" rx="9" /><rect x="48" y="114" width="36" height="48" rx="9" /><rect x="92" y="114" width="36" height="48" rx="9" /><rect x="136" y="114" width="36" height="48" rx="9" /></g></svg>
-      <div id="tn-pieces"></div>
-      <p id="tn-ask" class="abs big">Would a stranger use this on its own?</p>
+      <div id="tn-people"></div>
+      <p id="tn-ask" class="abs big">The first ten people</p>
       <div id="tn-sheet" class="paper abs"><div id="tn-rows"></div><p id="tn-ex" class="abs">Examples. Write your own.</p></div>
-      <div id="tn-dot" class="abs"></div>
       <div id="tn-same" class="abs"></div>
     </div>
   </div>
@@ -32,19 +27,18 @@
     {
       const { tl, cue, end } = film.scene("turn");
       const E = film.ease;
+      const { wipe } = film.moves(tl);
       const rows = [
-        ["people who get distracted", "focus for 25 minutes"],
-        ["busy people", "plan one day"],
-        ["managers", "read a weekly report"],
+        ["people who get distracted", "focus for 25 minutes", "in study groups"],
+        ["new runners", "plan a first 5 km", "at a running club"],
+        ["busy people", "be happier", "???"],
       ];
+      const swap3 = ["new parents", "note each feeding", "in parents’ forums"];
+      const row = ([who, thing, where], i, n) => `<p class="big l1${n ? " new" : ""}" id="tn-${n}l1${i}">It helps <span id="tn-${n}w${i}">${who}</span></p><p class="big l2${n ? " new" : ""}" id="tn-${n}l2${i}">to <span id="tn-${n}t${i}">${thing}</span></p><p class="big l3" id="tn-${n}h${i}">${where}</p>`;
       document.querySelector("#tn-rows").innerHTML = rows
-        .map(([who, thing], i) => `<div class="tn-row" id="tn-r${i}" style="top:${10 + i * 290}px"><b>${i + 1}</b>
-          <p class="big l1">It helps <span id="tn-w${i}">${who}</span></p><p class="big l2">to <span id="tn-t${i}">${thing}</span></p>
-          ${i === 2 ? '<p class="big l1 new" id="tn-n1">It helps <span>people with a new habit</span></p><p class="big l2 new" id="tn-n2">to <span>tick it off each day</span></p>' : ""}<i id="tn-bw${i}" style="left:440px;top:114px;width:610px"></i><i id="tn-bt${i}" style="left:258px;top:206px;width:792px"></i><hr /></div>`)
+        .map((r, i) => `<div class="tn-row" id="tn-r${i}" style="top:${10 + i * 290}px"><b>${i + 1}</b>${row(r, i, "")}${i === 2 ? row(swap3, i, "n") : ""}<i id="tn-bw${i}" style="left:440px;top:88px;width:610px"></i><i id="tn-bt${i}" style="left:258px;top:168px;width:792px"></i><hr /></div>`)
         .join("");
-      document.querySelector("#tn-pieces").innerHTML = rows
-        .map((_, i) => `<svg class="tn-pc" id="tn-pc${i}" style="top:${115 + i * 290}px" viewBox="0 0 200 200" fill="none"><rect x="6" y="6" width="188" height="188" rx="46" fill="#fdeef8" stroke="#e0359c" stroke-width="10" stroke-dasharray="24 18" /><text x="100" y="116" text-anchor="middle" style="font: 700 42px var(--imc-font-display); letter-spacing: -0.03em" fill="#ad1c75">${["Timer", "Planner", "Reports"][i]}</text></svg>`)
-        .join("");
+      document.querySelector("#tn-people").innerHTML = Array.from({ length: 10 }, (_, i) => `<div class="dot" id="tn-p${i}" style="left:${100 + (i % 3) * 180 + (i === 9 ? 180 : 0)}px;top:${90 + Math.floor(i / 3) * 170}px;width:140px;height:140px"></div>`).join("");
 
       // A sheet of paper, three empty lines
       const pp = cue("paper", -0.45);
@@ -65,37 +59,25 @@
       write("#tn-t0", "#tn-bt0", cue("thing", -0.05));
       tl.fromTo("#tn-ex", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, cue("who", 0.1));
 
-      // One big idea breaks into three
-      const b = cue("big", -0.5), p = cue("pieces", -0.35);
-      tl.to("#tn-sheet", { x: 0, duration: 0.6, ease: E.move }, b);
-      tl.fromTo("#tn-big", { x: -700 }, { x: 0, duration: 0.6, ease: E.enter }, b + 0.1);
-      tl.to("#tn-big", { scale: 1.12, opacity: 0, transformOrigin: "50% 50%", duration: 0.2, ease: "power2.in" }, p);
-      rows.forEach((_, i) => {
-        tl.fromTo(`#tn-pc${i}`, { opacity: 0, y: 235 - i * 290, scale: 1.1, transformOrigin: "50% 50%" }, { opacity: 1, duration: 0.08, ease: "none" }, p + 0.12);
-        tl.to(`#tn-pc${i}`, { y: 0, scale: 1, duration: 0.45, ease: E.enter }, p + 0.18);
-        if (i) {
-          write(`#tn-w${i}`, `#tn-bw${i}`, p + 0.45 + i * 0.2);
-          write(`#tn-t${i}`, `#tn-bt${i}`, p + 0.65 + i * 0.2);
-        }
+      // Two more ideas, then the question that decides: where are the people?
+      [1, 2].forEach((i) => {
+        write(`#tn-w${i}`, `#tn-bw${i}`, cue("thing", 0.45 + (i - 1) * 0.55));
+        write(`#tn-t${i}`, `#tn-bt${i}`, cue("thing", 0.7 + (i - 1) * 0.55));
       });
-
-      // A stranger goes past each one
-      const a = cue("ask", -0.7);
-      rows.forEach((_, i) => tl.to(`#tn-pc${i}`, { x: -700, duration: 0.35, ease: E.exit }, a - 0.45 + i * 0.05));
-      tl.fromTo("#tn-ask", { x: -700 }, { x: 0, duration: 0.5, ease: E.enter }, a);
-      const no = cue("line5", -0.55), swap = cue("swap", -0.55);
-      const go = (no - a - 0.3) / 2.6;
-      tl.fromTo("#tn-dot", { x: 1960, y: 110 }, { x: 1762, y: 110, duration: 0.5, ease: E.enter }, a + 0.1);
-      [1, 2].forEach((i) => tl.to("#tn-dot", { y: 110 + i * 290, duration: 0.4, ease: E.move }, a + 0.3 + go * i));
-      [0, 1].forEach((i) => tl.to(`#tn-r${i} b`, { color: "#a04505", duration: 0.2, ease: "none" }, a + 0.55 + go * i));
-      // The third one fails the question, so another piece takes its place
-      tl.to("#tn-r2 b", { color: "#e23b3b", duration: 0.2, ease: "none" }, no);
-      tl.to("#tn-r2 .l1:not(.new), #tn-r2 .l2:not(.new)", { opacity: 0.35, duration: 0.25, ease: "none" }, no);
-      tl.to("#tn-dot", { x: 1960, duration: 0.45, ease: E.exit }, no);
-      tl.to("#tn-r2 .l1:not(.new), #tn-r2 .l2:not(.new)", { opacity: 0, duration: 0.15, ease: "none" }, swap - 0.1);
-      tl.fromTo("#tn-n1, #tn-n2", { opacity: 0, x: 900 }, { opacity: 1, x: 0, duration: 0.45, stagger: 0.08, ease: E.enter }, swap);
-      tl.to("#tn-dot", { x: 1762, duration: 0.45, ease: E.enter }, swap + 0.45);
-      tl.to("#tn-r2 b", { color: "#a04505", duration: 0.2, ease: "none" }, swap + 0.7);
+      const wh = cue("where", -0.2), ten = cue("ten", -0.75), no = cue("place", -0.75), sw = cue("swap", -0.45);
+      tl.to("#tn-sheet", { x: 0, duration: 0.6, ease: E.move }, wh - 0.35);
+      for (let i = 0; i < 10; i++) tl.fromTo(`#tn-p${i}`, { x: -760 }, { x: 0, duration: 0.4, ease: E.enter }, ten + i * 0.09);
+      wipe("#tn-ask", ten + 0.5, 0.6);
+      [0, 1].forEach((i) => wipe(`#tn-h${i}`, ten + 0.9 + i * 0.55, 0.45));
+      wipe("#tn-h2", no - 0.1, 0.3);
+      // Nobody to be found for the third one, so another idea takes its place
+      tl.to("#tn-r2 b", { color: "#e23b3b", duration: 0.2, ease: "none" }, no + 0.2);
+      tl.to("#tn-h2", { color: "#b92020", duration: 0.2, ease: "none" }, no + 0.2);
+      tl.to("#tn-l12, #tn-l22", { opacity: 0.35, duration: 0.25, ease: "none" }, no + 0.2);
+      tl.fromTo("#tn-nl12, #tn-nl22, #tn-nh2", { opacity: 0, x: 900 }, { opacity: 0, x: 900, duration: 0.01 }, 0);
+      tl.to("#tn-l12, #tn-l22, #tn-h2", { opacity: 0, duration: 0.15, ease: "none" }, sw - 0.1);
+      tl.to("#tn-nl12, #tn-nl22, #tn-nh2", { opacity: 1, x: 0, duration: 0.45, stagger: 0.12, ease: E.enter }, sw);
+      tl.to("#tn-r2 b", { color: "#6c78a8", duration: 0.2, ease: "none" }, sw + 0.4);
       window.__timelines["turn"] = tl;
     }
   </script>

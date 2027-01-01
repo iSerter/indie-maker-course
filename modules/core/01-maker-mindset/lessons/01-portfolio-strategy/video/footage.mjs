@@ -29,6 +29,8 @@ const CLIPS = [
   ["startup", "Startup-Combat/demo/startup-combat-demo.mp4", "scale=1920:-2"],
   ["arcana", "Arcana-Alchemist/demo/arcana-alchemist-demo.mp4", "scale=810:-2"],
   ["udeha", "udeha-videos/assets/video/demo/mobile/mobile_app_home_screen_and_practice_demo.mp4", "tpad=start_duration=6:start_mode=clone,scale=886:-2"], // waits on the home screen first
+  ["quiz", "udeha-videos/assets/video/demo/mobile/taking_the_diagnostic_on_mobile.mp4", "trim=start=41:end=55,setpts=PTS-STARTPTS,scale=886:-2"],
+  ["web", "udeha-videos/assets/video/demo/desktop/visiting_the_homepage_and_taking_the_diagnostic_quiz_on_desktop.mp4", "trim=start=22:end=42,setpts=PTS-STARTPTS,crop=1536:864:192:96,scale=1536:-2"], // quiz questions, not the headline, which reads as a claim about results. The crop cuts away a developer badge
 ];
 const run = promisify(execFile);
 await Promise.all(

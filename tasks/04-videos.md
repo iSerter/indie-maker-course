@@ -4,7 +4,7 @@ One film per lesson, made after its tutorial and slides are approved. Use the `m
 
 ## Decide with the first film
 
-- [ ] Voice: a clone of Ilyas's voice in Voicebox (what the sample's script names) or another voice
+- [x] Voice: Ilyas chose his Voicebox clone `Ilyas-English-Qwen` with the `qwen` engine (January 2027). The sample's script still names the old clone; change it once lesson 1 sounds right
 - [ ] Music: whether all films share one theme
 - [ ] Where audio and rendered videos are backed up; they are not in git
 - [ ] The YouTube channel and playlist
